@@ -148,12 +148,41 @@ add_action(
 	}
 );
 
+/**
+ * Whether a post is in the trash and was in the writing stage before.
+ *
+ * @param int $post_id Post ID.
+ */
+function is_trashed_text( $post_id ) {
+	return 'trash' === get_post_status( $post_id ) && WRITING_STATUS === get_post_meta( $post_id, '_wp_trash_meta_status', true );
+}
+
+/**
+ * Moves a text to the trash, restores it or deletes it, if the user can do it.
+ *
+ * @param string $action  Action: "trash", "restore" or "delete".
+ * @param int    $post_id Post ID.
+ * @return bool Whether it was done.
+ */
+function apply_text_action( $action, $post_id ) {
+	if ( ! current_user_can( 'delete_post', $post_id ) ) {
+		return false;
+	}
+	if ( 'trash' === $action ) {
+		return is_in_writing( $post_id ) && ! get_other_writer( $post_id ) && wp_trash_post( $post_id );
+	}
+	if ( ! is_trashed_text( $post_id ) ) {
+		return false;
+	}
+	return (bool) ( 'restore' === $action ? wp_untrash_post( $post_id ) : wp_delete_post( $post_id, true ) );
+}
+
 add_action(
 	'admin_post_quevedo_trash',
 	function () {
 		$post_id = check_text_action( 'quevedo_trash', 'delete_post' );
 		stop_if_locked( $post_id );
-		if ( ! is_in_writing( $post_id ) || ! wp_trash_post( $post_id ) ) {
+		if ( ! apply_text_action( 'trash', $post_id ) ) {
 			wp_die( esc_html__( 'The text could not be moved to the Trash.', 'quevedo' ) );
 		}
 		wp_safe_redirect( add_query_arg( 'trashed', $post_id, get_room_url() ) );
@@ -165,10 +194,22 @@ add_action(
 	'admin_post_quevedo_restore',
 	function () {
 		$post_id = check_text_action( 'quevedo_restore', 'delete_post' );
-		if ( 'trash' !== get_post_status( $post_id ) || ! wp_untrash_post( $post_id ) ) {
+		if ( ! apply_text_action( 'restore', $post_id ) ) {
 			wp_die( esc_html__( 'The text could not be restored.', 'quevedo' ) );
 		}
-		wp_safe_redirect( get_room_url() );
+		wp_safe_redirect( add_query_arg( 'untrashed', 1, get_room_url() ) );
+		exit;
+	}
+);
+
+add_action(
+	'admin_post_quevedo_delete',
+	function () {
+		$post_id = check_text_action( 'quevedo_delete', 'delete_post' );
+		if ( ! apply_text_action( 'delete', $post_id ) ) {
+			wp_die( esc_html__( 'The text could not be deleted.', 'quevedo' ) );
+		}
+		wp_safe_redirect( add_query_arg( 'deleted', 1, get_room_url( 'trash' ) ) );
 		exit;
 	}
 );

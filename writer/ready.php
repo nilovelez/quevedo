@@ -44,37 +44,6 @@ function get_resume_url( $post_id ) {
 	return add_query_arg( 'resume', $post_id, get_room_url() );
 }
 
-/**
- * Returns how many texts are waiting for the current user to move them to editing.
- */
-function count_ready_texts() {
-	if ( ! can_move_to_editing() ) {
-		return 0;
-	}
-	$ready = array_filter( get_texts_in_writing(), fn( $post ) => '' !== get_ready_date( $post->ID ) );
-	return count( $ready );
-}
-
-/**
- * Puts the texts that are ready first, those that have waited longest at the top.
- *
- * @param \WP_Post[] $texts Texts.
- * @return \WP_Post[]
- */
-function put_ready_first( $texts ) {
-	$ready = array();
-	$rest  = array();
-	foreach ( $texts as $post ) {
-		if ( '' !== get_ready_date( $post->ID ) ) {
-			$ready[] = $post;
-		} else {
-			$rest[] = $post;
-		}
-	}
-	usort( $ready, fn( $a, $b ) => strcmp( get_ready_date( $a->ID ), get_ready_date( $b->ID ) ) );
-	return array_merge( $ready, $rest );
-}
-
 add_action(
 	'admin_post_quevedo_ready',
 	function () {

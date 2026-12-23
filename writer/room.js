@@ -20,23 +20,10 @@
 	} );
 
 	// Links from other screens open the list with a dialog.
-	const { review, resume, locked } = Object.fromEntries( new URLSearchParams( window.location.search ) );
-	const openDialog = ( dialog, id ) => {
-		const link = document.querySelector( `[data-quevedo-dialog="${ dialog }"][data-text="${ Number( id ) }"]` );
-		link?.click();
-		return !! link;
-	};
-	// Whoever cannot move a text that is ready can only go on writing it.
-	if ( ( review && ! openDialog( 'quevedo-review', review ) ) || resume ) {
-		openDialog( 'quevedo-resume', review || resume );
-	}
+	document.querySelector( '.quevedo-room__asked' )?.click();
 	document.getElementById( 'quevedo-locked' )?.showModal();
-	if ( review || resume || locked ) {
-		// Reloading the list does not ask again.
-		const url = new URL( window.location.href );
-		url.searchParams.delete( 'review' );
-		url.searchParams.delete( 'resume' );
-		url.searchParams.delete( 'locked' );
-		window.history.replaceState( null, '', url );
-	}
+	// Reloading the list does not ask again.
+	const url = new URL( window.location.href );
+	[ 'review', 'resume', 'locked' ].forEach( ( name ) => url.searchParams.delete( name ) );
+	window.history.replaceState( null, '', url );
 } )();

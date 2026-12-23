@@ -86,7 +86,8 @@ Details **(proposal)**:
 
 - A "Write" button in the admin bar opens an empty text ready to write. "New post" is not changed: it still opens the block editor.
 - A top-level "Writing" menu with three entries: "Writing Room", the list of texts being written, which is also what the menu itself opens; "Write", the empty editor; and "Quevedo Settings", only for administrators. The list has a "Write" button above it.
-- The list shows the last edited text first, with its title (or its first words), when it was changed, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Move to editing" and "Trash".
+- The list is a standard WordPress table (`WP_List_Table`), like the list of posts, because people already know how to use it. The editor is something new and has its own design; the list is not. Its columns are title (or first words), author, words and date, and the last changed text goes first. The actions appear under the title when pointing at a row: "Keep writing", "Move to editing" and "Trash". It has search, bulk actions, and 20 texts per page, but no "Screen Options", which would save settings for each user.
+- The filters above the list are "All", "Mine", "Ready for editing" and "Trash". The trash is the one of WordPress, but it only shows the texts that were in the writing stage, so a text is recovered in the same place where it was deleted. It goes back to the state it had.
 - The back arrow of the editor saves and goes back to the list.
 - Quevedo has its own icon, a quill, in the menu, the admin bar and the "Write" button. On small screens the admin bar shows only the quill, next to "+", and it opens the list.
 - Leaving the writing stage always goes through the same confirmation, a small dialog over the list or the editor, which offers to keep writing. A direct link to the block editor opens it over the list.
@@ -114,7 +115,7 @@ The process has three steps, always with the same words: **write, edit, publish*
 | Cancel the way out, or go back to writing a text that is ready | Keep writing | Seguir escribiendo |
 
 - In Quevedo there are texts, and in WordPress there are posts.
-- In Quevedo you write, you do not edit. "Edit" is only for what comes after, so the list says "Changed 5 minutes ago".
+- In Quevedo you write, you do not edit. "Edit" is only for what comes after, so the list says "Last changed 5 minutes ago".
 - Do not say "blocks", "status", or "draft" about something that is in Quevedo. The block editor is "WordPress".
 - Not "Edit post" for the way out: next to an unfinished text, it looks like the way to go on with it.
 
@@ -190,7 +191,7 @@ For people who cannot publish. The text stays in the writing stage, with the sam
 How it works:
 
 - A text that is ready is not open for writing: opening it asks first, and "Keep writing" removes the mark. Both the writer and whoever can publish can do it, so this is also how a text is sent back.
-- People who can publish see the texts that are ready at the top of the list, those that have waited longest first, and their number in the menu.
+- People who can publish see the number of texts that are ready in the menu. The list has a filter for them, those that have waited longest first.
 - Once the text has moved to editing it does not come back, as always.
 - There are no notices by email and no comments for the writer.
 

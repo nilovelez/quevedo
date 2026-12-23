@@ -24,7 +24,7 @@ add_action(
 	'admin_menu',
 	function () {
 		$menu_title  = __( 'Writing', 'quevedo' );
-		$ready_count = count_ready_texts();
+		$ready_count = can_move_to_editing() ? count_texts( 'ready' ) : 0;
 		if ( $ready_count ) {
 			/* translators: %s: number of texts. */
 			$ready_text  = sprintf( _n( '%s text ready for editing', '%s texts ready for editing', $ready_count, 'quevedo' ), number_format_i18n( $ready_count ) );
