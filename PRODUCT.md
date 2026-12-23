@@ -83,7 +83,7 @@ The direction is a full remake: general settings that make sense for writers, pl
 | Disable tags, post formats, date archives and attachment pages | Probably keep, as general settings. To be reviewed one by one |
 | Simplify editor blocks | Superseded by the word processor. See the open questions |
 | Default featured image | Deprecate, then remove after a couple of versions. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
-| Featured image in Open Graph and Twitter metadata | To be decided, together with the default image |
+| Featured image in Open Graph and Twitter metadata | Remove, for the same reason: it is a job for an SEO plugin |
 | `[year]` and `[lipsum]` shortcodes | Leave as they are for now. They could be offered inside the editor as small utilities, without turning it into an editor where everything is a shortcode |
 
 ## Later: writing for others
@@ -105,12 +105,22 @@ Not part of the first version, but the design should not get in its way.
 ## Open questions
 
 - **The mark.** Custom post status, post meta or something else. A status is possible because nothing in the writing stage is published, but the block editor has never integrated custom statuses well.
-- **The ready mark.** Can the writer still edit a text marked as ready, or is it locked until it is sent back to writing?
+- **The ready mark.** Can the writer still edit a text marked as ready? Can it go back to writing, also after it reaches the block editor? It depends on how the post status ends up working, so it waits until there is something to try.
 - **Shortcodes in the editor.** `[year]` always returns the current year, so an article that uses it would change every January. Is it useful inside a post?
 - **Simplify editor blocks.** It restricts the block editor for all posts, which is now the layout stage and needs the full set of blocks. Remove it, or keep it as an independent option?
 - **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
-- **The editing engine.** An existing library, the TinyMCE included in WordPress, or a stripped-down block editor. Not one written from scratch.
-- **The current backlog.** Both items in `BACKLOG.md` are about the default featured image, which is going away. Discard them?
+- **The editing engine.** See the research below. The proposal needs a prototype before deciding.
+
+## Research: the editing engine
+
+Looked into on 2026-12-23. The reference is the reply box of the WordPress.org support forums: a small toolbar of elements that saves blocks.
+
+- The forums use [Blocks Everywhere](https://github.com/Automattic/blocks-everywhere), by Automattic, which is built on [isolated-block-editor](https://github.com/Automattic/isolated-block-editor).
+- **Blocks Everywhere is not a good dependency.** Its README says it is deprecated, not maintained and only a historical reference, although it still got fixes in October 2026. It is also made for comments, bbPress and BuddyPress, not for posts.
+- **isolated-block-editor is a risky one.** It still gets releases (2.31.0, October 2026), but it calls itself experimental and is tied to specific versions of the Gutenberg packages.
+- **WordPress already includes the pieces.** The `wp-block-editor` script has the canvas, the block toolbar and a fixed toolbar setting, and there is an [official guide](https://github.com/WordPress/gutenberg/blob/trunk/docs/how-to-guides/platform/custom-block-editor.md) to building a custom editor with them. Checked in the files of WordPress 7.1.4, not tried.
+
+**(proposal)** Build the editor on the components included in WordPress. The engine is maintained by core and there is nothing to bundle; Quevedo only maintains its own toolbar, screen, and saving. The risk is that it still feels like blocks and not like a word processor, for example when selecting text across paragraphs. That is what a prototype has to answer.
 
 ## First test
 
