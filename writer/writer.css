@@ -63,6 +63,27 @@
 	width: 1px;
 }
 
+.quevedo-writer__bar .quevedo-writer__environment.components-button,
+.quevedo-writer__bar .quevedo-writer__environment.components-button:hover {
+	background: transparent;
+	justify-content: center;
+	min-width: 24px;
+	padding: 0;
+	width: 24px;
+}
+
+.quevedo-writer__swatch {
+	border: 1px solid #8c8c8c;
+	border-radius: 50%;
+	height: 16px;
+	width: 16px;
+}
+
+.quevedo-writer__environment[aria-pressed="true"] .quevedo-writer__swatch {
+	outline: 2px solid var(--quevedo-ink);
+	outline-offset: 2px;
+}
+
 .quevedo-writer__status {
 	font-size: 12px;
 	margin-right: 8px;

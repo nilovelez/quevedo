@@ -11,7 +11,7 @@
 	const { createBlock } = wp.blocks;
 	const { store: coreStore, useEntityBlockEditor, useEntityProp } = wp.coreData;
 	const { useDispatch, useSelect, useRegistry } = wp.data;
-	const { __ } = wp.i18n;
+	const { __, sprintf } = wp.i18n;
 
 	const POST_ID = Number( config.postId );
 	const SAVE_DELAY = 3000;
@@ -74,8 +74,12 @@
 				}
 				.quevedo-title::placeholder { color: ${ ink }; opacity: 0.35; }
 				p, ul, ol, blockquote { margin: 0 0 1.1em; }
-				h2 { font-size: 28px; line-height: 1.3; margin: 1.5em 0 0.5em; }
-				h3 { font-size: 22px; line-height: 1.35; margin: 1.4em 0 0.4em; }
+				h2, h3, h4, h5, h6 { line-height: 1.3; margin: 1.5em 0 0.5em; }
+				h2 { font-size: 29px; }
+				h3 { font-size: 25px; }
+				h4 { font-size: 22px; }
+				h5 { font-size: 19px; }
+				h6 { font-size: 16px; }
 				ul, ol { padding-left: 1.4em; }
 				li ul, li ol { margin: 0; }
 				blockquote { border-left: 3px solid ${ ink }; padding-left: 1.2em; }
@@ -97,10 +101,25 @@
 			if ( 'core/heading' !== name || ! settings.transforms ) {
 				return settings;
 			}
-			// Markdown shortcuts only for the two levels of the toolbar.
-			const from = settings.transforms.from.filter(
-				( transform ) => 'prefix' !== transform.type || [ '##', '###' ].includes( transform.prefix )
-			);
+			const from = settings.transforms.from
+				// No Markdown shortcut for level 1.
+				.filter( ( { type, prefix } ) => 'prefix' !== type || '#' !== prefix )
+				.map( ( transform ) => {
+					if ( 'raw' !== transform.type ) {
+						return transform;
+					}
+					// Pasted level 1 headings become level 2.
+					return {
+						...transform,
+						transform: ( ...args ) => {
+							const block = transform.transform( ...args );
+							if ( 1 === block.attributes.level ) {
+								block.attributes.level = 2;
+							}
+							return block;
+						},
+					};
+				} );
 			return { ...settings, transforms: { ...settings.transforms, from } };
 		} );
 
@@ -120,10 +139,16 @@
 
 	/* Toolbar. */
 
+	// The title of the post is the only level 1 heading.
+	const HEADING_LEVELS = [ 2, 3, 4, 5, 6 ];
 	const ELEMENTS = [
 		{ id: 'paragraph', label: __( 'Text', 'quevedo' ) },
-		{ id: 'heading2', label: __( 'Heading', 'quevedo' ) },
-		{ id: 'heading3', label: __( 'Subheading', 'quevedo' ) },
+		...HEADING_LEVELS.map( ( level ) => ( {
+			id: 'heading' + level,
+			text: 'H' + level,
+			/* translators: %d: heading level, from 2 to 6. */
+			label: sprintf( __( 'Heading %d', 'quevedo' ), level ),
+		} ) ),
 		{ id: 'ul', label: __( 'Bulleted list', 'quevedo' ), icon: 'editor-ul' },
 		{ id: 'ol', label: __( 'Numbered list', 'quevedo' ), icon: 'editor-ol' },
 		{ id: 'quote', label: __( 'Quote', 'quevedo' ), icon: 'editor-quote' },
@@ -163,12 +188,13 @@
 	}
 
 	function fromParagraphs( paragraphs, id ) {
+		if ( id.startsWith( 'heading' ) ) {
+			const level = Number( id.replace( 'heading', '' ) );
+			return paragraphs.map( ( { attributes } ) =>
+				createBlock( 'core/heading', { content: attributes.content, level } )
+			);
+		}
 		switch ( id ) {
-			case 'heading2':
-			case 'heading3':
-				return paragraphs.map( ( { attributes } ) =>
-					createBlock( 'core/heading', { content: attributes.content, level: 'heading2' === id ? 2 : 3 } )
-				);
 			case 'ul':
 			case 'ol':
 				return [
@@ -279,7 +305,7 @@
 		return el(
 			'div',
 			{ className: 'quevedo-writer__group' },
-			ELEMENTS.map( ( { id, label, icon } ) =>
+			ELEMENTS.map( ( { id, label, icon, text } ) =>
 				el(
 					Button,
 					{
@@ -287,7 +313,7 @@
 						size: 'compact',
 						icon,
 						label,
-						showTooltip: !! icon,
+						showTooltip: !! ( icon || text ),
 						isPressed: id === active,
 						disabled,
 						accessibleWhenDisabled: true,
@@ -295,7 +321,7 @@
 						onMouseDown: ( event ) => event.preventDefault(),
 						onClick: () => setElement( id ),
 					},
-					icon ? undefined : label
+					icon ? undefined : text || label
 				)
 			),
 			el( Separator ),
@@ -457,13 +483,25 @@
 						'div',
 						{ className: 'quevedo-writer__group' },
 						el( 'span', { className: 'quevedo-writer__status', role: 'status' }, status ),
-						Object.entries( ENVIRONMENTS ).map( ( [ id, { label } ] ) =>
+						Object.entries( ENVIRONMENTS ).map( ( [ id, { label, paper, ink } ] ) =>
 							el(
 								Button,
-								{ key: id, size: 'compact', isPressed: id === environment, onClick: () => setEnvironment( id ) },
-								label
+								{
+									key: id,
+									size: 'small',
+									className: 'quevedo-writer__environment',
+									label,
+									'aria-pressed': id === environment,
+									onClick: () => setEnvironment( id ),
+								},
+								// Half paper, half ink.
+								el( 'span', {
+									className: 'quevedo-writer__swatch',
+									style: { background: `linear-gradient( 135deg, ${ paper } 50%, ${ ink } 50% )` },
+								} )
 							)
 						),
+						el( Separator ),
 						el(
 							Button,
 							{
