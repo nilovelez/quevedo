@@ -67,10 +67,6 @@ add_action(
 				'title'       => __( 'Disable attachment pages', 'quevedo' ),
 				'description' => __( 'WordPress can create a page for each uploaded file, which adds a lot of thin content. This feature redirects those pages to the file itself, as WordPress does by default on sites created with version 6.4 or later.', 'quevedo' ),
 			),
-			'simplify_editor_blocks'  => array(
-				'title'       => __( 'Simplify editor blocks', 'quevedo' ),
-				'description' => __( 'When editing a blog post, the available blocks are reduced to: paragraph, heading, list, image, quote, separator, code, preformatted.', 'quevedo' ),
-			),
 		);
 
 		// Prototype of the writing editor.

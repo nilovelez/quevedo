@@ -430,7 +430,10 @@
 
 	// Tells the server that the text comes from the writer, which cannot change it after the writing stage.
 	wp.apiFetch.use( ( options, next ) =>
-		next( { ...options, headers: { ...options.headers, 'X-Quevedo-Writer': '1' } } )
+		// Revisions are safe to keep at any moment.
+		options.path?.includes( '/autosaves' )
+			? next( options )
+			: next( { ...options, headers: { ...options.headers, 'X-Quevedo-Writer': '1' } } )
 	);
 
 	function getContent( record ) {
@@ -442,7 +445,50 @@
 		return ! record.title?.trim() && ! getContent( record );
 	}
 
+	// Keeps the text locked while it is open, as the block editor does, and returns
+	// the name of the person who takes it over.
+	function useLock() {
+		const [ otherWriter, setOtherWriter ] = useState( '' );
+
+		useEffect( () => {
+			let lock = config.lock;
+			const $document = window.jQuery( document );
+			const onSend = ( event, data ) => {
+				data[ 'wp-refresh-post-lock' ] = { lock, post_id: POST_ID };
+			};
+			const onTick = ( event, data ) => {
+				const received = data[ 'wp-refresh-post-lock' ];
+				if ( received?.lock_error ) {
+					setOtherWriter( received.lock_error.name );
+				} else if ( received?.new_lock ) {
+					lock = received.new_lock;
+				}
+			};
+			// Other people can open the text as soon as this window closes.
+			const release = () => {
+				const data = new window.FormData();
+				data.append( 'action', 'wp-remove-post-lock' );
+				data.append( '_wpnonce', config.lockNonce );
+				data.append( 'post_ID', POST_ID );
+				data.append( 'active_post_lock', lock );
+				window.navigator.sendBeacon( config.ajaxUrl, data );
+			};
+			$document.on( 'heartbeat-send.quevedo', onSend ).on( 'heartbeat-tick.quevedo', onTick );
+			window.addEventListener( 'pagehide', release );
+			wp.heartbeat.interval( 10 );
+			return () => {
+				$document.off( '.quevedo' );
+				window.removeEventListener( 'pagehide', release );
+			};
+		}, [] );
+
+		return [ otherWriter, setOtherWriter ];
+	}
+
 	function useSaving() {
+		const [ otherWriter, setOtherWriter ] = useLock();
+		// What happened to the last changes when somebody took over: '', 'saving', 'kept' or 'failed'.
+		const [ lastChanges, setLastChanges ] = useState( '' );
 		const registry = useRegistry();
 		const { saveEditedEntityRecord, editEntityRecord } = useDispatch( coreStore );
 		const [ hasSaved, setHasSaved ] = useState( ! config.isNew );
@@ -468,6 +514,9 @@
 
 		async function save() {
 			const core = registry.select( coreStore );
+			if ( otherWriter ) {
+				return false;
+			}
 			if ( ! hasSaved && isEmptyRecord( core.getEditedEntityRecord( 'postType', 'post', POST_ID ) ) ) {
 				return false;
 			}
@@ -492,7 +541,7 @@
 
 		// Save when the writer stops typing for a moment.
 		useEffect( () => {
-			if ( ! isDirty || isSaving ) {
+			if ( ! isDirty || isSaving || otherWriter ) {
 				return;
 			}
 			const timer = setTimeout( save, Math.max( SAVE_DELAY, retryAt.current - Date.now() ) );
@@ -502,21 +551,48 @@
 				clearTimeout( timer );
 				window.removeEventListener( 'online', save );
 			};
-		}, [ edits, isDirty, isSaving ] );
+		}, [ edits, isDirty, isSaving, otherWriter ] );
+
+		// The server also refuses to save when somebody else has the text.
+		useEffect( () => {
+			if ( 'quevedo_locked' === error?.code ) {
+				setOtherWriter( error.data.name );
+			}
+		}, [ error ] );
+
+		// Changes that did not get saved in time are kept as a revision.
+		useEffect( () => {
+			if ( ! otherWriter || ! isDirty || isSaving || lastChanges ) {
+				return;
+			}
+			const record = registry.select( coreStore ).getEditedEntityRecord( 'postType', 'post', POST_ID );
+			setLastChanges( 'saving' );
+			wp.apiFetch( {
+				path: `/wp/v2/posts/${ POST_ID }/autosaves`,
+				method: 'POST',
+				data: { title: record.title, content: getContent( record ) },
+			} ).then(
+				() => setLastChanges( 'kept' ),
+				() => setLastChanges( 'failed' )
+			);
+		}, [ otherWriter, isDirty, isSaving ] );
 
 		useEffect( () => {
 			const warn = ( event ) => {
-				if ( isDirty ) {
+				if ( isDirty && 'kept' !== lastChanges ) {
 					event.preventDefault();
 				}
 			};
 			window.addEventListener( 'beforeunload', warn );
 			return () => window.removeEventListener( 'beforeunload', warn );
-		}, [ isDirty ] );
+		}, [ isDirty, lastChanges ] );
 
 		const isFailing = !! error && isDirty && ! isSaving;
 		let status = '';
-		if ( isSaving ) {
+		if ( otherWriter ) {
+			// The dialog says it all.
+			status = '';
+		} else if ( isSaving ) {
 			status = __( 'Saving…', 'quevedo' );
 		} else if ( isFailing && 'quevedo_not_in_writing' === error.code ) {
 			status = error.message;
@@ -530,7 +606,7 @@
 			// There is no save button, so say it before anybody looks for one.
 			status = __( 'Saves automatically as you write', 'quevedo' );
 		}
-		return { save, status, isFailing, isUntouched };
+		return { save, status, isFailing, isUntouched, otherWriter, lastChanges };
 	}
 
 	/* Screen. */
@@ -557,6 +633,51 @@
 		} );
 	}
 
+	function TakenOver( { otherWriter, lastChanges } ) {
+		const ref = useRef();
+		useEffect( () => ref.current.showModal(), [] );
+		const messages = {
+			saving: __( 'Saving…', 'quevedo' ),
+			kept: __( 'Your last changes are not in the text, but they are kept in its revisions.', 'quevedo' ),
+			failed: __( 'Your last changes could not be saved. Copy them before you leave.', 'quevedo' ),
+		};
+
+		return el(
+			'dialog',
+			{
+				ref,
+				className: 'quevedo-dialog',
+				'aria-labelledby': 'quevedo-taken-over',
+				// There is nothing else to do here, unless some text has to be copied.
+				onCancel: ( event ) => 'failed' !== lastChanges && event.preventDefault(),
+			},
+			/* translators: %s: name of the person who is writing in the text. */
+			el( 'h2', { id: 'quevedo-taken-over' }, sprintf( __( '%s has taken over this text', 'quevedo' ), otherWriter ) ),
+			el(
+				'p',
+				null,
+				messages[ lastChanges ] || __( 'Everything you have written is saved.', 'quevedo' )
+			),
+			el(
+				'div',
+				{ className: 'quevedo-dialog__actions' },
+				'failed' === lastChanges &&
+					el( 'button', { className: 'button', onClick: () => ref.current.close() }, __( 'See the text', 'quevedo' ) ),
+				el(
+					'button',
+					{
+						className: 'button button-primary',
+						disabled: 'saving' === lastChanges,
+						onClick: () => {
+							window.location.href = config.exitUrl;
+						},
+					},
+					__( 'Back to your texts', 'quevedo' )
+				)
+			)
+		);
+	}
+
 	function Writer() {
 		const [ blocks, onInput, onChange ] = useEntityBlockEditor( 'postType', 'post', { id: POST_ID } );
 		const [ environment, setEnvironment ] = useState(
@@ -570,7 +691,7 @@
 			} ),
 			[]
 		);
-		const { save, status, isFailing, isUntouched } = useSaving();
+		const { save, status, isFailing, isUntouched, otherWriter, lastChanges } = useSaving();
 		const settings = useRef( {
 			hasFixedToolbar: true,
 			bodyPlaceholder: '',
@@ -652,7 +773,7 @@
 								accessibleWhenDisabled: true,
 								onClick: async () => {
 									if ( await save() ) {
-										window.location.href = config.reviewUrl;
+										document.getElementById( 'quevedo-review' ).showModal();
 									}
 								},
 							},
@@ -666,7 +787,8 @@
 					{ className: 'quevedo-writer__status' + ( isFailing ? ' is-failing' : '' ), role: 'status' },
 					status
 				),
-				el( Popover.Slot )
+				el( Popover.Slot ),
+				otherWriter && el( TakenOver, { otherWriter, lastChanges } )
 			)
 		);
 	}

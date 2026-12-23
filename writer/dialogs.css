@@ -1,0 +1,39 @@
+/* Small windows to confirm the way out and to take over a text. */
+
+.quevedo-dialog {
+	background: #fff;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+	box-sizing: border-box;
+	color: #1e1e1e;
+	font-size: 14px;
+	max-width: min(440px, calc(100vw - 32px));
+	padding: 24px;
+}
+
+.quevedo-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.quevedo-dialog h2 {
+	color: inherit;
+	font-size: 18px;
+	line-height: 1.4;
+	margin: 0 0 12px;
+	overflow-wrap: anywhere;
+}
+
+.quevedo-dialog p {
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0 0 12px;
+}
+
+.quevedo-dialog__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 20px;
+}

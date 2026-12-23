@@ -74,7 +74,8 @@ Details **(proposal)**:
 - The list shows the last edited text first, with its title (or its first words), when it was edited, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Review and publish" and "Trash".
 - The back arrow of the editor saves and goes back to the list.
 - Quevedo has its own icon, a quill, in the menu, the admin bar and the "Write" button. On small screens the admin bar shows only the quill, next to "+", and it opens the list.
-- Leaving the writing stage always goes through the same confirmation, which offers to keep writing.
+- Leaving the writing stage always goes through the same confirmation, a small dialog over the list or the editor, which offers to keep writing. A direct link to the block editor opens it over the list.
+- Only one person writes in a text at a time, using the post lock of WordPress. Opening, reviewing or trashing a text that somebody else has open says who it is, and offers to cancel or take over. There is no preview, unlike in WordPress. Whoever loses the text sees it on the screen, and any change not yet saved is kept as a revision.
 
 Details **(proposal)**:
 
@@ -88,7 +89,7 @@ The direction is a full remake: general settings that make sense for writers, pl
 | --- | --- |
 | Disable author archives | Keep |
 | Disable tags, post formats, date archives and attachment pages | Probably keep, as general settings. To be reviewed one by one |
-| Simplify editor blocks | Superseded by the word processor. See the open questions |
+| Simplify editor blocks | Done in `development`. Remove: it restricts the block editor, which is now the layout stage and needs all the blocks. Writing without distractions is the job of the word processor |
 | Default featured image | Done in `development`. Deprecate, then remove after a couple of versions. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
 | Featured image in Open Graph and Twitter metadata | Done in `development`. Remove, for the same reason: it is a job for an SEO plugin |
 | `[year]` and `[lipsum]` shortcodes | Keep them working, because sites use them, but only if no other plugin has declared them. They are not part of writing, so they are not offered in the editor or listed in the settings, only explained in the readme |
@@ -112,7 +113,6 @@ Not part of the first version, but the design should not get in its way.
 ## Open questions
 
 - **The ready mark.** Can the writer still edit a text marked as ready? Can it go back to writing, also after it reaches the block editor? It depends on how the post status ends up working, so it waits until there is something to try.
-- **Simplify editor blocks.** It restricts the block editor for all posts, which is now the layout stage and needs the full set of blocks. Remove it, or keep it as an independent option?
 - **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
 
 ## The mark

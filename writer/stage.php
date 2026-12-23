@@ -95,6 +95,18 @@ add_filter(
 );
 
 /**
+ * Goes back to the list if somebody else is writing in the text.
+ *
+ * @param int $post_id Post ID.
+ */
+function stop_if_locked( $post_id ) {
+	if ( get_other_writer( $post_id ) ) {
+		wp_safe_redirect( get_locked_url( $post_id ) );
+		exit;
+	}
+}
+
+/**
  * Checks the request of an action on a text in the writing stage.
  *
  * @param string $action     Action name, used in the nonce.
@@ -116,6 +128,7 @@ add_action(
 	function () {
 		$post_id = check_text_action( 'quevedo_review', 'edit_post' );
 		if ( is_in_writing( $post_id ) ) {
+			stop_if_locked( $post_id );
 			$result = wp_update_post(
 				array(
 					'ID'          => $post_id,
@@ -136,6 +149,7 @@ add_action(
 	'admin_post_quevedo_trash',
 	function () {
 		$post_id = check_text_action( 'quevedo_trash', 'delete_post' );
+		stop_if_locked( $post_id );
 		if ( ! is_in_writing( $post_id ) || ! wp_trash_post( $post_id ) ) {
 			wp_die( esc_html__( 'The text could not be moved to the Trash.', 'quevedo' ) );
 		}

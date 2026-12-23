@@ -50,9 +50,10 @@
 	color: #b32d2e;
 }
 
-.quevedo-room__name {
-	font-size: 16px;
-	overflow-wrap: anywhere;
+.quevedo-room__open .quevedo-room__locked {
+	color: #996800;
+	display: block;
+	font-weight: 600;
 }
 
 @media (max-width: 782px) {

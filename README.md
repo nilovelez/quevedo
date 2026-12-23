@@ -22,7 +22,6 @@ Some minor tweaks to make WordPress more appealing to bloggers and single-user s
 - **Disable author archives**: For single-user blogs, author archives are identical to the homepage, which can lead to SEO issues
 - **Disable date archives**: Redirects year, month and day archive pages to the homepage to avoid duplicate or thin content
 - **Disable attachment pages**: WordPress can create a page for each uploaded file, creating thin content. This feature redirects those pages to the file itself, as WordPress does by default on sites created with version 6.4 or later
-- **Simplify editor blocks**: When editing a blog post, the available blocks are reduced to: paragraph, heading, list, image, quote, separator, code, preformatted
 
 ### Shortcodes
 Quevedo includes useful shortcodes for writers:

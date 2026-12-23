@@ -24,7 +24,6 @@ Some minor tweaks to make WordPress a bit more appealing to bloggers and single-
 * Disable author archives: Avoids SEO issues for single-author blogs
 * Disable date archives: Redirects year, month and day archive pages to the homepage
 * Disable attachment pages: Prevents thin content by redirecting attachment pages to the file, as WordPress does by default on sites created with version 6.4 or later
-* Simplify editor blocks: When editing a blog post, the available blocks are reduced to: paragraph, heading, list, image, quote, separator, code, preformatted
 
 = Shortcodes =
 `[year]`

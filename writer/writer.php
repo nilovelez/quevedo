@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require __DIR__ . '/stage.php';
 require __DIR__ . '/room.php';
+require __DIR__ . '/lock.php';
 
 add_action(
 	'admin_menu',
@@ -118,6 +119,7 @@ add_action(
 			return;
 		}
 
+		wp_enqueue_style( 'quevedo-dialogs', plugin_dir_url( __FILE__ ) . 'dialogs.css', array(), filemtime( __DIR__ . '/dialogs.css' ) );
 		if ( ! is_writer_editor() ) {
 			wp_enqueue_style(
 				'quevedo-room',
@@ -125,10 +127,12 @@ add_action(
 				array(),
 				filemtime( __DIR__ . '/room.css' )
 			);
+			wp_enqueue_script( 'quevedo-room', plugin_dir_url( __FILE__ ) . 'room.js', array(), filemtime( __DIR__ . '/room.js' ), true );
 			return;
 		}
 
 		$post = get_writer_post();
+		add_action( 'admin_footer', fn() => print_review_dialog( $post ) );
 
 		wp_enqueue_style(
 			'quevedo-writer',
@@ -140,6 +144,7 @@ add_action(
 			'quevedo-writer',
 			plugin_dir_url( __FILE__ ) . 'writer.js',
 			array(
+				'heartbeat',
 				'wp-api-fetch',
 				'wp-block-editor',
 				'wp-block-library',
@@ -163,9 +168,11 @@ add_action(
 				'postId'    => (string) $post->ID,
 				'isNew'     => 'auto-draft' === $post->post_status ? '1' : '',
 				'writerUrl' => get_writer_url( $post->ID ),
-				'reviewUrl' => get_review_url( $post->ID ),
 				'exitUrl'   => get_room_url(),
 				'status'    => WRITING_STATUS,
+				'lock'      => implode( ':', wp_set_post_lock( $post->ID ) ),
+				'lockNonce' => wp_create_nonce( 'update-post_' . $post->ID ),
+				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 				// Styles and scripts that the editor canvas loads inside its iframe.
 				'assets'    => _wp_get_iframed_editor_assets(),
 			)
@@ -187,14 +194,11 @@ add_filter(
 );
 
 /**
- * Prints the editor, the confirmation to leave the writing stage or the list of texts.
+ * Prints the editor or the list of texts.
  */
 function writer_page_callback() {
-	$review_id = absint( filter_input( INPUT_GET, 'review', FILTER_VALIDATE_INT ) );
 	if ( is_writer_editor() ) {
 		echo '<div id="quevedo-writer"></div>';
-	} elseif ( $review_id ) {
-		print_review_confirmation( $review_id );
 	} else {
 		print_room();
 	}

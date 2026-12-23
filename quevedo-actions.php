@@ -108,32 +108,6 @@ if ( in_array( 'disable_formats', $quevedo_settings['features'], true ) ) {
 	remove_theme_support( 'post-formats' );
 }
 
-// Simplify editor blocks.
-if ( in_array( 'simplify_editor_blocks', $quevedo_settings['features'], true ) ) {
-	add_filter(
-		'allowed_block_types_all',
-		function ( $allowed_block_types, $editor_context ) {
-			// Only apply to posts.
-			if ( isset( $editor_context->post ) && 'post' === $editor_context->post->post_type ) {
-				return array(
-					'core/paragraph',
-					'core/heading',
-					'core/list',
-					'core/list-item',
-					'core/image',
-					'core/quote',
-					'core/separator',
-					'core/code',
-					'core/preformatted',
-				);
-			}
-			return $allowed_block_types;
-		},
-		10,
-		2
-	);
-}
-
 // Disable attachment pages. WordPress then redirects them to the file, as it
 // does by default on sites created with version 6.4 or later.
 if ( in_array( 'redirect_attachments', $quevedo_settings['features'], true ) ) {
