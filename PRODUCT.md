@@ -1,6 +1,6 @@
 # Product design
 
-Where Quevedo could go after 1.5. This is a design document, not a development plan: it records the concept, what is settled, and what is still open. Nothing here is implemented or scheduled.
+Where Quevedo could go after 1.5. This is a design document, not a development plan: it records the concept, what is settled, and what is still open. There is a prototype of the editor (see [The prototype](#the-prototype)); nothing else is implemented or scheduled.
 
 Started on 2026-12-23 from a conversation between Nilo and Claude. Items marked **(proposal)** came up in that conversation but Nilo has not confirmed them.
 
@@ -56,12 +56,16 @@ It should be completely obvious to use, like a word processor from the nineties.
 - An allow list by design: the editor only has what it needs, instead of hiding parts of a bigger one.
 - The writer never sees or needs to know about blocks.
 - Images belong to the layout stage, not to writing.
-- Three or four writing environments to choose from, in the style of Typora: for example, white background with a modern sans serif, cream background with a traditional serif, and dark. They do not try to match the site's theme.
+- The toolbar has, in this order: Text, H2 to H6, bulleted list, numbered list, quote, bold, italic, and link. There is no H1, because that is the title: a pasted H1 becomes an H2.
+- When the toolbar does not fit, the least used elements move to a "⋯" menu, starting with the lower heading levels. Text, bold, italic, and link are always visible. On small screens the tools have their own line.
+- Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme.
+- It saves on its own. The status text is in the bottom left corner, out of the way.
+- It has to work well on phones, with the toolbar and the status always visible above the on-screen keyboard.
 
 Details **(proposal)**:
 
-- Elements: bold, italic, link, two heading levels, bulleted and numbered lists, and quote. Not sure about code and separator. No tables.
-- Markdown shortcuts (`##`, `-`, `>`) also work for those who know them, but nobody needs them.
+- Markdown shortcuts (`##`, `-`, `>`, `1.`) also work for those who know them, but nobody needs them.
+- No code, separator, or tables.
 
 ## Getting in
 
@@ -109,7 +113,6 @@ Not part of the first version, but the design should not get in its way.
 - **Shortcodes in the editor.** `[year]` always returns the current year, so an article that uses it would change every January. Is it useful inside a post?
 - **Simplify editor blocks.** It restricts the block editor for all posts, which is now the layout stage and needs the full set of blocks. Remove it, or keep it as an independent option?
 - **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
-- **The editing engine.** See the research below. The proposal needs a prototype before deciding.
 
 ## Research: the editing engine
 
@@ -120,7 +123,28 @@ Looked into on 2026-12-23. The reference is the reply box of the WordPress.org s
 - **isolated-block-editor is a risky one.** It still gets releases (2.31.0, October 2026), but it calls itself experimental and is tied to specific versions of the Gutenberg packages.
 - **WordPress already includes the pieces.** The `wp-block-editor` script has the canvas, the block toolbar and a fixed toolbar setting, and there is an [official guide](https://github.com/WordPress/gutenberg/blob/trunk/docs/how-to-guides/platform/custom-block-editor.md) to building a custom editor with them. Checked in the files of WordPress 7.1.4, not tried.
 
-**(proposal)** Build the editor on the components included in WordPress. The engine is maintained by core and there is nothing to bundle; Quevedo only maintains its own toolbar, screen, and saving. The risk is that it still feels like blocks and not like a word processor, for example when selecting text across paragraphs. That is what a prototype has to answer.
+The way to go is to build the editor on the components included in WordPress. The engine is maintained by core and there is nothing to bundle; Quevedo only maintains its own toolbar, screen, and saving. The risk was that it would still feel like blocks and not like a word processor, and the prototype answered that.
+
+## The prototype
+
+In the branch `experiment/writing-editor`, folder `writer/`. It is a working editor with the "Write" button, automatic saving, and "Review and publish", but without the writing stage, the list of texts, or the writer role: texts are normal drafts.
+
+Nilo tried it on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
+
+What it showed:
+
+- Selecting across paragraphs, and applying bold or quote to the selection, works like in a word processor.
+- Pasted text loses colors and sizes, and keeps links, lists, and headings.
+- WordPress refuses to save a post with no title and no content. The writer needs an exception, or deleted text comes back.
+- Several details rely on internal parts of the block editor (hiding its interface, the slots of the formatting buttons, the styles of the canvas), so it has to be tested with every WordPress release.
+
+Still to polish:
+
+- Cmd+A selects the paragraph first; it takes a second one to select everything, and then bold is disabled.
+- Pasted images, code, and tables are not cleaned up well.
+- The "⋯" menu does not mark the current element.
+- The bar takes three lines on 320-pixel screens.
+- Not tried on an iPhone.
 
 ## First test
 
