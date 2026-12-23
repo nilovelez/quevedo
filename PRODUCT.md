@@ -36,14 +36,14 @@ Rules:
 - **It is one way.** Once a text leaves the writing stage, it cannot be opened in Quevedo again. This avoids having to deal with blocks and styles that Quevedo does not understand.
 - **Quevedo never publishes.** Every text goes through the block editor before it is published, so Quevedo does not need to ask for categories, excerpt or featured image.
 - **Quevedo only holds unpublished texts.** Its list is what is still being written, never a mix of drafts and published posts. Corrections after publishing are made in the block editor.
-- **Texts in the writing stage are visible in WordPress.** Opening one in the block editor shows a warning and asks whether to move it to the next stage. Accepting removes the mark.
+- **Texts in the writing stage are visible in WordPress.** The list of posts leaves them out, but has an "In writing" link, with their number, that goes to the list in Quevedo. Opening one in the block editor through a direct link shows a warning and asks whether to move it to the next stage. Accepting removes the mark.
+- **A text is in one place or the other, never in both.** In Quevedo while it is being written, in Posts from then on. Drafts that already exist stay in Posts.
 - **The result is a normal post.** Texts are saved as standard WordPress blocks. If the plugin is removed, the content stays intact.
 
 Details **(proposal)**:
 
 - The block editor opens with the post settings sidebar visible, because that is where the excerpt, categories and featured image are.
 - A text marked as ready is still in Quevedo, so it can go back to writing if the reviewer asks for changes. It only leaves for good when someone with permission opens it in the block editor and accepts the warning.
-- The warning in the block editor also offers "Keep writing in Quevedo".
 - Leaving the writing stage saves a revision, so a clean copy of the text is kept.
 - When opening a text, Quevedo checks that it only has elements it knows, because other plugins or the mobile app could have changed it. If not, it says so and leaves the content alone.
 
@@ -69,12 +69,14 @@ Details **(proposal)**:
 
 ## Getting in
 
-- A button in the admin bar, clearly different from "New post", opens an empty text ready to write.
-- A menu in the dashboard lists the texts being written.
+- A "Write" button in the admin bar opens an empty text ready to write. "New post" is not changed: it still opens the block editor.
+- A top-level "Writing" menu, without submenus, opens the list of texts being written, with a "Write" button above it.
+- The list shows the last edited text first, with its title (or its first words), when it was edited, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Review and publish" and "Trash".
+- The close button of the editor goes back to the list.
+- Leaving the writing stage always goes through the same confirmation, which offers to keep writing.
 
 Details **(proposal)**:
 
-- The menu is a top-level one, not a subsection of Posts, because for a writer-only user it would be the only one.
 - A new text opens with the cursor in the body. The title is optional until the text leaves Quevedo.
 
 ## What happens to the current plugin
@@ -108,11 +110,19 @@ Not part of the first version, but the design should not get in its way.
 
 ## Open questions
 
-- **The mark.** Custom post status, post meta or something else. A status is possible because nothing in the writing stage is published, but the block editor has never integrated custom statuses well.
 - **The ready mark.** Can the writer still edit a text marked as ready? Can it go back to writing, also after it reaches the block editor? It depends on how the post status ends up working, so it waits until there is something to try.
 - **Shortcodes in the editor.** `[year]` always returns the current year, so an article that uses it would change every January. Is it useful inside a post?
 - **Simplify editor blocks.** It restricts the block editor for all posts, which is now the layout stage and needs the full set of blocks. Remove it, or keep it as an independent option?
 - **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
+
+## The mark
+
+A custom post status, `quevedo-writing`. It works because nothing in the writing stage is published and the block editor never opens a text that has it.
+
+- When the plugin is deactivated, all the texts in the writing stage become drafts, because WordPress would not show them anywhere. Reactivating it does not bring them back to the list. Deleting the plugin's files without deactivating it skips this step.
+- WordPress fixes the permalink of any post that is not a draft, so the first words of the title would stay in it. It is cleared when the text leaves the stage.
+- A text restored from the trash goes back to the writing stage.
+- An editor left open in another tab cannot change a text that has already left the stage.
 
 ## Research: the editing engine
 
@@ -127,9 +137,9 @@ The way to go is to build the editor on the components included in WordPress. Th
 
 ## The prototype
 
-In the branch `experiment/writing-editor`, folder `writer/`. It is a working editor with the "Write" button, automatic saving, and "Review and publish", but without the writing stage, the list of texts, or the writer role: texts are normal drafts.
+In the branch `experiment/writing-editor`, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It does not have the writer role or the ready mark: for now, users who cannot publish also go to the block editor, where they can submit for review.
 
-Nilo tried it on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
+Nilo tried the editor on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
 
 What it showed:
 
@@ -145,6 +155,7 @@ Still to polish:
 - The "⋯" menu does not mark the current element.
 - The bar takes three lines on 320-pixel screens.
 - Not tried on an iPhone.
+- On phones, WordPress hides the "Write" button of the admin bar.
 
 ## First test
 
