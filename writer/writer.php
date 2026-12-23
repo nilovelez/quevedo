@@ -17,6 +17,7 @@ require __DIR__ . '/room.php';
 require __DIR__ . '/lock.php';
 require __DIR__ . '/version.php';
 require __DIR__ . '/welcome.php';
+require __DIR__ . '/editor-settings.php';
 
 add_action(
 	'admin_menu',
@@ -175,6 +176,7 @@ add_action(
 				'lock'      => implode( ':', wp_set_post_lock( $post->ID ) ),
 				'lockNonce' => wp_create_nonce( 'update-post_' . $post->ID ),
 				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+				'settings'  => get_editor_settings(),
 				// Styles and scripts that the editor canvas loads inside its iframe.
 				'assets'    => _wp_get_iframed_editor_assets(),
 			)

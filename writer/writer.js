@@ -793,9 +793,7 @@
 
 	function Writer() {
 		const [ blocks, onInput, onChange ] = useEntityBlockEditor( 'postType', 'post', { id: POST_ID } );
-		const [ environment, setEnvironment ] = useState(
-			() => window.localStorage.getItem( 'quevedoEnvironment' ) || 'light'
-		);
+		const [ environment, setEnvironment ] = useState( config.settings.theme );
 		const { undo, redo } = useDispatch( coreStore );
 		const { hasUndo, hasRedo } = useSelect(
 			( select ) => ( {
@@ -822,9 +820,20 @@
 		} );
 
 		useEffect( () => {
-			window.localStorage.setItem( 'quevedoEnvironment', environment );
 			document.getElementById( 'quevedo-writer' ).dataset.environment = environment;
 		}, [ environment ] );
+
+		// Kept in the user's profile, to find it the same on any computer.
+		const chooseEnvironment = ( id ) => {
+			setEnvironment( id );
+			wp.apiFetch( {
+				path: '/wp/v2/users/me',
+				method: 'POST',
+				data: { meta: { quevedo_editor_settings: { ...config.settings, theme: id } } },
+			} ).catch( () => {
+				// The theme is already on the screen; only remembering it has failed.
+			} );
+		};
 
 		// The canvas repeats its keyboard events here, outside the iframe.
 		useEffect( () => {
@@ -877,7 +886,7 @@
 									className: 'quevedo-writer__environment',
 									label,
 									'aria-pressed': id === environment,
-									onClick: () => setEnvironment( id ),
+									onClick: () => chooseEnvironment( id ),
 								},
 								// Half paper, half ink.
 								el( 'span', {

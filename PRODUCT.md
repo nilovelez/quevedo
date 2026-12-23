@@ -74,7 +74,7 @@ It should be completely obvious to use, like a word processor from the nineties.
 - Images belong to the layout stage, not to writing.
 - The toolbar has, in this order: Text, H2 to H6, bulleted list, numbered list, quote, bold, italic, and link. There is no H1, because that is the title: a pasted H1 becomes an H2.
 - When the toolbar does not fit, the least used elements move to a "⋯" menu, starting with the lower heading levels. Text, bold, italic, and link are always visible. On small screens the tools have their own line.
-- Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme.
+- Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme. Each user's choice is kept in their profile, in a single user meta for all the editor settings (`quevedo_editor_settings`), so it is the same on any computer. There is no settings screen for it.
 - It saves on its own, and there is no save button, because it would suggest that anything not saved by hand is lost. The status text is in the bottom left corner, out of the way: an empty text says "Saves automatically as you write", and a saved one "✓ Saved". Cmd+S or Ctrl+S saves right away.
 - It has to work well on phones, with the toolbar and the status always visible above the on-screen keyboard.
 
