@@ -433,9 +433,13 @@
 		next( { ...options, headers: { ...options.headers, 'X-Quevedo-Writer': '1' } } )
 	);
 
-	function isEmptyRecord( record ) {
+	function getContent( record ) {
 		const content = 'function' === typeof record.content ? record.content( record ) : record.content;
-		return ! record.title?.trim() && ! content?.trim();
+		return content?.trim() || '';
+	}
+
+	function isEmptyRecord( record ) {
+		return ! record.title?.trim() && ! getContent( record );
 	}
 
 	function useSaving() {
@@ -444,13 +448,15 @@
 		const [ hasSaved, setHasSaved ] = useState( ! config.isNew );
 		const failures = useRef( 0 );
 		const retryAt = useRef( 0 );
-		const { edits, hasEdits, isEmpty, wasEmpty, isSaving, error } = useSelect( ( select ) => {
+		const { edits, hasEdits, isEmpty, isSameText, isSaving, error } = useSelect( ( select ) => {
 			const core = select( coreStore );
+			const edited = core.getEditedEntityRecord( 'postType', 'post', POST_ID );
+			const saved = core.getRawEntityRecord( 'postType', 'post', POST_ID );
 			return {
 				edits: core.getEntityRecordEdits( 'postType', 'post', POST_ID ),
 				hasEdits: core.hasEditsForEntityRecord( 'postType', 'post', POST_ID ),
-				isEmpty: isEmptyRecord( core.getEditedEntityRecord( 'postType', 'post', POST_ID ) ),
-				wasEmpty: isEmptyRecord( core.getRawEntityRecord( 'postType', 'post', POST_ID ) ),
+				isEmpty: isEmptyRecord( edited ),
+				isSameText: edited.title === saved.title && getContent( edited ) === getContent( saved ),
 				isSaving: core.isSavingEntityRecord( 'postType', 'post', POST_ID ),
 				error: core.getLastEntitySaveError( 'postType', 'post', POST_ID ),
 			};
@@ -458,7 +464,7 @@
 		// A new text does not exist until something is written in it.
 		const isUntouched = ! hasSaved && isEmpty;
 		// The empty paragraph to start writing in is not a change.
-		const isDirty = hasEdits && ! isUntouched && ! ( isEmpty && wasEmpty );
+		const isDirty = hasEdits && ! isUntouched && ! isSameText;
 
 		async function save() {
 			const core = registry.select( coreStore );
@@ -519,7 +525,10 @@
 		} else if ( isDirty ) {
 			status = __( 'Not saved yet', 'quevedo' );
 		} else if ( hasSaved ) {
-			status = __( 'Saved', 'quevedo' );
+			status = '✓ ' + __( 'Saved', 'quevedo' );
+		} else if ( isUntouched ) {
+			// There is no save button, so say it before anybody looks for one.
+			status = __( 'Saves automatically as you write', 'quevedo' );
 		}
 		return { save, status, isFailing, isUntouched };
 	}
