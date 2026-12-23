@@ -2,7 +2,7 @@
 
 WordPress plugin published on WordPress.org. Version 1.5 is published on WordPress.org (SVN r3753561) and on GitHub (tag v1.5): fixes from the code analysis, security, accessibility, PHP 8.2, and translations only from translate.wordpress.org. The code passes WPCS and Plugin Check with no errors.
 
-No work in progress and no blockers. Next: whatever comes up in the backlog or from users.
+In progress: product design for a remake of the plugin as a word processor for WordPress, in `PRODUCT.md`. No code yet and no blockers. Next: settle the open questions and proposals in that document with Nilo.
 
 ## Machine
 
@@ -27,6 +27,7 @@ Version 1.5 was published on 2026-10-18 by Claude, step by step with Nilo's conf
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-23: product design conversation with Nilo, written up in PRODUCT.md: a word processor for WordPress, as a writing stage before the block editor. Points marked "(proposal)" are not confirmed. No code changes.
 - 2026-11-04: moved to bender. composer install and lint clean; SVN sparse checkout redone (trunk identical to v1.5), credentials not cached yet; Studio site recreated in /Volumes/Datos/scratch/quevedo.
 - 2026-11-04: preparing the move to bender (Mac mini M1); repo and memory checked. Machine-specific setup listed under "Pending: migration to bender".
 
