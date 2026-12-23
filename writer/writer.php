@@ -24,7 +24,8 @@ add_action(
 			'edit_posts',
 			'quevedo-writer',
 			__NAMESPACE__ . '\writer_page_callback',
-			'dashicons-edit-large',
+			// The icon comes from quill.css.
+			'none',
 			4
 		);
 	}
@@ -39,13 +40,32 @@ add_action(
 		$admin_bar->add_node(
 			array(
 				'id'    => 'quevedo-writer',
-				'title' => __( 'Write', 'quevedo' ),
+				'title' => '<span class="ab-icon quevedo-quill" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'Write', 'quevedo' ) . '</span>',
 				'href'  => get_writer_url(),
+			)
+		);
+		// Only visible on small screens, instead of the other one.
+		$admin_bar->add_node(
+			array(
+				'id'    => 'quevedo-room',
+				'title' => '<span class="ab-icon quevedo-quill" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'Writing', 'quevedo' ) . '</span>',
+				'href'  => get_room_url(),
 			)
 		);
 	},
 	75
 );
+
+/**
+ * Loads the icon of the menu and the admin bar.
+ */
+function enqueue_quill() {
+	if ( is_admin() || ( is_admin_bar_showing() && current_user_can( 'edit_posts' ) ) ) {
+		wp_enqueue_style( 'quevedo-quill', plugin_dir_url( __FILE__ ) . 'quill.css', array(), filemtime( __DIR__ . '/quill.css' ) );
+	}
+}
+add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\enqueue_quill' );
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_quill' );
 
 /**
  * Whether the current screen is the editor, and not the list of texts.

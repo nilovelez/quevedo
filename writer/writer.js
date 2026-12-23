@@ -604,7 +604,7 @@
 					el(
 						'div',
 						{ className: 'quevedo-writer__group' },
-						el( Button, { size: 'compact', icon: 'no-alt', label: __( 'Close', 'quevedo' ), onClick: async () => {
+						el( Button, { size: 'compact', icon: 'arrow-left-alt', label: __( 'Back to your texts', 'quevedo' ), onClick: async () => {
 							await save();
 							window.location.href = config.exitUrl;
 						} } ),

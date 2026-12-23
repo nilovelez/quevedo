@@ -72,7 +72,8 @@ Details **(proposal)**:
 - A "Write" button in the admin bar opens an empty text ready to write. "New post" is not changed: it still opens the block editor.
 - A top-level "Writing" menu, without submenus, opens the list of texts being written, with a "Write" button above it.
 - The list shows the last edited text first, with its title (or its first words), when it was edited, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Review and publish" and "Trash".
-- The close button of the editor goes back to the list.
+- The back arrow of the editor saves and goes back to the list.
+- Quevedo has its own icon, a quill, in the menu, the admin bar and the "Write" button. On small screens the admin bar shows only the quill, next to "+", and it opens the list.
 - Leaving the writing stage always goes through the same confirmation, which offers to keep writing.
 
 Details **(proposal)**:
@@ -155,7 +156,6 @@ Still to polish:
 - The "⋯" menu does not mark the current element.
 - The bar takes three lines on 320-pixel screens.
 - Not tried on an iPhone.
-- On phones, WordPress hides the "Write" button of the admin bar.
 
 ## First test
 
