@@ -425,7 +425,7 @@
 
 	// Selects the whole text as if it were a single one, so that it can get a format,
 	// be replaced or be deleted.
-	function selectAllText( registry ) {
+	function selectAllText( registry, canSelectAcross ) {
 		const { getBlocks, getBlockRootClientId } = registry.select( blockEditorStore );
 		const { multiSelect, selectionChange } = registry.dispatch( blockEditorStore );
 		const blocks = getBlocks();
@@ -436,6 +436,7 @@
 		// the whole elements.
 		if (
 			! first ||
+			( first !== last && ! canSelectAcross ) ||
 			getBlockRootClientId( first.clientId ) !== getBlockRootClientId( last.clientId ) ||
 			blocks.some( ( { name } ) => 'core/missing' === name )
 		) {
@@ -1118,7 +1119,9 @@
 					// WordPress selects only the paragraph the first time.
 					event.preventDefault();
 					event.stopPropagation();
-					selectAllText( registry );
+					// Until WordPress 7.2, each element was a separate text for the browser,
+					// and the keys came from it instead of from the whole canvas.
+					selectAllText( registry, ! event.target.closest( '[data-block]' ) );
 				} else if ( 1 === event.key.length && ! event.metaKey && ! event.ctrlKey ) {
 					// Typing over whole elements replaces them, as with any other selection.
 					const { getMultiSelectedBlockClientIds, getSelectionStart } = registry.select( blockEditorStore );

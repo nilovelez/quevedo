@@ -3,7 +3,6 @@
  * Only one person writes in a text at a time. It uses the post lock included in
  * WordPress, the same one that the block editor and the list of posts use.
  *
- *
  * @package WordPress
  * @subpackage Quevedo
  */

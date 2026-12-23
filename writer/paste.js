@@ -1,7 +1,6 @@
 /**
  * Prepares what is pasted in the writing editor, before WordPress turns it into
  * blocks: images are left out, tables become text and code keeps its lines.
- *
  */
 window.quevedoPaste = ( function () {
 	const KNOWN_BLOCKS = [ 'paragraph', 'heading', 'list', 'list-item', 'quote', 'code' ];

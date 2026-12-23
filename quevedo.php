@@ -79,7 +79,7 @@ add_action(
 			),
 		);
 
-		// Prototype of the writing editor.
+		// The writing editor.
 		require plugin_dir_path( __FILE__ ) . 'writer/writer.php';
 
 		if ( is_admin() ) {
