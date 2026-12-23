@@ -1,0 +1,48 @@
+/* The Quevedo icon: a quill that takes the color of the text around it. */
+
+#toplevel_page_quevedo-writer .wp-menu-image::before,
+#wpadminbar .quevedo-quill::before,
+.quevedo-room .page-title-action::before {
+	background: currentColor;
+	content: "";
+	display: inline-block;
+	height: 24px;
+	-webkit-mask: url(quill.svg) center / contain no-repeat;
+	mask: url(quill.svg) center / contain no-repeat;
+	padding: 0;
+	width: 24px;
+}
+
+#adminmenu #toplevel_page_quevedo-writer .wp-menu-image::before {
+	margin-top: 5px;
+	padding: 0;
+}
+
+#wpadminbar .quevedo-quill::before {
+	top: 0;
+}
+
+.quevedo-room .page-title-action::before {
+	height: 18px;
+	margin-right: 4px;
+	vertical-align: -4px;
+	width: 18px;
+}
+
+/* On small screens the admin bar only shows icons, and this one opens the list. */
+#wpadminbar #wp-admin-bar-quevedo-room {
+	display: none;
+}
+
+@media screen and (max-width: 782px) {
+	#wpadminbar #wp-admin-bar-quevedo-room {
+		display: block;
+		position: static;
+	}
+
+	#wpadminbar .quevedo-quill::before {
+		height: 30px;
+		margin: 8px 11px;
+		width: 30px;
+	}
+}

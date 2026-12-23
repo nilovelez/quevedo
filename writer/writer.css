@@ -1,0 +1,162 @@
+/* The dashboard behind the writer must not scroll. */
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
+/* The writer covers the whole dashboard. */
+#quevedo-writer {
+	--quevedo-paper: #fff;
+	--quevedo-ink: #1e1e1e;
+	--quevedo-line: #ddd;
+
+	background: var(--quevedo-paper);
+	color: var(--quevedo-ink);
+	display: flex;
+	flex-direction: column;
+	/* Set in writer.js: the part of the page that the on-screen keyboard leaves visible. */
+	height: var(--quevedo-height, 100%);
+	left: 0;
+	position: fixed;
+	right: 0;
+	top: var(--quevedo-top, 0);
+	z-index: 99999;
+}
+
+#quevedo-writer[data-environment="sepia"] {
+	--quevedo-paper: #f8f1e3;
+	--quevedo-ink: #3b3226;
+	--quevedo-line: #e2d6bd;
+}
+
+#quevedo-writer[data-environment="dark"] {
+	--quevedo-paper: #1c1d20;
+	--quevedo-ink: #d8d8d4;
+	--quevedo-line: #37393e;
+}
+
+.quevedo-writer__bar {
+	align-items: center;
+	border-bottom: 1px solid var(--quevedo-line);
+	display: flex;
+	gap: 8px 16px;
+	justify-content: space-between;
+	padding: 8px 16px;
+}
+
+/* The elements that do not fit here go to a menu. The padding leaves room for the focus ring. */
+.quevedo-writer__tools {
+	flex: 1;
+	margin: -4px 0;
+	min-width: 0;
+	overflow: hidden;
+	padding: 4px;
+}
+
+.quevedo-writer__tools .quevedo-writer__group {
+	margin: 0 auto;
+	width: max-content;
+}
+
+.quevedo-writer__group {
+	align-items: center;
+	display: flex;
+	gap: 4px;
+}
+
+.quevedo-writer__bar .components-button:not(.is-primary) {
+	color: var(--quevedo-ink);
+}
+
+.quevedo-writer__bar .components-button.is-pressed,
+.quevedo-writer__bar .components-button.is-pressed:hover {
+	background: var(--quevedo-ink);
+	color: var(--quevedo-paper);
+}
+
+.quevedo-writer__bar .components-button:not(.is-primary):is(:disabled, [aria-disabled="true"]) {
+	color: var(--quevedo-ink);
+	opacity: 0.4;
+}
+
+.quevedo-writer__separator {
+	background: var(--quevedo-line);
+	height: 24px;
+	margin: 0 6px;
+	width: 1px;
+}
+
+.quevedo-writer__bar .quevedo-writer__environment.components-button,
+.quevedo-writer__bar .quevedo-writer__environment.components-button:hover {
+	background: transparent;
+	justify-content: center;
+	min-width: 24px;
+	padding: 0;
+	width: 24px;
+}
+
+.quevedo-writer__swatch {
+	border: 1px solid #8c8c8c;
+	border-radius: 50%;
+	height: 16px;
+	width: 16px;
+}
+
+.quevedo-writer__environment[aria-pressed="true"] .quevedo-writer__swatch {
+	outline: 2px solid var(--quevedo-ink);
+	outline-offset: 2px;
+}
+
+.quevedo-writer__status {
+	background: var(--quevedo-paper);
+	bottom: 0;
+	color: color-mix(in srgb, var(--quevedo-ink) 65%, var(--quevedo-paper));
+	font-size: 12px;
+	left: 0;
+	padding: 8px 16px;
+	pointer-events: none;
+	position: absolute;
+}
+
+.quevedo-writer__status:empty {
+	display: none;
+}
+
+.quevedo-writer__status.is-failing {
+	color: var(--quevedo-ink);
+	font-weight: 600;
+}
+
+.quevedo-writer__canvas {
+	flex: 1;
+	min-height: 0;
+	position: relative;
+}
+
+/* On small screens, the tools have their own line. */
+@media (max-width: 782px) {
+	.quevedo-writer__bar {
+		flex-wrap: wrap;
+		padding: 8px;
+	}
+
+	.quevedo-writer__tools {
+		flex-basis: 100%;
+		order: 1;
+	}
+
+	/* Below the text, so that it does not cover the line being written. */
+	.quevedo-writer__status {
+		padding: 4px 16px;
+		position: static;
+	}
+}
+
+/* No block interface: this is a sheet of paper. */
+#quevedo-writer .block-editor-block-list__empty-block-inserter,
+#quevedo-writer .block-editor-block-list__insertion-point,
+#quevedo-writer .block-editor-block-list__block-side-inserter-popover {
+	display: none;
+}

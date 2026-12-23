@@ -1,0 +1,185 @@
+<?php
+/**
+ * Prototype of the writing editor. Experimental, not for release.
+ *
+ * @package WordPress
+ * @subpackage Quevedo
+ */
+
+namespace quevedo;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require __DIR__ . '/stage.php';
+require __DIR__ . '/room.php';
+
+add_action(
+	'admin_menu',
+	function () {
+		add_menu_page(
+			__( 'Writing', 'quevedo' ),
+			__( 'Writing', 'quevedo' ),
+			'edit_posts',
+			'quevedo-writer',
+			__NAMESPACE__ . '\writer_page_callback',
+			// The icon comes from quill.css.
+			'none',
+			4
+		);
+	}
+);
+
+add_action(
+	'admin_bar_menu',
+	function ( $admin_bar ) {
+		if ( ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+		$admin_bar->add_node(
+			array(
+				'id'    => 'quevedo-writer',
+				'title' => '<span class="ab-icon quevedo-quill" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'Write', 'quevedo' ) . '</span>',
+				'href'  => get_writer_url(),
+			)
+		);
+		// Only visible on small screens, instead of the other one.
+		$admin_bar->add_node(
+			array(
+				'id'    => 'quevedo-room',
+				'title' => '<span class="ab-icon quevedo-quill" aria-hidden="true"></span><span class="ab-label">' . esc_html__( 'Writing', 'quevedo' ) . '</span>',
+				'href'  => get_room_url(),
+			)
+		);
+	},
+	75
+);
+
+/**
+ * Loads the icon of the menu and the admin bar.
+ */
+function enqueue_quill() {
+	if ( is_admin() || ( is_admin_bar_showing() && current_user_can( 'edit_posts' ) ) ) {
+		wp_enqueue_style( 'quevedo-quill', plugin_dir_url( __FILE__ ) . 'quill.css', array(), filemtime( __DIR__ . '/quill.css' ) );
+	}
+}
+add_action( 'admin_enqueue_scripts', __NAMESPACE__ . '\enqueue_quill' );
+add_action( 'wp_enqueue_scripts', __NAMESPACE__ . '\enqueue_quill' );
+
+/**
+ * Whether the current screen is the editor, and not the list of texts.
+ */
+function is_writer_editor() {
+	return null !== filter_input( INPUT_GET, 'post' );
+}
+
+/**
+ * Returns the post to write: the one in the URL, or a new empty one.
+ *
+ * @return \WP_Post
+ */
+function get_writer_post() {
+	$post_id = absint( filter_input( INPUT_GET, 'post', FILTER_VALIDATE_INT ) );
+	if ( ! $post_id ) {
+		return get_default_post_to_edit( 'post', true );
+	}
+
+	$post = get_post( $post_id );
+	if ( ! $post || 'post' !== $post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
+		wp_die( esc_html__( 'You cannot edit this text.', 'quevedo' ) );
+	}
+	if ( 'auto-draft' !== $post->post_status && ! is_in_writing( $post_id ) ) {
+		wp_die( esc_html__( 'This text is no longer in the writing stage.', 'quevedo' ) );
+	}
+	return $post;
+}
+
+add_action(
+	'admin_enqueue_scripts',
+	function ( $hook_suffix ) {
+		if ( 'toplevel_page_quevedo-writer' !== $hook_suffix ) {
+			return;
+		}
+
+		if ( ! is_writer_editor() ) {
+			wp_enqueue_style(
+				'quevedo-room',
+				plugin_dir_url( __FILE__ ) . 'room.css',
+				array(),
+				filemtime( __DIR__ . '/room.css' )
+			);
+			return;
+		}
+
+		$post = get_writer_post();
+
+		wp_enqueue_style(
+			'quevedo-writer',
+			plugin_dir_url( __FILE__ ) . 'writer.css',
+			array( 'wp-components', 'wp-block-editor', 'wp-format-library' ),
+			filemtime( __DIR__ . '/writer.css' )
+		);
+		wp_enqueue_script(
+			'quevedo-writer',
+			plugin_dir_url( __FILE__ ) . 'writer.js',
+			array(
+				'wp-api-fetch',
+				'wp-block-editor',
+				'wp-block-library',
+				'wp-blocks',
+				'wp-components',
+				'wp-core-data',
+				'wp-data',
+				'wp-element',
+				'wp-format-library',
+				'wp-hooks',
+				'wp-i18n',
+				'wp-rich-text',
+			),
+			filemtime( __DIR__ . '/writer.js' ),
+			true
+		);
+		wp_localize_script(
+			'quevedo-writer',
+			'quevedoWriter',
+			array(
+				'postId'    => (string) $post->ID,
+				'isNew'     => 'auto-draft' === $post->post_status ? '1' : '',
+				'writerUrl' => get_writer_url( $post->ID ),
+				'reviewUrl' => get_review_url( $post->ID ),
+				'exitUrl'   => get_room_url(),
+				'status'    => WRITING_STATUS,
+				// Styles and scripts that the editor canvas loads inside its iframe.
+				'assets'    => _wp_get_iframed_editor_assets(),
+			)
+		);
+	}
+);
+
+// Ask the browser to shrink the page when the on-screen keyboard opens, instead
+// of covering it. Supported by Chrome on Android; writer.js covers the rest.
+add_filter(
+	'admin_viewport_meta',
+	function ( $viewport_meta ) {
+		$screen = get_current_screen();
+		if ( $screen && 'toplevel_page_quevedo-writer' === $screen->id && is_writer_editor() ) {
+			$viewport_meta .= ',interactive-widget=resizes-content';
+		}
+		return $viewport_meta;
+	}
+);
+
+/**
+ * Prints the editor, the confirmation to leave the writing stage or the list of texts.
+ */
+function writer_page_callback() {
+	$review_id = absint( filter_input( INPUT_GET, 'review', FILTER_VALIDATE_INT ) );
+	if ( is_writer_editor() ) {
+		echo '<div id="quevedo-writer"></div>';
+	} elseif ( $review_id ) {
+		print_review_confirmation( $review_id );
+	} else {
+		print_room();
+	}
+}

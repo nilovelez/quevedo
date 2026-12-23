@@ -59,7 +59,7 @@ It should be completely obvious to use, like a word processor from the nineties.
 - The toolbar has, in this order: Text, H2 to H6, bulleted list, numbered list, quote, bold, italic, and link. There is no H1, because that is the title: a pasted H1 becomes an H2.
 - When the toolbar does not fit, the least used elements move to a "⋯" menu, starting with the lower heading levels. Text, bold, italic, and link are always visible. On small screens the tools have their own line.
 - Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme.
-- It saves on its own. The status text is in the bottom left corner, out of the way.
+- It saves on its own, and there is no save button, because it would suggest that anything not saved by hand is lost. The status text is in the bottom left corner, out of the way: an empty text says "Saves automatically as you write", and a saved one "✓ Saved". Cmd+S or Ctrl+S saves right away.
 - It has to work well on phones, with the toolbar and the status always visible above the on-screen keyboard.
 
 Details **(proposal)**:
@@ -72,7 +72,8 @@ Details **(proposal)**:
 - A "Write" button in the admin bar opens an empty text ready to write. "New post" is not changed: it still opens the block editor.
 - A top-level "Writing" menu, without submenus, opens the list of texts being written, with a "Write" button above it.
 - The list shows the last edited text first, with its title (or its first words), when it was edited, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Review and publish" and "Trash".
-- The close button of the editor goes back to the list.
+- The back arrow of the editor saves and goes back to the list.
+- Quevedo has its own icon, a quill, in the menu, the admin bar and the "Write" button. On small screens the admin bar shows only the quill, next to "+", and it opens the list.
 - Leaving the writing stage always goes through the same confirmation, which offers to keep writing.
 
 Details **(proposal)**:
@@ -155,7 +156,6 @@ Still to polish:
 - The "⋯" menu does not mark the current element.
 - The bar takes three lines on 320-pixel screens.
 - Not tried on an iPhone.
-- On phones, WordPress hides the "Write" button of the admin bar.
 
 ## First test
 
