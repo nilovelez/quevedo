@@ -6,7 +6,7 @@
  * Author: Nilo Velez
  * Author URI: https://www.nilovelez.com
  * Text Domain: quevedo
- * Requires at least: 5.9
+ * Requires at least: 7.0
  * Requires PHP: 8.2
 
  * License: GPLv2 or later

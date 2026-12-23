@@ -231,10 +231,11 @@ window.quevedoPaste = ( function () {
 			if ( html ) {
 				clipboardData.setData( 'text/html', html );
 			}
+			const newEvent = new ClipboardEvent( 'paste', { bubbles: true, cancelable: true, composed: true } );
+			// Firefox does not take it as an option of the event.
+			Object.defineProperty( newEvent, 'clipboardData', { value: clipboardData } );
 			isOurs = true;
-			event.target.dispatchEvent(
-				new ClipboardEvent( 'paste', { clipboardData, bubbles: true, cancelable: true, composed: true } )
-			);
+			event.target.dispatchEvent( newEvent );
 			isOurs = false;
 		};
 

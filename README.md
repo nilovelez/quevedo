@@ -33,7 +33,7 @@ If another plugin already has a shortcode with one of these names, Quevedo does 
 
 ## Requirements
 
-- WordPress 5.9 or higher
+- WordPress 7.0 or higher
 - PHP 8.2 or higher
 - Tested up to WordPress 7.1
 

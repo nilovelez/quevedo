@@ -223,7 +223,8 @@ What it showed:
 
 Still to polish:
 
-- Not tried on an iPhone.
+- Not tried on an iPhone, or on Safari itself. All the tests pass on Chrome, Firefox and WebKit, the engine of Safari.
+- On Firefox, typing over a selection of several paragraphs loses the first letter. The block editor has the same problem.
 
 ## First test
 

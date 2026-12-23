@@ -1,7 +1,7 @@
 === Quevedo – A classic editor for Gutenberg ===
 Contributors: nilovelez
 Tags: writing, blogging, seo, content
-Requires at least: 5.9
+Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 8.2
 Stable tag: 1.5
