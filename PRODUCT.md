@@ -214,6 +214,7 @@ Nilo tried the editor on a computer and on an Android phone on 2026-12-23. The w
 What it showed:
 
 - Selecting across paragraphs, and applying bold or quote to the selection, works like in a word processor.
+- Cmd+A selects the whole text at once. WordPress selects only the paragraph the first time. If there is a list at the start or the end, whole elements are selected, and formats like bold are not available.
 - Pasted text loses colors and sizes, and keeps links, lists, and headings.
 - WordPress does not clean up pasted images, code, and tables well when their blocks are missing, so `paste.js` prepares them first.
 - WordPress refuses to save a post with no title and no content. The writer needs an exception, or deleted text comes back.
@@ -221,9 +222,6 @@ What it showed:
 
 Still to polish:
 
-- Cmd+A selects the paragraph first; it takes a second one to select everything, and then bold is disabled.
-- The "⋯" menu does not mark the current element.
-- The bar takes three lines on 320-pixel screens.
 - Not tried on an iPhone.
 
 ## First test

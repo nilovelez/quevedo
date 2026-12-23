@@ -2,7 +2,7 @@
 /**
  * The post lock tells people apart, but not the devices of the same person. This
  * notices that a text has changed since it was opened, for example on the phone,
- * so that an old copy left open somewhere else is not saved over it. Experimental.
+ * so that an old copy left open somewhere else is not saved over it.
  *
  * @package WordPress
  * @subpackage Quevedo

@@ -1,5 +1,5 @@
 /**
- * Prototype of the writing editor. Experimental, not for release.
+ * The writing editor.
  *
  * Built on the block editor components included in WordPress, without a build
  * step. The writer only sees a sheet of paper and a toolbar of elements.
@@ -423,6 +423,36 @@
 		return hidden;
 	}
 
+	// Selects the whole text as if it were a single one, so that it can get a format,
+	// be replaced or be deleted.
+	function selectAllText( registry ) {
+		const { getBlocks, getBlockRootClientId } = registry.select( blockEditorStore );
+		const { multiSelect, selectionChange } = registry.dispatch( blockEditorStore );
+		const blocks = getBlocks();
+		const textBlocks = flatten( blocks ).filter( hasText );
+		const first = textBlocks[ 0 ];
+		const last = textBlocks[ textBlocks.length - 1 ];
+		// WordPress cannot select from the text of a list to the text outside it: select
+		// the whole elements.
+		if (
+			! first ||
+			getBlockRootClientId( first.clientId ) !== getBlockRootClientId( last.clientId ) ||
+			blocks.some( ( { name } ) => 'core/missing' === name )
+		) {
+			multiSelect( blocks[ 0 ].clientId, blocks[ blocks.length - 1 ].clientId );
+			return;
+		}
+		const length = getPlainText( last.attributes.content ).length;
+		if ( first === last ) {
+			selectionChange( first.clientId, 'content', 0, length );
+			return;
+		}
+		selectionChange( {
+			start: { clientId: first.clientId, attributeKey: 'content', offset: 0 },
+			end: { clientId: last.clientId, attributeKey: 'content', offset: length },
+		} );
+	}
+
 	// Moves the focus back to the text, with the cursor in the given position.
 	function focusSelection( start, end ) {
 		const canvas = document.querySelector( 'iframe[name="editor-canvas"]' );
@@ -483,7 +513,7 @@
 					el( DropdownMenu, {
 						icon: 'ellipsis',
 						label: __( 'More elements', 'quevedo' ),
-						popoverProps: { placement: 'bottom-end' },
+						popoverProps: { placement: 'bottom-end', className: 'quevedo-writer__more' },
 						toggleProps: { size: 'compact', isPressed: hidden.includes( active ), disabled },
 						controls: ELEMENTS.filter( ( { id } ) => hidden.includes( id ) ).map( ( { id, label } ) => ( {
 							title: label,
@@ -1069,10 +1099,42 @@
 		}, [] );
 	}
 
-	// It has to be inside the canvas, which is a document of its own.
-	function PasteListener( { onImages } ) {
+	// Changes what WordPress does with some keys and with what is pasted. It has to
+	// be inside the canvas, which is a document of its own.
+	function CanvasListeners( { onImages } ) {
 		const ref = useRef();
+		const registry = useRegistry();
+
 		useEffect( () => window.quevedoPaste.listen( ref.current.ownerDocument, onImages ), [] );
+
+		useEffect( () => {
+			const { ownerDocument } = ref.current;
+			const onKeyDown = ( event ) => {
+				const isShortcut = ( event.metaKey || event.ctrlKey ) && ! event.altKey && ! event.shiftKey;
+				if ( 'Escape' === event.key ) {
+					// It would select the whole block and stop the writing.
+					event.stopPropagation();
+				} else if ( isShortcut && 'a' === event.key.toLowerCase() && ! event.target.closest( 'textarea' ) ) {
+					// WordPress selects only the paragraph the first time.
+					event.preventDefault();
+					event.stopPropagation();
+					selectAllText( registry );
+				} else if ( 1 === event.key.length && ! event.metaKey && ! event.ctrlKey ) {
+					// Typing over whole elements replaces them, as with any other selection.
+					const { getMultiSelectedBlockClientIds, getSelectionStart } = registry.select( blockEditorStore );
+					const ids = getMultiSelectedBlockClientIds();
+					if ( ids.length && undefined === getSelectionStart().offset ) {
+						event.preventDefault();
+						event.stopPropagation();
+						const paragraph = createBlock( 'core/paragraph', { content: RichTextData.fromPlainText( event.key ) } );
+						registry.dispatch( blockEditorStore ).replaceBlocks( ids, paragraph, 0, -1 );
+					}
+				}
+			};
+			ownerDocument.addEventListener( 'keydown', onKeyDown, true );
+			return () => ownerDocument.removeEventListener( 'keydown', onKeyDown, true );
+		}, [] );
+
 		return el( 'span', { ref, hidden: true } );
 	}
 
@@ -1100,20 +1162,9 @@
 			el(
 				BlockCanvas,
 				{ height: '100%', styles: getCanvasStyles( ENVIRONMENTS[ environment ] ) },
-				el( PasteListener, { onImages } ),
+				el( CanvasListeners, { onImages } ),
 				el( Title, { onEnter: focusText } ),
-				el(
-					'div',
-					{
-						// Escape would select the whole block and stop the writing.
-						onKeyDownCapture: ( event ) => {
-							if ( 'Escape' === event.key ) {
-								event.stopPropagation();
-							}
-						},
-					},
-					el( BlockList )
-				)
+				el( BlockList )
 			)
 		);
 	}

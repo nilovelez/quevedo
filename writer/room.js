@@ -1,5 +1,5 @@
 /**
- * Dialogs of the list of texts. Experimental.
+ * Dialogs of the list of texts.
  */
 ( function () {
 	// Links that open a dialog about their text: "quevedo-review" or "quevedo-resume".

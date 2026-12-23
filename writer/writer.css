@@ -150,6 +150,17 @@ body {
 	position: relative;
 }
 
+/* The current element, in the menu of the ones that do not fit. */
+.quevedo-writer__more [aria-checked="true"] {
+	font-weight: 600;
+}
+
+.quevedo-writer__more [aria-checked="true"]::after {
+	content: "✓";
+	margin-left: auto;
+	padding-left: 24px;
+}
+
 /* On small screens, the tools have their own line. */
 @media (max-width: 782px) {
 	.quevedo-writer__bar {
@@ -174,4 +185,20 @@ body {
 #quevedo-writer .block-editor-block-list__insertion-point,
 #quevedo-writer .block-editor-block-list__block-side-inserter-popover {
 	display: none;
+}
+
+/* On the smallest ones, only the next environment is visible, so that the bar fits. */
+@media (max-width: 374px) {
+	.quevedo-writer__environment {
+		display: none;
+	}
+
+	.quevedo-writer__environment[aria-pressed="true"] + .quevedo-writer__environment,
+	.quevedo-writer__group:has(.quevedo-writer__environment[aria-pressed="true"] + .quevedo-writer__separator) .quevedo-writer__environment:first-child {
+		display: inline-flex;
+	}
+
+	.quevedo-writer__environment + .quevedo-writer__separator {
+		display: none;
+	}
 }

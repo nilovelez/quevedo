@@ -1,7 +1,7 @@
 <?php
 /**
  * The welcome: explains how writing with Quevedo works. It fills the writing room
- * while it is empty, and activating the plugin goes there. Experimental.
+ * while it is empty, and activating the plugin goes there.
  *
  * @package WordPress
  * @subpackage Quevedo

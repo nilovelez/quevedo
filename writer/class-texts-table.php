@@ -1,7 +1,7 @@
 <?php
 /**
  * The list of texts in the writing room, with the same table as the list of
- * posts. Experimental.
+ * posts.
  *
  * @package WordPress
  * @subpackage Quevedo

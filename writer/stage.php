@@ -1,7 +1,7 @@
 <?php
 /**
  * The writing stage: the status that marks a text as still being written, and
- * the only two ways out of it (review and trash). Experimental.
+ * the only two ways out of it (review and trash).
  *
  * @package WordPress
  * @subpackage Quevedo

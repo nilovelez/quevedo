@@ -1,6 +1,6 @@
 <?php
 /**
- * Prototype of the writing editor. Experimental, not for release.
+ * The writing editor.
  *
  * @package WordPress
  * @subpackage Quevedo

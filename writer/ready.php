@@ -1,7 +1,7 @@
 <?php
 /**
  * The ready mark: people who cannot publish do not go to the block editor, they
- * mark the text as ready for editing and somebody else moves it. Experimental.
+ * mark the text as ready for editing and somebody else moves it.
  *
  * The mark is a post meta with the date when it was set, in UTC. A text without
  * it is still being written. The post status is the same in both cases.

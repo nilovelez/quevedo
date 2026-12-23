@@ -1,7 +1,7 @@
 <?php
 /**
  * The settings of the writing editor, kept for each user. All of them go in a
- * single user meta. For now there is only one: the theme. Experimental.
+ * single user meta. For now there is only one: the theme.
  *
  * @package WordPress
  * @subpackage Quevedo

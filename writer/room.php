@@ -1,7 +1,7 @@
 <?php
 /**
  * The writing room: the list of texts being written, and the dialogs to move one
- * of them to the block editor or to take it over. Experimental.
+ * of them to the block editor or to take it over.
  *
  * @package WordPress
  * @subpackage Quevedo
