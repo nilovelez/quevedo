@@ -71,7 +71,7 @@ It should be completely obvious to use, like a word processor from the nineties.
 - An allow list by design: the editor only has what it needs, instead of hiding parts of a bigger one.
 - The writer never sees or needs to know about blocks.
 - Images belong to the layout stage, not to writing.
-- The toolbar has, in this order: Text, H2 to H6, bulleted list, numbered list, quote, bold, italic, and link. There is no H1, because that is the title: a pasted H1 becomes an H2.
+- The toolbar has, in this order: Text, H2 to H6, bulleted list, numbered list, quote, code, bold, italic, and link. There is no H1, because that is the title: a pasted H1 becomes an H2.
 - When the toolbar does not fit, the least used elements move to a "⋯" menu, starting with the lower heading levels. Text, bold, italic, and link are always visible. On small screens the tools have their own line.
 - Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme. Each user's choice is kept in their profile, in a single user meta for all the editor settings (`quevedo_editor_settings`), so it is the same on any computer. There is no settings screen for it.
 - It saves on its own, and there is no save button, because it would suggest that anything not saved by hand is lost. The status text is in the bottom left corner, out of the way: an empty text says "Saves automatically as you write", and a saved one "✓ Saved". Cmd+S or Ctrl+S saves right away.
@@ -80,7 +80,9 @@ It should be completely obvious to use, like a word processor from the nineties.
 Details **(proposal)**:
 
 - Markdown shortcuts (`##`, `-`, `>`, `1.`) also work for those who know them, but nobody needs them.
-- No code, separator, or tables.
+- Code is part of the text: whoever writes a tutorial needs the example in its place. It is the code block of WordPress (`core/code`), with plain text only. No syntax colors or languages, which belong to the layout stage, and no code inside a sentence.
+- No separator or tables.
+- What is pasted keeps its text and loses what Quevedo does not have. Images are left out, with a notice that says when to add them, and their captions stay. Each row of a table becomes a paragraph, with its cells separated by "|". Code keeps its lines and spaces. The same goes for Markdown and for blocks copied from the block editor.
 
 ## Getting in
 
@@ -216,13 +218,13 @@ What it showed:
 
 - Selecting across paragraphs, and applying bold or quote to the selection, works like in a word processor.
 - Pasted text loses colors and sizes, and keeps links, lists, and headings.
+- WordPress does not clean up pasted images, code, and tables well when their blocks are missing, so `paste.js` prepares them first.
 - WordPress refuses to save a post with no title and no content. The writer needs an exception, or deleted text comes back.
 - Several details rely on internal parts of the block editor (hiding its interface, the slots of the formatting buttons, the styles of the canvas), so it has to be tested with every WordPress release.
 
 Still to polish:
 
 - Cmd+A selects the paragraph first; it takes a second one to select everything, and then bold is disabled.
-- Pasted images, code, and tables are not cleaned up well.
 - The "⋯" menu does not mark the current element.
 - The bar takes three lines on 320-pixel screens.
 - Not tried on an iPhone.

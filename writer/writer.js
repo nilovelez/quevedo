@@ -6,9 +6,10 @@
  */
 ( function ( wp, config ) {
 	const { createElement: el, useEffect, useLayoutEffect, useRef, useState } = wp.element;
-	const { Button, DropdownMenu, Popover, Slot, SlotFillProvider, ToolbarButton } = wp.components;
-	const { BlockCanvas, BlockEditorProvider, BlockList, store: blockEditorStore } = wp.blockEditor;
+	const { Button, DropdownMenu, Popover, Slot, SlotFillProvider, Snackbar, ToolbarButton } = wp.components;
+	const { BlockCanvas, BlockEditorProvider, BlockList, RichText, useBlockProps, store: blockEditorStore } = wp.blockEditor;
 	const { createBlock } = wp.blocks;
+	const { RichTextData } = wp.richText;
 	const { store: coreStore, useEntityBlockEditor, useEntityProp } = wp.coreData;
 	const { useDispatch, useSelect, useRegistry } = wp.data;
 	const { __, sprintf } = wp.i18n;
@@ -23,6 +24,7 @@
 		'core/list',
 		'core/list-item',
 		'core/quote',
+		'core/code',
 		// Keeps the content of blocks that the writer does not know.
 		'core/missing',
 	];
@@ -31,6 +33,7 @@
 	/* Writing environments. */
 
 	const SANS = '-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif';
+	const MONO = 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace';
 	const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
 	const ENVIRONMENTS = {
 		light: { label: __( 'Light', 'quevedo' ), font: SANS, paper: '#fff', ink: '#1e1e1e', link: '#2145e6' },
@@ -87,6 +90,15 @@
 				ul, ol { padding-left: 1.4em; }
 				li ul, li ol { margin: 0; }
 				blockquote { border-left: 3px solid ${ ink }; padding-left: 1.2em; }
+				pre {
+					background: color-mix(in srgb, ${ ink } 7%, transparent);
+					border-radius: 4px;
+					font: 16px/1.55 ${ MONO };
+					margin: 0 0 1.4em;
+					padding: 0.9em 1.1em;
+					tab-size: 4;
+				}
+				pre code { background: none; display: block; font: inherit; overflow-wrap: anywhere; }
 				a { color: ${ link }; }
 				/* No block outlines or hints: this is a sheet of paper. */
 				.block-editor-block-list__block::after { display: none !important; }
@@ -99,6 +111,29 @@
 	}
 
 	/* Only the elements that the writer needs. */
+
+	// The code block of WordPress, but only with plain text: no bold, italic or links.
+	function CodeEdit( { attributes, setAttributes, onRemove, insertBlocksAfter, mergeBlocks } ) {
+		return el(
+			'pre',
+			useBlockProps( { spellCheck: false } ),
+			el( RichText, {
+				tagName: 'code',
+				identifier: 'content',
+				'aria-label': __( 'Code', 'quevedo' ),
+				value: attributes.content,
+				onChange: ( content ) => setAttributes( { content } ),
+				onRemove,
+				onMerge: mergeBlocks,
+				allowedFormats: [],
+				preserveWhiteSpace: true,
+				style: { whiteSpace: 'break-spaces' },
+				__unstablePastePlainText: true,
+				// Enter on the second empty line goes back to the text.
+				__unstableOnSplitAtDoubleLineEnd: () => insertBlocksAfter( createBlock( 'core/paragraph' ) ),
+			} )
+		);
+	}
 
 	function registerElements() {
 		wp.hooks.addFilter( 'blocks.registerBlockType', 'quevedo/headings', ( settings, name ) => {
@@ -126,6 +161,10 @@
 				} );
 			return { ...settings, transforms: { ...settings.transforms, from } };
 		} );
+
+		wp.hooks.addFilter( 'blocks.registerBlockType', 'quevedo/code', ( settings, name ) =>
+			'core/code' === name ? { ...settings, edit: CodeEdit } : settings
+		);
 
 		// No "/" menu to insert blocks.
 		wp.hooks.addFilter( 'editor.Autocomplete.completers', 'quevedo/completers', () => [] );
@@ -156,6 +195,7 @@
 		{ id: 'ul', label: __( 'Bulleted list', 'quevedo' ), icon: 'editor-ul' },
 		{ id: 'ol', label: __( 'Numbered list', 'quevedo' ), icon: 'editor-ol' },
 		{ id: 'quote', label: __( 'Quote', 'quevedo' ), icon: 'editor-quote' },
+		{ id: 'code', label: __( 'Code', 'quevedo' ), icon: 'editor-code' },
 	];
 
 	function getElementId( block ) {
@@ -168,8 +208,14 @@
 				return block.attributes.ordered ? 'ol' : 'ul';
 			case 'core/quote':
 				return 'quote';
+			case 'core/code':
+				return 'code';
 		}
 		return '';
+	}
+
+	function getPlainText( content ) {
+		return ( content instanceof RichTextData ? content : RichTextData.fromHTMLString( content || '' ) ).toPlainText();
 	}
 
 	// Converts any element to a list of paragraphs, the common ground between them.
@@ -179,6 +225,13 @@
 			case 'core/heading':
 				// Always a new block: reusing one inside its own replacement would nest it in itself.
 				return [ createBlock( 'core/paragraph', { content: block.attributes.content } ) ];
+			case 'core/code':
+				// A single paragraph with line breaks, so that changing it back gives the same code.
+				return [
+					createBlock( 'core/paragraph', {
+						content: RichTextData.fromPlainText( getPlainText( block.attributes.content ) ),
+					} ),
+				];
 			case 'core/list':
 			case 'core/quote':
 				return block.innerBlocks.flatMap( toParagraphs );
@@ -212,6 +265,14 @@
 				];
 			case 'quote':
 				return [ createBlock( 'core/quote', {}, paragraphs ) ];
+			case 'code':
+				return [
+					createBlock( 'core/code', {
+						content: RichTextData.fromPlainText(
+							paragraphs.map( ( { attributes } ) => getPlainText( attributes.content ) ).join( '\n' )
+						),
+					} ),
+				];
 		}
 		return paragraphs;
 	}
@@ -276,6 +337,21 @@
 				if ( -1 === startIndex || -1 === endIndex ) {
 					return;
 				}
+				if ( 'code' === target ) {
+					// All the elements are now lines of the same text.
+					const getOffset = ( index, offset ) =>
+						textBlocks
+							.slice( 0, index )
+							.reduce( ( total, { attributes } ) => total + getPlainText( attributes.content ).length + 1, offset );
+					const endOffset = end.offset ?? getPlainText( textBlocks[ endIndex ].attributes.content ).length;
+					selectionChange(
+						newBlocks[ 0 ].clientId,
+						'content',
+						getOffset( startIndex, start.offset ?? 0 ),
+						getOffset( endIndex, endOffset )
+					);
+					return;
+				}
 				const newStart = newTextBlocks[ startIndex ].clientId;
 				const newEnd = newTextBlocks[ endIndex ].clientId;
 				if ( newStart === newEnd ) {
@@ -304,7 +380,7 @@
 	const Separator = () => el( 'span', { className: 'quevedo-writer__separator' } );
 
 	// When the toolbar does not fit, the least used elements go to the menu first.
-	const HIDE_ORDER = [ 'heading6', 'heading5', 'heading4', 'ol', 'quote', 'ul', 'heading3', 'heading2' ];
+	const HIDE_ORDER = [ 'heading6', 'heading5', 'heading4', 'code', 'ol', 'quote', 'ul', 'heading3', 'heading2' ];
 	const GAP = 4;
 	const MENU_WIDTH = 32;
 
@@ -794,6 +870,7 @@
 	function Writer() {
 		const [ blocks, onInput, onChange ] = useEntityBlockEditor( 'postType', 'post', { id: POST_ID } );
 		const [ environment, setEnvironment ] = useState( config.settings.theme );
+		const [ imagePastes, setImagePastes ] = useState( 0 );
 		const { undo, redo } = useDispatch( coreStore );
 		const { hasUndo, hasRedo } = useSelect(
 			( select ) => ( {
@@ -913,7 +990,22 @@
 						)
 					)
 				),
-				el( Canvas, { environment, isEmpty: 0 === blocks.length } ),
+				el( Canvas, {
+					environment,
+					isEmpty: 0 === blocks.length,
+					onImages: () => setImagePastes( ( count ) => count + 1 ),
+				} ),
+				imagePastes > 0 &&
+					el(
+						'div',
+						{ className: 'quevedo-writer__notice' },
+						el(
+							Snackbar,
+							// A new key starts the time again. It goes away by itself.
+							{ key: imagePastes, onRemove: () => setImagePastes( 0 ) },
+							__( 'Images are not pasted here. You can add them later, when you edit the post in WordPress.', 'quevedo' )
+						)
+					),
 				el(
 					'div',
 					{ className: 'quevedo-writer__status' + ( isFailing ? ' is-failing' : '' ), role: 'status' },
@@ -977,7 +1069,14 @@
 		}, [] );
 	}
 
-	function Canvas( { environment, isEmpty } ) {
+	// It has to be inside the canvas, which is a document of its own.
+	function PasteListener( { onImages } ) {
+		const ref = useRef();
+		useEffect( () => window.quevedoPaste.listen( ref.current.ownerDocument, onImages ), [] );
+		return el( 'span', { ref, hidden: true } );
+	}
+
+	function Canvas( { environment, isEmpty, onImages } ) {
 		const ref = useRef();
 		useVisibleCursor( ref );
 		const registry = useRegistry();
@@ -1001,6 +1100,7 @@
 			el(
 				BlockCanvas,
 				{ height: '100%', styles: getCanvasStyles( ENVIRONMENTS[ environment ] ) },
+				el( PasteListener, { onImages } ),
 				el( Title, { onEnter: focusText } ),
 				el(
 					'div',

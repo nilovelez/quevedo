@@ -155,11 +155,13 @@ add_action(
 			array( 'wp-components', 'wp-block-editor', 'wp-format-library' ),
 			filemtime( __DIR__ . '/writer.css' )
 		);
+		wp_enqueue_script( 'quevedo-paste', plugin_dir_url( __FILE__ ) . 'paste.js', array(), filemtime( __DIR__ . '/paste.js' ), true );
 		wp_enqueue_script(
 			'quevedo-writer',
 			plugin_dir_url( __FILE__ ) . 'writer.js',
 			array(
 				'heartbeat',
+				'quevedo-paste',
 				'wp-api-fetch',
 				'wp-block-editor',
 				'wp-block-library',

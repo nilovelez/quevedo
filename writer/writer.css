@@ -129,6 +129,21 @@ body {
 	font-weight: 600;
 }
 
+.quevedo-writer__notice {
+	bottom: 40px;
+	display: flex;
+	justify-content: center;
+	left: 16px;
+	pointer-events: none;
+	position: absolute;
+	right: 16px;
+	z-index: 1;
+}
+
+.quevedo-writer__notice .components-snackbar {
+	pointer-events: auto;
+}
+
 .quevedo-writer__canvas {
 	flex: 1;
 	min-height: 0;
