@@ -41,6 +41,16 @@ $quevedo_settings = array();
  */
 $quevedo_features_array = array();
 
+// Remember who activated the plugin, to show the welcome. See writer/welcome.php.
+register_activation_hook(
+	__FILE__,
+	function () {
+		if ( get_current_user_id() ) {
+			set_transient( 'quevedo_activated', get_current_user_id(), MINUTE_IN_SECONDS );
+		}
+	}
+);
+
 add_action(
 	'init',
 	function () {

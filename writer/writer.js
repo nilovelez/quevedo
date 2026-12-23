@@ -784,7 +784,7 @@
 			Dialog,
 			{
 				title: __( 'This text has changed somewhere else', 'quevedo' ),
-				message: __( 'It was edited in another window or on another device after you opened it here. The version that you do not choose is kept in the revisions of the text.', 'quevedo' ),
+				message: __( 'It was changed in another window or on another device after you opened it here. The version that you do not choose is kept in the revisions of the text.', 'quevedo' ),
 			},
 			el( 'button', { className: 'button', onClick: onKeep }, __( 'Keep this one', 'quevedo' ) ),
 			el( 'button', { className: 'button button-primary', onClick: onLoad }, __( 'Load the latest', 'quevedo' ) )
@@ -900,7 +900,7 @@
 									}
 								},
 							},
-							__( 'Review and publish', 'quevedo' )
+							__( 'Move to editing', 'quevedo' )
 						)
 					)
 				),

@@ -4,6 +4,15 @@
 	max-width: 800px;
 }
 
+.quevedo-room .quevedo-room__help {
+	margin-left: 12px;
+	vertical-align: baseline;
+}
+
+.quevedo-room > .quevedo-steps {
+	margin: 48px 0;
+}
+
 .quevedo-room__texts {
 	background: #fff;
 	border: 1px solid #c3c4c7;

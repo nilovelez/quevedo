@@ -38,3 +38,93 @@
 	justify-content: flex-end;
 	margin-top: 20px;
 }
+
+/* The three steps, in the welcome and in the empty room. */
+
+.quevedo-dialog.is-wide {
+	max-width: min(680px, calc(100vw - 32px));
+}
+
+.quevedo-dialog.is-wide h2 {
+	font-size: 22px;
+	text-align: center;
+}
+
+.quevedo-dialog.is-wide > p {
+	text-align: center;
+}
+
+.quevedo-steps {
+	counter-reset: step;
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(3, 1fr);
+	list-style: none;
+	margin: 24px 0;
+	padding: 0;
+}
+
+.quevedo-steps__step {
+	margin: 0;
+	text-align: center;
+}
+
+.quevedo-steps__step::before {
+	background: var(--wp-admin-theme-color, #2271b1);
+	content: "";
+	display: block;
+	height: 48px;
+	margin: 0 auto 12px;
+	-webkit-mask: var(--quevedo-step) center / contain no-repeat;
+	mask: var(--quevedo-step) center / contain no-repeat;
+	width: 48px;
+}
+
+.quevedo-steps__step.is-write {
+	--quevedo-step: url(quill.svg);
+}
+
+.quevedo-steps__step.is-edit {
+	--quevedo-step: url(step-edit.svg);
+}
+
+.quevedo-steps__step.is-publish {
+	--quevedo-step: url(step-publish.svg);
+}
+
+.quevedo-steps__step strong {
+	counter-increment: step;
+	display: block;
+	font-size: 16px;
+	margin-bottom: 4px;
+}
+
+.quevedo-steps__step strong::before {
+	content: counter(step) ". ";
+}
+
+.quevedo-steps__step span {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+	.quevedo-steps {
+		gap: 16px;
+		grid-template-columns: 1fr;
+	}
+
+	.quevedo-steps__step {
+		display: grid;
+		gap: 0 16px;
+		grid-template-columns: 36px 1fr;
+		text-align: left;
+	}
+
+	.quevedo-steps__step::before {
+		grid-row: 1 / 3;
+		height: 36px;
+		margin: 4px 0 0;
+		width: 36px;
+	}
+}

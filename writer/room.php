@@ -160,6 +160,7 @@ function print_room() {
 	<div class="wrap quevedo-room">
 		<h1 class="wp-heading-inline"><?php esc_html_e( 'Writing Room', 'quevedo' ); ?></h1>
 		<a href="<?php echo esc_url( get_writer_url() ); ?>" class="page-title-action"><?php esc_html_e( 'Write', 'quevedo' ); ?></a>
+		<button type="button" class="button-link quevedo-room__help"><?php esc_html_e( 'How it works', 'quevedo' ); ?></button>
 		<hr class="wp-header-end">
 
 		<?php if ( $trashed_id && 'trash' === get_post_status( $trashed_id ) && current_user_can( 'delete_post', $trashed_id ) ) : ?>
@@ -170,9 +171,9 @@ function print_room() {
 		<?php endif; ?>
 
 		<?php if ( ! $texts ) : ?>
-			<p><?php esc_html_e( 'You are not writing anything right now.', 'quevedo' ); ?></p>
+			<?php print_steps(); ?>
 		<?php else : ?>
-			<p><?php esc_html_e( 'The texts you are still writing. When one is finished, review it to move it to Posts.', 'quevedo' ); ?></p>
+			<p><?php esc_html_e( 'The texts you are still writing. When you finish one, move it to editing.', 'quevedo' ); ?></p>
 			<ul class="quevedo-room__texts">
 				<?php array_map( __NAMESPACE__ . '\print_text', $texts ); ?>
 			</ul>
@@ -181,6 +182,11 @@ function print_room() {
 			print_locked_dialog( absint( filter_input( INPUT_GET, 'locked', FILTER_VALIDATE_INT ) ) );
 			?>
 		<?php endif; ?>
+		<?php
+		// Another dialog may have to open: the welcome can wait.
+		$is_plain = null === filter_input( INPUT_GET, 'review' ) && null === filter_input( INPUT_GET, 'locked' );
+		print_welcome_dialog( $is_plain );
+		?>
 	</div>
 	<?php
 }
@@ -195,8 +201,8 @@ function print_text( $post ) {
 
 	$words   = preg_match_all( '/[\p{L}\p{N}][\p{L}\p{N}\p{M}\'’-]*/u', get_plain_text( $post ) );
 	$details = array(
-		/* translators: %s: time since the last edit, like "5 minutes". */
-		sprintf( __( 'Edited %s ago', 'quevedo' ), human_time_diff( get_post_timestamp( $post, 'modified' ) ) ),
+		/* translators: %s: time since the last change, like "5 minutes". */
+		sprintf( __( 'Changed %s ago', 'quevedo' ), human_time_diff( get_post_timestamp( $post, 'modified' ) ) ),
 		/* translators: %s: number of words. */
 		sprintf( _n( '%s word', '%s words', $words, 'quevedo' ), number_format_i18n( $words ) ),
 	);
@@ -219,12 +225,12 @@ function print_text( $post ) {
 		</a>
 		<span class="quevedo-room__actions">
 			<?php if ( $other_writer ) : ?>
-				<a href="<?php echo esc_url( get_locked_url( $post->ID ) ); ?>"><?php esc_html_e( 'Review and publish', 'quevedo' ); ?></a>
+				<a href="<?php echo esc_url( get_locked_url( $post->ID ) ); ?>"><?php esc_html_e( 'Move to editing', 'quevedo' ); ?></a>
 			<?php else : ?>
 				<a href="<?php echo esc_url( get_review_url( $post->ID ) ); ?>"
 					data-quevedo-review="<?php echo esc_attr( $post->ID ); ?>"
 					data-nonce="<?php echo esc_attr( wp_create_nonce( 'quevedo_review_' . $post->ID ) ); ?>"
-					data-name="<?php echo esc_attr( get_text_name( $post ) ); ?>"><?php esc_html_e( 'Review and publish', 'quevedo' ); ?></a>
+					data-name="<?php echo esc_attr( get_text_name( $post ) ); ?>"><?php esc_html_e( 'Move to editing', 'quevedo' ); ?></a>
 			<?php endif; ?>
 			<?php if ( current_user_can( 'delete_post', $post->ID ) ) : ?>
 				<a class="submitdelete" href="<?php echo esc_url( get_text_action_url( 'quevedo_trash', $post->ID ) ); ?>"><?php esc_html_e( 'Trash', 'quevedo' ); ?></a>
@@ -242,19 +248,19 @@ function print_text( $post ) {
 function print_review_dialog( $post = null ) {
 	?>
 	<dialog id="quevedo-review" class="quevedo-dialog" aria-labelledby="quevedo-review-title">
-		<h2 id="quevedo-review-title"><?php esc_html_e( 'Have you finished writing?', 'quevedo' ); ?></h2>
+		<h2 id="quevedo-review-title"><?php esc_html_e( 'Move this text to editing?', 'quevedo' ); ?></h2>
 		<?php if ( ! $post ) : ?>
 			<p><strong class="quevedo-dialog__name"></strong></p>
 		<?php endif; ?>
-		<p><?php esc_html_e( 'The text will move to Posts as a draft and open in the WordPress editor, where you can add images and categories, and publish it.', 'quevedo' ); ?></p>
-		<p><?php esc_html_e( 'You will not be able to open it here again.', 'quevedo' ); ?></p>
+		<p><?php esc_html_e( 'You will edit it in WordPress, where you can add images, categories and design, and publish it. You will find it in Posts.', 'quevedo' ); ?></p>
+		<p><?php esc_html_e( 'It does not come back to Quevedo.', 'quevedo' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="quevedo_review">
 			<input type="hidden" name="text" value="<?php echo esc_attr( $post ? $post->ID : '' ); ?>">
 			<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( $post ? wp_create_nonce( 'quevedo_review_' . $post->ID ) : '' ); ?>">
 			<div class="quevedo-dialog__actions">
 				<button type="submit" class="button" formmethod="dialog"><?php esc_html_e( 'Keep writing', 'quevedo' ); ?></button>
-				<button type="submit" class="button button-primary" autofocus><?php esc_html_e( 'Review and publish', 'quevedo' ); ?></button>
+				<button type="submit" class="button button-primary" autofocus><?php esc_html_e( 'Move to editing', 'quevedo' ); ?></button>
 			</div>
 		</form>
 	</dialog>

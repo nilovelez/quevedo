@@ -78,7 +78,7 @@ add_filter(
 		}
 		return new \WP_Error(
 			'quevedo_not_in_writing',
-			__( 'This text is no longer in the writing stage.', 'quevedo' ),
+			__( 'This text is no longer in the Writing Room.', 'quevedo' ),
 			array( 'status' => 409 )
 		);
 	}

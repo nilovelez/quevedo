@@ -16,6 +16,7 @@ require __DIR__ . '/stage.php';
 require __DIR__ . '/room.php';
 require __DIR__ . '/lock.php';
 require __DIR__ . '/version.php';
+require __DIR__ . '/welcome.php';
 
 add_action(
 	'admin_menu',
@@ -41,8 +42,8 @@ add_action(
 		// A link to the first page, which opens the editor.
 		add_submenu_page(
 			'quevedo-writer',
-			__( 'Write Post', 'quevedo' ),
-			__( 'Write Post', 'quevedo' ),
+			__( 'Write', 'quevedo' ),
+			__( 'Write', 'quevedo' ),
 			'edit_posts',
 			'admin.php?page=quevedo-writer&post=new'
 		);
@@ -108,7 +109,7 @@ function get_writer_post() {
 		wp_die( esc_html__( 'You cannot edit this text.', 'quevedo' ) );
 	}
 	if ( 'auto-draft' !== $post->post_status && ! is_in_writing( $post_id ) ) {
-		wp_die( esc_html__( 'This text is no longer in the writing stage.', 'quevedo' ) );
+		wp_die( esc_html__( 'This text is no longer in the Writing Room.', 'quevedo' ) );
 	}
 	return $post;
 }

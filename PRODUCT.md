@@ -70,8 +70,8 @@ Details **(proposal)**:
 ## Getting in
 
 - A "Write" button in the admin bar opens an empty text ready to write. "New post" is not changed: it still opens the block editor.
-- A top-level "Writing" menu with three entries: "Writing Room", the list of texts being written, which is also what the menu itself opens; "Write Post", the empty editor; and "Quevedo Settings", only for administrators. The list has a "Write" button above it.
-- The list shows the last edited text first, with its title (or its first words), when it was edited, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Review and publish" and "Trash".
+- A top-level "Writing" menu with three entries: "Writing Room", the list of texts being written, which is also what the menu itself opens; "Write", the empty editor; and "Quevedo Settings", only for administrators. The list has a "Write" button above it.
+- The list shows the last edited text first, with its title (or its first words), when it was changed, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Move to editing" and "Trash".
 - The back arrow of the editor saves and goes back to the list.
 - Quevedo has its own icon, a quill, in the menu, the admin bar and the "Write" button. On small screens the admin bar shows only the quill, next to "+", and it opens the list.
 - Leaving the writing stage always goes through the same confirmation, a small dialog over the list or the editor, which offers to keep writing. A direct link to the block editor opens it over the list.
@@ -81,6 +81,30 @@ Details **(proposal)**:
 Details **(proposal)**:
 
 - A new text opens with the cursor in the body. The title is optional until the text leaves Quevedo.
+
+## The words
+
+The process has three steps, always with the same words: **write, edit, publish**. The welcome, the readme, the guide and the video all tell the same story.
+
+| What it is | English | Spanish |
+| --- | --- | --- |
+| The menu | Writing | Escritura |
+| The list | Writing Room | Sala de escritura |
+| What is written in Quevedo | text | texto |
+| What it becomes in WordPress | post | entrada |
+| Start a text | Write | Escribir |
+| Link in the list of posts | In writing | En escritura |
+| Way out, in the list and in the editor | Move to editing | Pasar a edición |
+| Cancel the way out | Keep writing | Seguir escribiendo |
+
+- In Quevedo there are texts, and in WordPress there are posts.
+- In Quevedo you write, you do not edit. "Edit" is only for what comes after, so the list says "Changed 5 minutes ago".
+- Do not say "blocks", "status", or "draft" about something that is in Quevedo. The block editor is "WordPress".
+- Not "Edit post" for the way out: next to an unfinished text, it looks like the way to go on with it.
+
+## The welcome
+
+A small window with the three steps, because people do not read. After activating the plugin (not together with others), it goes to the Writing Room and opens the window. Each person sees it once, the first time they enter the room, so it also reaches those who update from 1.5 and new authors. "How it works", in the room, opens it again. When the room is empty, the three steps take the place of the list.
 
 ## What happens to the current plugin
 
