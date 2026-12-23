@@ -20,6 +20,14 @@ This is the line to open the video, the readme, the WordPress.org page and any t
 
 The title in the plugin directory is **Quevedo – A classic editor for Gutenberg** (*Quevedo – Un editor clásico para Gutenberg*). "Classic" has two meanings: the editor of the old days, and a classic of literature. "Classic editor" goes in lowercase, in both languages, because it is used as a generic term and not as the name of the other plugin, but people who search for it will find it. The title goes in `readme.txt`, where it can be translated; inside WordPress the plugin is just "Quevedo".
 
+The short description, under the title:
+
+> Gutenberg was a printer. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
+>
+> Gutenberg era impresor. El escritor es Quevedo. Escribe sin distracciones y deja el resto para el editor de bloques.
+
+**The argument.** Each tool has its place. The block editor is really a layout tool, and it is good at that. The trouble comes from using it for something it was not made for: writing. Quevedo is the tool for writing, and the block editor is the tool for what comes next. Never say that the block editor is bad or useless: this is also how to win over the people who do not like it.
+
 ## Who it is for
 
 - **First: the solo blogger.** One person who writes all the content of their own site and mostly publishes text. The model is a columnist: nobody else touches their articles.

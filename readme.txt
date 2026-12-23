@@ -8,7 +8,7 @@ Stable tag: 1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Quevedo is a suite of tools for bloggers and content creators.
+Gutenberg was a printer. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
 
 == Description ==
 
