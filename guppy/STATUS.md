@@ -2,7 +2,9 @@
 
 WordPress plugin published on WordPress.org. Version 1.5 is published on WordPress.org (SVN r3753561) and on GitHub (tag v1.5): fixes from the code analysis, security, accessibility, PHP 8.2, and translations only from translate.wordpress.org. The code passes WPCS and Plugin Check with no errors.
 
-In progress: a remake of the plugin as a word processor for WordPress. The design is in `PRODUCT.md` and there is a prototype in the branch `experiment/writing-editor`: the editor, tried by Nilo with a good result, and the writing stage with its list of texts, not tried by Nilo yet. No blockers. Next: Nilo tries the writing stage; then the ready mark for users who cannot publish.
+In progress: a remake of the plugin as a word processor for WordPress. The design is in `PRODUCT.md` and there is a prototype in the `development` branch: the editor and the writing stage with its list of texts, tried by Nilo with a good result. No blockers. Next: write a real post with it; then the ready mark for users who cannot publish.
+
+Branches: work happens in `development`. `master` keeps the published version (1.5) and this status until the remake is usable and tested.
 
 ## Machine
 
@@ -28,6 +30,7 @@ Version 1.5 was published on 2026-10-18 by Claude, step by step with Nilo's conf
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-23: `development` branch created with the prototype, replacing `experiment/writing-editor`. Added the quill icon, access to the list from the mobile admin bar, the back arrow, and clearer saving messages.
 - 2026-12-23: writing stage added to the prototype: custom post status, list of texts, confirmation to move to the block editor, and conversion to drafts on deactivation. Decisions in PRODUCT.md.
 - 2026-12-23: product design conversation with Nilo, written up in PRODUCT.md: a word processor for WordPress, as a writing stage before the block editor. Points marked "(proposal)" are not confirmed. Researched the editor of the WordPress.org forums as a possible engine (see PRODUCT.md) and emptied the backlog. Then built and tried a prototype of the editor on the components included in WordPress (branch `experiment/writing-editor`).
 - 2026-11-04: moved to bender. composer install and lint clean; SVN sparse checkout redone (trunk identical to v1.5), credentials not cached yet; Studio site recreated in /Volumes/Datos/scratch/quevedo.
