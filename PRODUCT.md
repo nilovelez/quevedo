@@ -70,7 +70,7 @@ Details **(proposal)**:
 ## Getting in
 
 - A "Write" button in the admin bar opens an empty text ready to write. "New post" is not changed: it still opens the block editor.
-- A top-level "Writing" menu, without submenus, opens the list of texts being written, with a "Write" button above it.
+- A top-level "Writing" menu with three entries: "Writing Room", the list of texts being written, which is also what the menu itself opens; "Write Post", the empty editor; and "Quevedo Settings", only for administrators. The list has a "Write" button above it.
 - The list shows the last edited text first, with its title (or its first words), when it was edited, and its number of words. No categories, tags, filters or comments. Each text opens in Quevedo, and has "Review and publish" and "Trash".
 - The back arrow of the editor saves and goes back to the list.
 - Quevedo has its own icon, a quill, in the menu, the admin bar and the "Write" button. On small screens the admin bar shows only the quill, next to "+", and it opens the list.
@@ -89,9 +89,9 @@ The direction is a full remake: general settings that make sense for writers, pl
 | Disable author archives | Keep |
 | Disable tags, post formats, date archives and attachment pages | Probably keep, as general settings. To be reviewed one by one |
 | Simplify editor blocks | Superseded by the word processor. See the open questions |
-| Default featured image | Deprecate, then remove after a couple of versions. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
-| Featured image in Open Graph and Twitter metadata | Remove, for the same reason: it is a job for an SEO plugin |
-| `[year]` and `[lipsum]` shortcodes | Leave as they are for now. They could be offered inside the editor as small utilities, without turning it into an editor where everything is a shortcode |
+| Default featured image | Done in `development`. Deprecate, then remove after a couple of versions. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
+| Featured image in Open Graph and Twitter metadata | Done in `development`. Remove, for the same reason: it is a job for an SEO plugin |
+| `[year]` and `[lipsum]` shortcodes | Keep them working, because sites use them, but only if no other plugin has declared them. They are not part of writing, so they are not offered in the editor or listed in the settings, only explained in the readme |
 
 ## Later: writing for others
 
@@ -112,7 +112,6 @@ Not part of the first version, but the design should not get in its way.
 ## Open questions
 
 - **The ready mark.** Can the writer still edit a text marked as ready? Can it go back to writing, also after it reaches the block editor? It depends on how the post status ends up working, so it waits until there is something to try.
-- **Shortcodes in the editor.** `[year]` always returns the current year, so an article that uses it would change every January. Is it useful inside a post?
 - **Simplify editor blocks.** It restricts the block editor for all posts, which is now the layout stage and needs the full set of blocks. Remove it, or keep it as an independent option?
 - **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
 

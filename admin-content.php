@@ -13,13 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $quevedo_default_thumbnail = plugin_dir_url( __FILE__ ) . 'img/no-image.svg';
-if ( 0 === $quevedo_settings['thumbnail'] ) {
+$quevedo_current_thumbnail = wp_get_attachment_url( $quevedo_settings['thumbnail'] );
+if ( ! $quevedo_current_thumbnail ) {
 	$quevedo_current_thumbnail = $quevedo_default_thumbnail;
-} else {
-	$quevedo_current_thumbnail = wp_get_attachment_url( $quevedo_settings['thumbnail'] );
-	if ( ! $quevedo_current_thumbnail ) {
-		$quevedo_current_thumbnail = $quevedo_default_thumbnail;
-	}
 }
 
 ?>
@@ -76,6 +72,7 @@ if ( 0 === $quevedo_settings['thumbnail'] ) {
 			</div>
 		</div>
 
+		<?php if ( 0 !== $quevedo_settings['thumbnail'] ) : ?>
 		<div id="quevedo-images" class="quevedo-settings-card">
 			<div class="quevedo-settings-card-header">
 				<h2><?php esc_html_e( 'Featured image', 'quevedo' ); ?></h2>
@@ -83,6 +80,10 @@ if ( 0 === $quevedo_settings['thumbnail'] ) {
 			</div>
 
 			<div class="quevedo-settings-card-body">
+
+			<div class="notice notice-warning inline">
+				<p><?php esc_html_e( 'The default featured image will be removed in a future version of Quevedo. Remove the image to stop using it: after that, this section will no longer be shown. If you only need an image for when your posts are shared, an SEO plugin can do it.', 'quevedo' ); ?></p>
+			</div>
 
 			<form id="quevedo-thumbnail-form" action="" method="POST">
 				<input type="hidden" name="quevedo_thumbnail_saved" value="true">
@@ -104,46 +105,11 @@ if ( 0 === $quevedo_settings['thumbnail'] ) {
 					</p>
 				</div>
 
-				<div class="quevedo-settings-subsection">
-					<h3><?php esc_html_e( 'Featured image options', 'quevedo' ); ?></h3>
-
-					<table class="form-table" id="quevedo-thumbnail-table">
-					<tbody>
-					<?php foreach ( $quevedo_thumbnail_features_array as $quevedo_thumbnail_feature_slug => $quevedo_thumbnail_feature ) { ?>
-						<tr>
-						<td class="check-column">
-							<span class="switch">
-								<input type="checkbox" name="thumbnailFeatureEnabled[]" value="<?php echo esc_attr( $quevedo_thumbnail_feature_slug ); ?>" id="<?php echo esc_attr( $quevedo_thumbnail_feature_slug ); ?>_fld" aria-describedby="<?php echo esc_attr( $quevedo_thumbnail_feature_slug ); ?>_desc" <?php checked( true, in_array( $quevedo_thumbnail_feature_slug, $quevedo_settings['thumbnail_features'], true ), true ); ?>>
-								<span class="slider round"></span>
-							</span>
-						</td><td>
-							<label for="<?php echo esc_attr( $quevedo_thumbnail_feature_slug ); ?>_fld"><strong><?php echo esc_html( $quevedo_thumbnail_feature['title'] ); ?></strong></label><br>
-							<span id="<?php echo esc_attr( $quevedo_thumbnail_feature_slug ); ?>_desc"><?php echo esc_html( $quevedo_thumbnail_feature['description'] ); ?></span>
-						</td></tr>
-					<?php } ?>
-					</tbody>
-					</table>
-				</div>
-
 				<?php submit_button(); ?>
 			</form>
 			</div>
 		</div>
-
-		<div id="quevedo-shortcodes" class="quevedo-settings-card">
-			<div class="quevedo-settings-card-header">
-				<h2><?php esc_html_e( 'Shortcodes', 'quevedo' ); ?></h2>
-			</div>
-			<div class="quevedo-settings-card-body">
-				<dl id="quevedo-shortcode-list">
-					<dt>[year]</dt>
-					<dd><?php esc_html_e( 'Returns the current year in four-digit format. Very useful for copyright notices.', 'quevedo' ); ?></dd>
-					<dt>[lipsum words="200"]</dt>
-					<dd><?php esc_html_e( 'Returns a paragraph full of "Lorem ipsum" fill text. The optional attribute "words" defines the number of words, default is 200.', 'quevedo' ); ?></dd>
-				</dl>
-			</div>
-		</div>
-
+		<?php endif; ?>
 
 	</div>
 

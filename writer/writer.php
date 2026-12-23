@@ -28,6 +28,22 @@ add_action(
 			'none',
 			4
 		);
+		add_submenu_page(
+			'quevedo-writer',
+			__( 'Writing Room', 'quevedo' ),
+			__( 'Writing Room', 'quevedo' ),
+			'edit_posts',
+			'quevedo-writer',
+			__NAMESPACE__ . '\writer_page_callback'
+		);
+		// A link to the first page, which opens the editor.
+		add_submenu_page(
+			'quevedo-writer',
+			__( 'Write Post', 'quevedo' ),
+			__( 'Write Post', 'quevedo' ),
+			'edit_posts',
+			'admin.php?page=quevedo-writer&post=new'
+		);
 	}
 );
 

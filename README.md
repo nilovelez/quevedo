@@ -24,17 +24,13 @@ Some minor tweaks to make WordPress more appealing to bloggers and single-user s
 - **Disable attachment pages**: WordPress can create a page for each uploaded file, creating thin content. This feature redirects those pages to the file itself, as WordPress does by default on sites created with version 6.4 or later
 - **Simplify editor blocks**: When editing a blog post, the available blocks are reduced to: paragraph, heading, list, image, quote, separator, code, preformatted
 
-### Featured image
-Options for featured images on your posts:
-
-- **Default featured image**: Fallback image for posts without a featured image set
-- **Add featured image to post metadata**: Outputs Open Graph and Twitter image meta tags with the post featured image, or with the default featured image if the post has none
-
 ### Shortcodes
 Quevedo includes useful shortcodes for writers:
 
 - `[year]`: Returns the current year in four-digit format. Perfect for copyright notices
 - `[lipsum words="200"]`: Generates Lorem ipsum placeholder text. The optional "words" attribute controls the length (default: 200)
+
+If another plugin already has a shortcode with one of these names, Quevedo does not replace it.
 
 ## Requirements
 
@@ -46,7 +42,7 @@ Quevedo includes useful shortcodes for writers:
 
 1. Upload the plugin files to the `/wp-content/plugins/quevedo` directory, or install the plugin through the WordPress plugins screen
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Configure each tool using the corresponding link on the **Tools > Quevedo** side menu
+3. Configure each tool using the corresponding link on the **Writing > Quevedo Settings** side menu
 
 ## Development
 

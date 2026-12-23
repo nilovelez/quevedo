@@ -149,7 +149,7 @@ function print_room() {
 	$trashed_id = absint( filter_input( INPUT_GET, 'trashed', FILTER_VALIDATE_INT ) );
 	?>
 	<div class="wrap quevedo-room">
-		<h1 class="wp-heading-inline"><?php esc_html_e( 'Writing', 'quevedo' ); ?></h1>
+		<h1 class="wp-heading-inline"><?php esc_html_e( 'Writing Room', 'quevedo' ); ?></h1>
 		<a href="<?php echo esc_url( get_writer_url() ); ?>" class="page-title-action"><?php esc_html_e( 'Write', 'quevedo' ); ?></a>
 		<hr class="wp-header-end">
 
