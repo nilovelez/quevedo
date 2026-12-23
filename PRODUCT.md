@@ -44,7 +44,7 @@ The short description, under the title:
 1. **Writing.** The text is created in Quevedo and can only contain basic elements. It carries a mark that says it is in the writing stage.
 2. **Finishing.** The writer decides the text is finished. What happens next depends on their permissions:
    - **Users who can publish** go to the block editor with the text open, for the final review. The text leaves Quevedo.
-   - **Users who cannot publish** go back to the list in Quevedo, where the text is now marked as ready to publish. Someone with permission takes it from there.
+   - **Users who cannot publish** go back to the list in Quevedo, where the text is now marked as ready for editing. Someone with permission takes it from there.
 3. **Final review, layout and publishing.** From here it is a normal WordPress post in the block editor. This is where it gets its categories, excerpt and featured image, and any layout it needs.
 
 Rules:
@@ -59,7 +59,6 @@ Rules:
 Details **(proposal)**:
 
 - The block editor opens with the post settings sidebar visible, because that is where the excerpt, categories and featured image are.
-- A text marked as ready is still in Quevedo, so it can go back to writing if the reviewer asks for changes. It only leaves for good when someone with permission opens it in the block editor and accepts the warning.
 - Leaving the writing stage saves a revision, so a clean copy of the text is kept.
 - When opening a text, Quevedo checks that it only has elements it knows, because other plugins or the mobile app could have changed it. If not, it says so and leaves the content alone.
 
@@ -111,7 +110,8 @@ The process has three steps, always with the same words: **write, edit, publish*
 | Start a text | Write | Escribir |
 | Link in the list of posts | In writing | En escritura |
 | Way out, in the list and in the editor | Move to editing | Pasar a edición |
-| Cancel the way out | Keep writing | Seguir escribiendo |
+| Way out for people who cannot publish | Ready for editing | Listo para editar |
+| Cancel the way out, or go back to writing a text that is ready | Keep writing | Seguir escribiendo |
 
 - In Quevedo there are texts, and in WordPress there are posts.
 - In Quevedo you write, you do not edit. "Edit" is only for what comes after, so the list says "Changed 5 minutes ago".
@@ -155,7 +155,7 @@ The direction is a full remake: general settings that make sense for writers, pl
 Not part of the first version, but the design should not get in its way.
 
 - A writer role that only sees Quevedo: no dashboard, no other menus.
-- It cannot publish. It marks the text as ready to publish, and someone with more responsibility lays it out and publishes it.
+- It cannot publish. It marks the text as ready for editing, and someone with more responsibility lays it out and publishes it.
 - The core Contributor role is close to this: it can write and submit for review, but not publish or upload files.
 - The benefit is that the text never leaves WordPress, instead of being drafted in Google Docs and copied over.
 - Comments are the gap: Google Docs lets a reviewer comment on a sentence, and Quevedo would need some answer to that.
@@ -168,7 +168,6 @@ Not part of the first version, but the design should not get in its way.
 
 ## Open questions
 
-- **The ready mark.** Can the writer still edit a text marked as ready? Can it go back to writing, also after it reaches the block editor? It depends on how the post status ends up working, so it waits until there is something to try.
 - **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
 
 ## The mark
@@ -179,6 +178,21 @@ A custom post status, `quevedo-writing`. It works because nothing in the writing
 - WordPress fixes the permalink of any post that is not a draft, so the first words of the title would stay in it. It is cleared when the text leaves the stage.
 - A text restored from the trash goes back to the writing stage.
 - An editor left open in another tab cannot change a text that has already left the stage.
+
+### The ready mark
+
+For people who cannot publish. The text stays in the writing stage, with the same post status, and gets a post meta:
+
+- **Name:** `_quevedo_ready`. The underscore hides it from the custom fields.
+- **Content:** the date when it was marked, in UTC, like `2026-12-23 18:40:00`. A text without it is still being written.
+- **It is deleted** when somebody keeps writing the text, when it moves to editing, and when the plugin is deactivated. The trash keeps it.
+
+How it works:
+
+- A text that is ready is not open for writing: opening it asks first, and "Keep writing" removes the mark. Both the writer and whoever can publish can do it, so this is also how a text is sent back.
+- People who can publish see the texts that are ready at the top of the list, those that have waited longest first, and their number in the menu.
+- Once the text has moved to editing it does not come back, as always.
+- There are no notices by email and no comments for the writer.
 
 ## Research: the editing engine
 
@@ -193,7 +207,7 @@ The way to go is to build the editor on the components included in WordPress. Th
 
 ## The prototype
 
-In the `development` branch, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It does not have the writer role or the ready mark: for now, users who cannot publish also go to the block editor, where they can submit for review.
+In the `development` branch, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It has the ready mark for users who cannot publish. It does not have the writer role.
 
 Nilo tried the editor on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
 

@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require __DIR__ . '/stage.php';
 require __DIR__ . '/room.php';
 require __DIR__ . '/lock.php';
+require __DIR__ . '/ready.php';
 require __DIR__ . '/version.php';
 require __DIR__ . '/welcome.php';
 require __DIR__ . '/editor-settings.php';
@@ -22,9 +23,20 @@ require __DIR__ . '/editor-settings.php';
 add_action(
 	'admin_menu',
 	function () {
+		$menu_title  = __( 'Writing', 'quevedo' );
+		$ready_count = count_ready_texts();
+		if ( $ready_count ) {
+			/* translators: %s: number of texts. */
+			$ready_text  = sprintf( _n( '%s text ready for editing', '%s texts ready for editing', $ready_count, 'quevedo' ), number_format_i18n( $ready_count ) );
+			$menu_title .= sprintf(
+				' <span class="awaiting-mod"><span class="pending-count" aria-hidden="true">%s</span><span class="screen-reader-text">%s</span></span>',
+				esc_html( number_format_i18n( $ready_count ) ),
+				esc_html( $ready_text )
+			);
+		}
 		add_menu_page(
 			__( 'Writing', 'quevedo' ),
-			__( 'Writing', 'quevedo' ),
+			$menu_title,
 			'edit_posts',
 			'quevedo-writer',
 			__NAMESPACE__ . '\writer_page_callback',
@@ -177,6 +189,7 @@ add_action(
 				'lockNonce' => wp_create_nonce( 'update-post_' . $post->ID ),
 				'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 				'settings'  => get_editor_settings(),
+				'canMove'   => can_move_to_editing() ? '1' : '',
 				// Styles and scripts that the editor canvas loads inside its iframe.
 				'assets'    => _wp_get_iframed_editor_assets(),
 			)

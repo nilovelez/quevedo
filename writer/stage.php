@@ -127,6 +127,9 @@ add_action(
 	'admin_post_quevedo_review',
 	function () {
 		$post_id = check_text_action( 'quevedo_review', 'edit_post' );
+		if ( ! can_move_to_editing() ) {
+			wp_die( esc_html__( 'You cannot move this text to editing.', 'quevedo' ) );
+		}
 		if ( is_in_writing( $post_id ) ) {
 			stop_if_locked( $post_id );
 			$result = wp_update_post(
@@ -191,6 +194,8 @@ function release_texts() {
 		);
 		clean_post_cache( (int) $post_id );
 	}
+	// Also those in the trash.
+	delete_metadata( 'post', 0, READY_META, '', true );
 }
 
 register_deactivation_hook(

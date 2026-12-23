@@ -682,7 +682,7 @@
 			status = '';
 		} else if ( isSaving ) {
 			status = __( 'Saving…', 'quevedo' );
-		} else if ( isFailing && 'quevedo_not_in_writing' === error.code ) {
+		} else if ( isFailing && [ 'quevedo_not_in_writing', 'quevedo_ready' ].includes( error.code ) ) {
 			status = error.message;
 		} else if ( isFailing ) {
 			status = __( 'Could not save. Trying again…', 'quevedo' );
@@ -909,7 +909,7 @@
 									}
 								},
 							},
-							__( 'Move to editing', 'quevedo' )
+							config.canMove ? __( 'Move to editing', 'quevedo' ) : __( 'Ready for editing', 'quevedo' )
 						)
 					)
 				),

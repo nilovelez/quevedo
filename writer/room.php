@@ -151,10 +151,34 @@ add_action(
 );
 
 /**
+ * Prints the attributes of a link that opens a dialog about a text, see room.js.
+ *
+ * @param string   $dialog Dialog: "review" or "resume".
+ * @param \WP_Post $post   Post.
+ */
+function print_dialog_attributes( $dialog, $post ) {
+	$action = 'review' === $dialog ? get_way_out() : 'quevedo_resume';
+	printf(
+		' data-quevedo-dialog="%s" data-text="%s" data-nonce="%s" data-name="%s"',
+		esc_attr( 'quevedo-' . $dialog ),
+		esc_attr( $post->ID ),
+		esc_attr( wp_create_nonce( $action . '_' . $post->ID ) ),
+		esc_attr( get_text_name( $post ) )
+	);
+}
+
+/**
+ * Returns the action that finishes a text, which depends on who can publish.
+ */
+function get_way_out() {
+	return can_move_to_editing() ? 'quevedo_review' : 'quevedo_ready';
+}
+
+/**
  * Prints the list of texts being written.
  */
 function print_room() {
-	$texts      = get_texts_in_writing();
+	$texts      = can_move_to_editing() ? put_ready_first( get_texts_in_writing() ) : get_texts_in_writing();
 	$trashed_id = absint( filter_input( INPUT_GET, 'trashed', FILTER_VALIDATE_INT ) );
 	?>
 	<div class="wrap quevedo-room">
@@ -178,13 +202,22 @@ function print_room() {
 				<p><a class="button button-primary button-hero" href="<?php echo esc_url( get_writer_url() ); ?>"><?php esc_html_e( 'Start writing', 'quevedo' ); ?></a></p>
 			</div>
 		<?php else : ?>
-			<p><?php esc_html_e( 'The texts you are still writing. When you finish one, move it to editing.', 'quevedo' ); ?></p>
+			<p>
+				<?php
+				if ( can_move_to_editing() ) {
+					esc_html_e( 'The texts you are still writing. When you finish one, move it to editing.', 'quevedo' );
+				} else {
+					esc_html_e( 'The texts you are still writing. When you finish one, mark it as ready for editing.', 'quevedo' );
+				}
+				?>
+			</p>
 			<ul class="quevedo-room__texts">
 				<?php array_map( __NAMESPACE__ . '\print_text', $texts ); ?>
 			</ul>
 			<?php
 			print_welcome_dialog();
 			print_review_dialog();
+			print_resume_dialog();
 			print_locked_dialog( absint( filter_input( INPUT_GET, 'locked', FILTER_VALIDATE_INT ) ) );
 			?>
 		<?php endif; ?>
@@ -199,6 +232,8 @@ function print_room() {
  */
 function print_text( $post ) {
 	$other_writer = get_other_writer( $post->ID );
+	$ready_date   = get_ready_date( $post->ID );
+	$way_out      = can_move_to_editing() ? __( 'Move to editing', 'quevedo' ) : __( 'Ready for editing', 'quevedo' );
 
 	$words   = preg_match_all( '/[\p{L}\p{N}][\p{L}\p{N}\p{M}\'’-]*/u', get_plain_text( $post ) );
 	$details = array(
@@ -212,7 +247,13 @@ function print_text( $post ) {
 	}
 	?>
 	<li class="quevedo-room__text">
-		<a class="quevedo-room__open" href="<?php echo esc_url( get_writer_url( $post->ID ) ); ?>">
+		<a class="quevedo-room__open" href="<?php echo esc_url( get_writer_url( $post->ID ) ); ?>"
+			<?php
+			if ( $ready_date && ! $other_writer ) {
+				print_dialog_attributes( 'resume', $post );
+			}
+			?>
+		>
 			<strong><?php echo esc_html( get_text_name( $post ) ); ?></strong>
 			<span><?php echo esc_html( implode( ' · ', array_filter( $details ) ) ); ?></span>
 			<?php if ( $other_writer ) : ?>
@@ -223,15 +264,23 @@ function print_text( $post ) {
 					?>
 				</span>
 			<?php endif; ?>
+			<?php if ( $ready_date ) : ?>
+				<span class="quevedo-room__ready">
+					<?php
+					/* translators: %s: time since the text was marked as ready, like "5 minutes". */
+					echo esc_html( sprintf( __( 'Ready for editing (%s ago)', 'quevedo' ), human_time_diff( strtotime( $ready_date . ' UTC' ) ) ) );
+					?>
+				</span>
+			<?php endif; ?>
 		</a>
 		<span class="quevedo-room__actions">
+			<?php if ( $ready_date ) : ?>
+				<a href="<?php echo esc_url( get_text_action_url( 'quevedo_resume', $post->ID ) ); ?>"><?php esc_html_e( 'Keep writing', 'quevedo' ); ?></a>
+			<?php endif; ?>
 			<?php if ( $other_writer ) : ?>
-				<a href="<?php echo esc_url( get_locked_url( $post->ID ) ); ?>"><?php esc_html_e( 'Move to editing', 'quevedo' ); ?></a>
-			<?php else : ?>
-				<a href="<?php echo esc_url( get_review_url( $post->ID ) ); ?>"
-					data-quevedo-review="<?php echo esc_attr( $post->ID ); ?>"
-					data-nonce="<?php echo esc_attr( wp_create_nonce( 'quevedo_review_' . $post->ID ) ); ?>"
-					data-name="<?php echo esc_attr( get_text_name( $post ) ); ?>"><?php esc_html_e( 'Move to editing', 'quevedo' ); ?></a>
+				<a href="<?php echo esc_url( get_locked_url( $post->ID ) ); ?>"><?php echo esc_html( $way_out ); ?></a>
+			<?php elseif ( ! $ready_date || can_move_to_editing() ) : ?>
+				<a href="<?php echo esc_url( get_review_url( $post->ID ) ); ?>" <?php print_dialog_attributes( 'review', $post ); ?>><?php echo esc_html( $way_out ); ?></a>
 			<?php endif; ?>
 			<?php if ( current_user_can( 'delete_post', $post->ID ) ) : ?>
 				<a class="submitdelete" href="<?php echo esc_url( get_text_action_url( 'quevedo_trash', $post->ID ) ); ?>"><?php esc_html_e( 'Trash', 'quevedo' ); ?></a>
@@ -242,26 +291,48 @@ function print_text( $post ) {
 }
 
 /**
- * Prints the dialog that confirms the move to the block editor.
+ * Prints the dialog that confirms the way out: the move to the block editor or,
+ * for people who cannot publish, the ready mark.
  *
  * @param \WP_Post|null $post Text to move. If empty, room.js fills it in.
  */
 function print_review_dialog( $post = null ) {
+	$way_out = get_way_out();
 	?>
 	<dialog id="quevedo-review" class="quevedo-dialog" aria-labelledby="quevedo-review-title">
-		<h2 id="quevedo-review-title"><?php esc_html_e( 'Move this text to editing?', 'quevedo' ); ?></h2>
+		<h2 id="quevedo-review-title">
+			<?php
+			if ( can_move_to_editing() ) {
+				esc_html_e( 'Move this text to editing?', 'quevedo' );
+			} else {
+				esc_html_e( 'Is this text ready for editing?', 'quevedo' );
+			}
+			?>
+		</h2>
 		<?php if ( ! $post ) : ?>
 			<p><strong class="quevedo-dialog__name"></strong></p>
 		<?php endif; ?>
-		<p><?php esc_html_e( 'You will edit it in WordPress, where you can add images, categories and design, and publish it. You will find it in Posts.', 'quevedo' ); ?></p>
-		<p><?php esc_html_e( 'It does not come back to Quevedo.', 'quevedo' ); ?></p>
+		<?php if ( can_move_to_editing() ) : ?>
+			<p><?php esc_html_e( 'You will edit it in WordPress, where you can add images, categories and design, and publish it. You will find it in Posts.', 'quevedo' ); ?></p>
+			<p><?php esc_html_e( 'It does not come back to Quevedo.', 'quevedo' ); ?></p>
+		<?php else : ?>
+			<p><?php esc_html_e( 'Somebody else will edit it and publish it. Until they start, you can go back to writing it.', 'quevedo' ); ?></p>
+		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="quevedo_review">
+			<input type="hidden" name="action" value="<?php echo esc_attr( $way_out ); ?>">
 			<input type="hidden" name="text" value="<?php echo esc_attr( $post ? $post->ID : '' ); ?>">
-			<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( $post ? wp_create_nonce( 'quevedo_review_' . $post->ID ) : '' ); ?>">
+			<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( $post ? wp_create_nonce( $way_out . '_' . $post->ID ) : '' ); ?>">
 			<div class="quevedo-dialog__actions">
 				<button type="submit" class="button" formmethod="dialog"><?php esc_html_e( 'Keep writing', 'quevedo' ); ?></button>
-				<button type="submit" class="button button-primary" autofocus><?php esc_html_e( 'Move to editing', 'quevedo' ); ?></button>
+				<button type="submit" class="button button-primary" autofocus>
+					<?php
+					if ( can_move_to_editing() ) {
+						esc_html_e( 'Move to editing', 'quevedo' );
+					} else {
+						esc_html_e( 'Ready for editing', 'quevedo' );
+					}
+					?>
+				</button>
 			</div>
 		</form>
 	</dialog>

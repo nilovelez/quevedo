@@ -66,6 +66,12 @@
 	font-weight: 600;
 }
 
+.quevedo-room__open .quevedo-room__ready {
+	color: #007017;
+	display: block;
+	font-weight: 600;
+}
+
 @media (max-width: 782px) {
 	.quevedo-room__text {
 		display: block;
