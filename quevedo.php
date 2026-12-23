@@ -87,6 +87,9 @@ add_action(
 			),
 		);
 
+		// Prototype of the writing editor.
+		require plugin_dir_path( __FILE__ ) . 'writer/writer.php';
+
 		if ( is_admin() ) {
 			require plugin_dir_path( __FILE__ ) . 'class-notice.php';
 			require plugin_dir_path( __FILE__ ) . 'notice-functions.php';

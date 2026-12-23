@@ -1,0 +1,548 @@
+/**
+ * Prototype of the writing editor. Experimental, not for release.
+ *
+ * Built on the block editor components included in WordPress, without a build
+ * step. The writer only sees a sheet of paper and a toolbar of elements.
+ */
+( function ( wp, config ) {
+	const { createElement: el, useEffect, useRef, useState } = wp.element;
+	const { Button, Popover, Slot, SlotFillProvider, ToolbarButton } = wp.components;
+	const { BlockCanvas, BlockEditorProvider, BlockList, store: blockEditorStore } = wp.blockEditor;
+	const { createBlock } = wp.blocks;
+	const { store: coreStore, useEntityBlockEditor, useEntityProp } = wp.coreData;
+	const { useDispatch, useSelect, useRegistry } = wp.data;
+	const { __ } = wp.i18n;
+
+	const POST_ID = Number( config.postId );
+	const SAVE_DELAY = 3000;
+
+	const ALLOWED_BLOCKS = [
+		'core/paragraph',
+		'core/heading',
+		'core/list',
+		'core/list-item',
+		'core/quote',
+		// Keeps the content of blocks that the writer does not know.
+		'core/missing',
+	];
+	const ALLOWED_FORMATS = [ 'core/bold', 'core/italic', 'core/link' ];
+
+	/* Writing environments. */
+
+	const SANS = '-apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif';
+	const SERIF = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
+	const ENVIRONMENTS = {
+		light: { label: __( 'Light', 'quevedo' ), font: SANS, paper: '#fff', ink: '#1e1e1e', link: '#2145e6' },
+		sepia: { label: __( 'Sepia', 'quevedo' ), font: SERIF, paper: '#f8f1e3', ink: '#3b3226', link: '#8a4b12' },
+		dark: { label: __( 'Dark', 'quevedo' ), font: SANS, paper: '#1c1d20', ink: '#d8d8d4', link: '#8fb4ff' },
+	};
+
+	function getCanvasStyles( { font, paper, ink, link } ) {
+		return [
+			{
+				css: `
+				body {
+					background: ${ paper };
+					box-sizing: border-box;
+					color: ${ ink };
+					caret-color: ${ ink };
+					font-family: ${ font };
+					font-size: 19px;
+					line-height: 1.65;
+					margin: 0;
+					min-height: 100vh;
+					padding: 8vh 24px 40vh;
+				}
+				.quevedo-title,
+				.is-root-container {
+					margin: 0 auto;
+					max-width: 680px;
+				}
+				.quevedo-title {
+					background: transparent;
+					border: 0;
+					color: inherit;
+					display: block;
+					field-sizing: content;
+					font: 700 38px/1.2 ${ font };
+					margin-bottom: 28px;
+					outline: 0;
+					overflow: hidden;
+					padding: 0;
+					resize: none;
+					width: 100%;
+				}
+				.quevedo-title::placeholder { color: ${ ink }; opacity: 0.35; }
+				p, ul, ol, blockquote { margin: 0 0 1.1em; }
+				h2 { font-size: 28px; line-height: 1.3; margin: 1.5em 0 0.5em; }
+				h3 { font-size: 22px; line-height: 1.35; margin: 1.4em 0 0.4em; }
+				ul, ol { padding-left: 1.4em; }
+				li ul, li ol { margin: 0; }
+				blockquote { border-left: 3px solid ${ ink }; padding-left: 1.2em; }
+				a { color: ${ link }; }
+				/* No block outlines or hints: this is a sheet of paper. */
+				.block-editor-block-list__block::after { display: none !important; }
+				[data-rich-text-placeholder]::after { content: none !important; }
+				/* The browser already shows the selected text, unless whole elements are selected. */
+				.is-multi-selected:not(.is-partially-selected) { background: color-mix(in srgb, ${ link } 25%, transparent); }
+				`,
+			},
+		];
+	}
+
+	/* Only the elements that the writer needs. */
+
+	function registerElements() {
+		wp.hooks.addFilter( 'blocks.registerBlockType', 'quevedo/headings', ( settings, name ) => {
+			if ( 'core/heading' !== name || ! settings.transforms ) {
+				return settings;
+			}
+			// Markdown shortcuts only for the two levels of the toolbar.
+			const from = settings.transforms.from.filter(
+				( transform ) => 'prefix' !== transform.type || [ '##', '###' ].includes( transform.prefix )
+			);
+			return { ...settings, transforms: { ...settings.transforms, from } };
+		} );
+
+		// No "/" menu to insert blocks.
+		wp.hooks.addFilter( 'editor.Autocomplete.completers', 'quevedo/completers', () => [] );
+
+		wp.blockLibrary.registerCoreBlocks(
+			wp.blockLibrary.__experimentalGetCoreBlocks().filter( ( { name } ) => ALLOWED_BLOCKS.includes( name ) )
+		);
+
+		wp.data
+			.select( wp.richText.store )
+			.getFormatTypes()
+			.filter( ( { name } ) => ! ALLOWED_FORMATS.includes( name ) )
+			.forEach( ( { name } ) => wp.richText.unregisterFormatType( name ) );
+	}
+
+	/* Toolbar. */
+
+	const ELEMENTS = [
+		{ id: 'paragraph', label: __( 'Text', 'quevedo' ) },
+		{ id: 'heading2', label: __( 'Heading', 'quevedo' ) },
+		{ id: 'heading3', label: __( 'Subheading', 'quevedo' ) },
+		{ id: 'ul', label: __( 'Bulleted list', 'quevedo' ), icon: 'editor-ul' },
+		{ id: 'ol', label: __( 'Numbered list', 'quevedo' ), icon: 'editor-ol' },
+		{ id: 'quote', label: __( 'Quote', 'quevedo' ), icon: 'editor-quote' },
+	];
+
+	function getElementId( block ) {
+		switch ( block?.name ) {
+			case 'core/paragraph':
+				return 'paragraph';
+			case 'core/heading':
+				return 'heading' + block.attributes.level;
+			case 'core/list':
+				return block.attributes.ordered ? 'ol' : 'ul';
+			case 'core/quote':
+				return 'quote';
+		}
+		return '';
+	}
+
+	// Converts any element to a list of paragraphs, the common ground between them.
+	function toParagraphs( block ) {
+		switch ( block.name ) {
+			case 'core/paragraph':
+			case 'core/heading':
+				// Always a new block: reusing one inside its own replacement would nest it in itself.
+				return [ createBlock( 'core/paragraph', { content: block.attributes.content } ) ];
+			case 'core/list':
+			case 'core/quote':
+				return block.innerBlocks.flatMap( toParagraphs );
+			case 'core/list-item':
+				return [
+					createBlock( 'core/paragraph', { content: block.attributes.content } ),
+					...block.innerBlocks.flatMap( toParagraphs ),
+				];
+		}
+		return [ block ];
+	}
+
+	function fromParagraphs( paragraphs, id ) {
+		switch ( id ) {
+			case 'heading2':
+			case 'heading3':
+				return paragraphs.map( ( { attributes } ) =>
+					createBlock( 'core/heading', { content: attributes.content, level: 'heading2' === id ? 2 : 3 } )
+				);
+			case 'ul':
+			case 'ol':
+				return [
+					createBlock(
+						'core/list',
+						{ ordered: 'ol' === id },
+						paragraphs.map( ( { attributes } ) =>
+							createBlock( 'core/list-item', { content: attributes.content } )
+						)
+					),
+				];
+			case 'quote':
+				return [ createBlock( 'core/quote', {}, paragraphs ) ];
+		}
+		return paragraphs;
+	}
+
+	function flatten( blocks ) {
+		return blocks.flatMap( ( block ) => [ block, ...flatten( block.innerBlocks ) ] );
+	}
+
+	function hasText( block ) {
+		return undefined !== block.attributes.content && 'core/missing' !== block.name;
+	}
+
+	function useElements() {
+		const registry = useRegistry();
+		const { replaceBlocks, selectionChange, updateBlockAttributes, multiSelect } = useDispatch( blockEditorStore );
+
+		// The elements at the first level of the document that hold the selection.
+		const rootIds = useSelect( ( select ) => {
+			const { getSelectedBlockClientIds, getBlockRootClientId, getBlockHierarchyRootClientId } =
+				select( blockEditorStore );
+			const ids = getSelectedBlockClientIds().map( ( id ) =>
+				getBlockRootClientId( id ) ? getBlockHierarchyRootClientId( id ) : id
+			);
+			return [ ...new Set( ids ) ].join();
+		}, [] );
+		const active = useSelect(
+			( select ) => {
+				const ids = rootIds ? rootIds.split( ',' ) : [];
+				const elements = new Set( ids.map( ( id ) => getElementId( select( blockEditorStore ).getBlock( id ) ) ) );
+				return 1 === elements.size ? [ ...elements ][ 0 ] : '';
+			},
+			[ rootIds ]
+		);
+
+		function setElement( id ) {
+			const { getBlocksByClientId, getSelectionStart, getSelectionEnd } = registry.select( blockEditorStore );
+			const ids = rootIds.split( ',' );
+			const blocks = getBlocksByClientId( ids );
+			const target = id === active ? 'paragraph' : id;
+
+			if ( blocks.some( ( { name } ) => 'core/missing' === name ) ) {
+				return;
+			}
+			// Switching between list types keeps nested items.
+			if ( [ 'ul', 'ol' ].includes( target ) && blocks.every( ( { name } ) => 'core/list' === name ) ) {
+				updateBlockAttributes( ids, { ordered: 'ol' === target } );
+				return;
+			}
+
+			// Remember where the selection was, to restore it in the new elements.
+			const textBlocks = flatten( blocks ).filter( hasText );
+			const start = getSelectionStart();
+			const end = getSelectionEnd();
+			const startIndex = textBlocks.findIndex( ( { clientId } ) => clientId === start.clientId );
+			const endIndex = textBlocks.findIndex( ( { clientId } ) => clientId === end.clientId );
+
+			const newBlocks = fromParagraphs( blocks.flatMap( toParagraphs ), target );
+			const newTextBlocks = flatten( newBlocks ).filter( hasText );
+
+			registry.batch( () => {
+				replaceBlocks( ids, newBlocks );
+				if ( -1 === startIndex || -1 === endIndex ) {
+					return;
+				}
+				const newStart = newTextBlocks[ startIndex ].clientId;
+				const newEnd = newTextBlocks[ endIndex ].clientId;
+				if ( newStart === newEnd ) {
+					selectionChange( newStart, 'content', start.offset ?? 0, end.offset ?? 0 );
+				} else if ( undefined !== start.offset ) {
+					selectionChange( {
+						start: { clientId: newStart, attributeKey: 'content', offset: start.offset },
+						end: { clientId: newEnd, attributeKey: 'content', offset: end.offset },
+					} );
+				} else {
+					multiSelect( newBlocks[ 0 ].clientId, newBlocks[ newBlocks.length - 1 ].clientId );
+				}
+			} );
+		}
+
+		return { active, setElement, disabled: ! rootIds };
+	}
+
+	// The real buttons come from WordPress, and only exist while there is text selected.
+	function FormatButton( { name, label, icon } ) {
+		return el( Slot, { name: 'RichText.ToolbarControls.' + name }, ( fills ) =>
+			fills.length ? fills : el( ToolbarButton, { label, icon: icon, disabled: true } )
+		);
+	}
+
+	const Separator = () => el( 'span', { className: 'quevedo-writer__separator' } );
+
+	function ElementsToolbar() {
+		const { active, setElement, disabled } = useElements();
+
+		return el(
+			'div',
+			{ className: 'quevedo-writer__group' },
+			ELEMENTS.map( ( { id, label, icon } ) =>
+				el(
+					Button,
+					{
+						key: id,
+						size: 'compact',
+						icon,
+						label,
+						showTooltip: !! icon,
+						isPressed: id === active,
+						disabled,
+						accessibleWhenDisabled: true,
+						// Keep the cursor in the text.
+						onMouseDown: ( event ) => event.preventDefault(),
+						onClick: () => setElement( id ),
+					},
+					icon ? undefined : label
+				)
+			),
+			el( Separator ),
+			el( FormatButton, { name: 'bold', label: __( 'Bold', 'quevedo' ), icon: 'editor-bold' } ),
+			el( FormatButton, { name: 'italic', label: __( 'Italic', 'quevedo' ), icon: 'editor-italic' } ),
+			el( FormatButton, { name: 'link', label: __( 'Link', 'quevedo' ), icon: 'admin-links' } )
+		);
+	}
+
+	/* Saving. */
+
+	function useSaving() {
+		const registry = useRegistry();
+		const { saveEditedEntityRecord, editEntityRecord } = useDispatch( coreStore );
+		const { edits, isDirty, isSaving, error } = useSelect( ( select ) => {
+			const core = select( coreStore );
+			return {
+				edits: core.getEntityRecordEdits( 'postType', 'post', POST_ID ),
+				isDirty: core.hasEditsForEntityRecord( 'postType', 'post', POST_ID ),
+				isSaving: core.isSavingEntityRecord( 'postType', 'post', POST_ID ),
+				error: core.getLastEntitySaveError( 'postType', 'post', POST_ID ),
+			};
+		}, [] );
+
+		const [ hasSaved, setHasSaved ] = useState( ! config.isNew );
+
+		async function save() {
+			editEntityRecord( 'postType', 'post', POST_ID, { status: 'draft' }, { undoIgnore: true } );
+			if ( ! registry.select( coreStore ).hasEditsForEntityRecord( 'postType', 'post', POST_ID ) ) {
+				return true;
+			}
+			const saved = await saveEditedEntityRecord( 'postType', 'post', POST_ID );
+			if ( saved ) {
+				setHasSaved( true );
+				// Reloading the page opens the same text.
+				window.history.replaceState( null, '', config.writerUrl );
+			}
+			return saved;
+		}
+
+		// Save when the writer stops typing for a moment.
+		useEffect( () => {
+			if ( ! isDirty || isSaving ) {
+				return;
+			}
+			const timer = setTimeout( save, SAVE_DELAY );
+			return () => clearTimeout( timer );
+		}, [ edits, isDirty, isSaving ] );
+
+		useEffect( () => {
+			const warn = ( event ) => {
+				if ( isDirty ) {
+					event.preventDefault();
+				}
+			};
+			window.addEventListener( 'beforeunload', warn );
+			return () => window.removeEventListener( 'beforeunload', warn );
+		}, [ isDirty ] );
+
+		let status = '';
+		if ( isSaving ) {
+			status = __( 'Saving…', 'quevedo' );
+		} else if ( error && isDirty ) {
+			status = __( 'Could not save. Trying again…', 'quevedo' );
+		} else if ( isDirty ) {
+			status = __( 'Not saved yet', 'quevedo' );
+		} else if ( hasSaved ) {
+			status = __( 'Saved', 'quevedo' );
+		}
+		return { save, status };
+	}
+
+	/* Screen. */
+
+	function Title( { onEnter } ) {
+		const { clearSelectedBlock } = useDispatch( blockEditorStore );
+		const [ title = '', setTitle ] = useEntityProp( 'postType', 'post', 'title', POST_ID );
+
+		return el( 'textarea', {
+			className: 'quevedo-title',
+			'aria-label': __( 'Title', 'quevedo' ),
+			placeholder: __( 'Title', 'quevedo' ),
+			rows: 1,
+			value: title,
+			// The toolbar does not apply to the title.
+			onFocus: () => clearSelectedBlock(),
+			onChange: ( event ) => setTitle( event.target.value.replace( /\n/g, ' ' ) ),
+			onKeyDown: ( event ) => {
+				if ( 'Enter' === event.key ) {
+					event.preventDefault();
+					onEnter();
+				}
+			},
+		} );
+	}
+
+	function Writer() {
+		const [ blocks, onInput, onChange ] = useEntityBlockEditor( 'postType', 'post', { id: POST_ID } );
+		const [ environment, setEnvironment ] = useState(
+			() => window.localStorage.getItem( 'quevedoEnvironment' ) || 'light'
+		);
+		const { undo, redo } = useDispatch( coreStore );
+		const { hasUndo, hasRedo } = useSelect(
+			( select ) => ( {
+				hasUndo: select( coreStore ).hasUndo(),
+				hasRedo: select( coreStore ).hasRedo(),
+			} ),
+			[]
+		);
+		const { save, status } = useSaving();
+		const settings = useRef( {
+			hasFixedToolbar: true,
+			bodyPlaceholder: '',
+			__unstableResolvedAssets: config.assets,
+		} );
+
+		useEffect( () => {
+			window.localStorage.setItem( 'quevedoEnvironment', environment );
+			document.getElementById( 'quevedo-writer' ).dataset.environment = environment;
+		}, [ environment ] );
+
+		// The canvas repeats its keyboard events here, outside the iframe.
+		useEffect( () => {
+			const onKeyDown = ( event ) => {
+				if ( ! ( event.metaKey || event.ctrlKey ) || event.altKey ) {
+					return;
+				}
+				const key = event.key.toLowerCase();
+				if ( 'z' === key ) {
+					event.preventDefault();
+					( event.shiftKey ? redo : undo )();
+				} else if ( 's' === key ) {
+					event.preventDefault();
+					save();
+				}
+			};
+			document.addEventListener( 'keydown', onKeyDown );
+			return () => document.removeEventListener( 'keydown', onKeyDown );
+		}, [] );
+
+		return el(
+			'div',
+			{ style: { display: 'contents' } },
+			el(
+				BlockEditorProvider,
+				{ value: blocks, onInput, onChange, settings: settings.current, useSubRegistry: false },
+				el(
+					'div',
+					{ className: 'quevedo-writer__bar' },
+					el(
+						'div',
+						{ className: 'quevedo-writer__group' },
+						el( Button, { size: 'compact', icon: 'no-alt', label: __( 'Close', 'quevedo' ), href: config.exitUrl } ),
+						el( Button, { size: 'compact', icon: 'undo', label: __( 'Undo', 'quevedo' ), disabled: ! hasUndo, onClick: () => undo() } ),
+						el( Button, { size: 'compact', icon: 'redo', label: __( 'Redo', 'quevedo' ), disabled: ! hasRedo, onClick: () => redo() } )
+					),
+					el( ElementsToolbar ),
+					el(
+						'div',
+						{ className: 'quevedo-writer__group' },
+						el( 'span', { className: 'quevedo-writer__status', role: 'status' }, status ),
+						Object.entries( ENVIRONMENTS ).map( ( [ id, { label } ] ) =>
+							el(
+								Button,
+								{ key: id, size: 'compact', isPressed: id === environment, onClick: () => setEnvironment( id ) },
+								label
+							)
+						),
+						el(
+							Button,
+							{
+								size: 'compact',
+								variant: 'primary',
+								onClick: async () => {
+									if ( await save() ) {
+										window.location.href = config.reviewUrl;
+									}
+								},
+							},
+							__( 'Review and publish', 'quevedo' )
+						)
+					)
+				),
+				el( Canvas, { environment, isEmpty: 0 === blocks.length } ),
+				el( Popover.Slot )
+			)
+		);
+	}
+
+	function Canvas( { environment, isEmpty } ) {
+		const registry = useRegistry();
+		const { insertDefaultBlock, selectBlock } = useDispatch( blockEditorStore );
+
+		// There is always a paragraph to write in, and a new text starts there.
+		useEffect( () => {
+			if ( isEmpty ) {
+				insertDefaultBlock( undefined, undefined, 0 );
+			}
+		}, [ isEmpty ] );
+
+		const focusText = () => {
+			const [ first ] = registry.select( blockEditorStore ).getBlockOrder();
+			selectBlock( first, 0 );
+		};
+
+		return el(
+			'div',
+			{ className: 'quevedo-writer__canvas' },
+			el(
+				BlockCanvas,
+				{ height: '100%', styles: getCanvasStyles( ENVIRONMENTS[ environment ] ) },
+				el( Title, { onEnter: focusText } ),
+				el(
+					'div',
+					{
+						// Escape would select the whole block and stop the writing.
+						onKeyDownCapture: ( event ) => {
+							if ( 'Escape' === event.key ) {
+								event.stopPropagation();
+							}
+						},
+					},
+					el( BlockList )
+				)
+			)
+		);
+	}
+
+	function App() {
+		const { editEntityRecord } = useDispatch( coreStore );
+		const isReady = useSelect(
+			( select ) => !! select( coreStore ).getEditedEntityRecord( 'postType', 'post', POST_ID )?.id,
+			[]
+		);
+		const [ isPrepared, setPrepared ] = useState( ! config.isNew );
+
+		useEffect( () => {
+			if ( isReady && ! isPrepared ) {
+				// WordPress calls new posts "Auto Draft".
+				editEntityRecord( 'postType', 'post', POST_ID, { title: '' }, { undoIgnore: true } );
+				setPrepared( true );
+			}
+		}, [ isReady ] );
+
+		return isReady && isPrepared ? el( SlotFillProvider, null, el( Writer ) ) : null;
+	}
+
+	registerElements();
+	wp.element.createRoot( document.getElementById( 'quevedo-writer' ) ).render( el( App ) );
+} )( window.wp, window.quevedoWriter );

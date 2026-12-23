@@ -1,0 +1,83 @@
+/* The writer covers the whole dashboard. */
+#quevedo-writer {
+	--quevedo-paper: #fff;
+	--quevedo-ink: #1e1e1e;
+	--quevedo-line: #ddd;
+
+	background: var(--quevedo-paper);
+	color: var(--quevedo-ink);
+	display: flex;
+	flex-direction: column;
+	inset: 0;
+	position: fixed;
+	z-index: 99999;
+}
+
+#quevedo-writer[data-environment="sepia"] {
+	--quevedo-paper: #f8f1e3;
+	--quevedo-ink: #3b3226;
+	--quevedo-line: #e2d6bd;
+}
+
+#quevedo-writer[data-environment="dark"] {
+	--quevedo-paper: #1c1d20;
+	--quevedo-ink: #d8d8d4;
+	--quevedo-line: #37393e;
+}
+
+.quevedo-writer__bar {
+	align-items: center;
+	border-bottom: 1px solid var(--quevedo-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	justify-content: space-between;
+	padding: 8px 16px;
+}
+
+.quevedo-writer__group {
+	align-items: center;
+	display: flex;
+	gap: 4px;
+}
+
+.quevedo-writer__bar .components-button:not(.is-primary) {
+	color: var(--quevedo-ink);
+}
+
+.quevedo-writer__bar .components-button.is-pressed,
+.quevedo-writer__bar .components-button.is-pressed:hover {
+	background: var(--quevedo-ink);
+	color: var(--quevedo-paper);
+}
+
+.quevedo-writer__bar .components-button:not(.is-primary):is(:disabled, [aria-disabled="true"]) {
+	color: var(--quevedo-ink);
+	opacity: 0.4;
+}
+
+.quevedo-writer__separator {
+	background: var(--quevedo-line);
+	height: 24px;
+	margin: 0 6px;
+	width: 1px;
+}
+
+.quevedo-writer__status {
+	font-size: 12px;
+	margin-right: 8px;
+	opacity: 0.7;
+}
+
+.quevedo-writer__canvas {
+	flex: 1;
+	min-height: 0;
+	position: relative;
+}
+
+/* No block interface: this is a sheet of paper. */
+#quevedo-writer .block-editor-block-list__empty-block-inserter,
+#quevedo-writer .block-editor-block-list__insertion-point,
+#quevedo-writer .block-editor-block-list__block-side-inserter-popover {
+	display: none;
+}
