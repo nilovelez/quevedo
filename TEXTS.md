@@ -13,8 +13,8 @@ The words to use, the argument and the title are explained in [PRODUCT.md](PRODU
 
 **Short description**
 
-- Gutenberg was a printer. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
-- Gutenberg era impresor. El escritor es Quevedo. Escribe sin distracciones y deja el resto para el editor de bloques.
+- Gutenberg is the editor. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
+- Gutenberg es el editor. Quevedo es el escritor. Escribe sin distracciones y deja el resto para el editor de bloques.
 
 ## Loose lines
 
@@ -27,7 +27,7 @@ Not confirmed, for a video or a talk:
 
 Nilo likes it as a base. It tells the philosophy before getting to the point, so it suits a reel or a video better than the plugin directory. Only in Spanish for now.
 
-> **Gutenberg era impresor. El escritor es Quevedo.**
+> **Gutenberg es el editor. Quevedo es el escritor.**
 >
 > Hubo un tiempo en que escribir y maquetar eran dos trabajos distintos. Escribías en WordPerfect, que solo servía para escribir, y cuando el texto estaba terminado se maquetaba en otro programa. Luego los procesadores de textos empezaron a hacer de todo, y acabamos eligiendo tipos de letra antes de tener el primer párrafo.
 >

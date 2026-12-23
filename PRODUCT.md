@@ -12,19 +12,19 @@ Word processors and layout programs used to be separate tools: you wrote the tex
 
 Quevedo would add the missing step back. It is a place to write the text, before the block editor, with nothing in it that is not about writing. Page builders extended a basic editor with layout tools; this does the opposite, and adds a basic editor to a WordPress that already has the layout tools.
 
-> Gutenberg was a printer. Quevedo is the writer.
+> Gutenberg is the editor. Quevedo is the writer.
 >
-> Gutenberg era impresor. El escritor es Quevedo.
+> Gutenberg es el editor. Quevedo es el escritor.
 
-This is the line to open the video, the readme, the WordPress.org page and any talk. It is not used inside the plugin, where the three steps already explain it. It goes as it is: no notes about who Quevedo was.
+This is the line to open the video, the readme, the WordPress.org page and any talk. It is not used inside the plugin, where the three steps already explain it. It goes as it is: no notes about who Quevedo was. It has two meanings at once: the man who printed books and the man who wrote them, and the block editor and the plugin.
 
 The title in the plugin directory is **Quevedo – A classic editor for Gutenberg** (*Quevedo – Un editor clásico para Gutenberg*). "Classic" has two meanings: the editor of the old days, and a classic of literature. "Classic editor" goes in lowercase, in both languages, because it is used as a generic term and not as the name of the other plugin, but people who search for it will find it. The title goes in `readme.txt`, where it can be translated; inside WordPress the plugin is just "Quevedo".
 
 The short description, under the title:
 
-> Gutenberg was a printer. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
+> Gutenberg is the editor. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
 >
-> Gutenberg era impresor. El escritor es Quevedo. Escribe sin distracciones y deja el resto para el editor de bloques.
+> Gutenberg es el editor. Quevedo es el escritor. Escribe sin distracciones y deja el resto para el editor de bloques.
 
 **The argument.** Each tool has its place. The block editor is really a layout tool, and it is good at that. The trouble comes from using it for something it was not made for: writing. Quevedo is the tool for writing, and the block editor is the tool for what comes next. Never say that the block editor is bad or useless: this is also how to win over the people who do not like it.
 
