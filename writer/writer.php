@@ -84,6 +84,7 @@ add_action(
 			'quevedo-writer',
 			plugin_dir_url( __FILE__ ) . 'writer.js',
 			array(
+				'wp-api-fetch',
 				'wp-block-editor',
 				'wp-block-library',
 				'wp-blocks',
@@ -113,6 +114,20 @@ add_action(
 			)
 		);
 	}
+);
+
+// WordPress refuses to save a post without title and content. In the writer,
+// deleting everything has to be saved too, or the old text would come back.
+add_filter(
+	'wp_insert_post_empty_content',
+	function ( $maybe_empty, $postarr ) {
+		if ( ! $maybe_empty || ! isset( $_SERVER['HTTP_X_QUEVEDO_WRITER'] ) || empty( $postarr['ID'] ) ) {
+			return $maybe_empty;
+		}
+		return ! ( 'post' === get_post_type( $postarr['ID'] ) && 'draft' === get_post_status( $postarr['ID'] ) );
+	},
+	10,
+	2
 );
 
 /**

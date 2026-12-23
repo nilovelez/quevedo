@@ -5,8 +5,8 @@
  * step. The writer only sees a sheet of paper and a toolbar of elements.
  */
 ( function ( wp, config ) {
-	const { createElement: el, useEffect, useRef, useState } = wp.element;
-	const { Button, Popover, Slot, SlotFillProvider, ToolbarButton } = wp.components;
+	const { createElement: el, useEffect, useLayoutEffect, useRef, useState } = wp.element;
+	const { Button, DropdownMenu, Popover, Slot, SlotFillProvider, ToolbarButton } = wp.components;
 	const { BlockCanvas, BlockEditorProvider, BlockList, store: blockEditorStore } = wp.blockEditor;
 	const { createBlock } = wp.blocks;
 	const { store: coreStore, useEntityBlockEditor, useEntityProp } = wp.coreData;
@@ -15,6 +15,7 @@
 
 	const POST_ID = Number( config.postId );
 	const SAVE_DELAY = 3000;
+	const MAX_RETRY_DELAY = 60000;
 
 	const ALLOWED_BLOCKS = [
 		'core/paragraph',
@@ -299,67 +300,185 @@
 
 	const Separator = () => el( 'span', { className: 'quevedo-writer__separator' } );
 
+	// When the toolbar does not fit, the least used elements go to the menu first.
+	const HIDE_ORDER = [ 'heading6', 'heading5', 'heading4', 'ol', 'quote', 'ul', 'heading3', 'heading2' ];
+	const GAP = 4;
+	const MENU_WIDTH = 32;
+
+	// Returns the ids of the elements that do not fit in the available width.
+	function useHiddenElements( containerRef, contentRef ) {
+		const [ hidden, setHidden ] = useState( [] );
+
+		useLayoutEffect( () => {
+			// Everything is visible in the first render, so this is the full width.
+			const fullWidth = contentRef.current.offsetWidth;
+			const widths = {};
+			contentRef.current.querySelectorAll( '[data-element]' ).forEach( ( button ) => {
+				widths[ button.dataset.element ] = button.offsetWidth;
+			} );
+
+			const update = () => {
+				const { paddingLeft, paddingRight } = window.getComputedStyle( containerRef.current );
+				const available =
+					containerRef.current.clientWidth - parseFloat( paddingLeft ) - parseFloat( paddingRight );
+				const next = [];
+				let width = fullWidth;
+				for ( const id of HIDE_ORDER ) {
+					if ( width <= available ) {
+						break;
+					}
+					if ( ! next.length ) {
+						width += MENU_WIDTH + GAP;
+					}
+					width -= widths[ id ] + GAP;
+					next.push( id );
+				}
+				setHidden( ( current ) => ( current.join() === next.join() ? current : next ) );
+			};
+			update();
+			const observer = new window.ResizeObserver( update );
+			observer.observe( containerRef.current );
+			return () => observer.disconnect();
+		}, [] );
+
+		return hidden;
+	}
+
+	// Moves the focus back to the text, with the cursor in the given position.
+	function focusSelection( start, end ) {
+		const canvas = document.querySelector( 'iframe[name="editor-canvas"]' );
+		canvas.focus();
+		if ( start.clientId !== end.clientId || undefined === start.offset ) {
+			return;
+		}
+		const element = canvas.contentDocument.querySelector( `[data-block="${ start.clientId }"]` );
+		const text = element?.matches( '[contenteditable="true"]' )
+			? element
+			: element?.querySelector( '[contenteditable="true"]' );
+		text?.focus();
+		// Focusing moves the cursor to the start: put it back once that has happened.
+		setTimeout( () => {
+			wp.data
+				.dispatch( blockEditorStore )
+				.selectionChange( start.clientId, start.attributeKey, start.offset, end.offset );
+		}, 50 );
+	}
+
 	function ElementsToolbar() {
 		const { active, setElement, disabled } = useElements();
+		const containerRef = useRef();
+		const contentRef = useRef();
+		const hidden = useHiddenElements( containerRef, contentRef );
 
 		return el(
 			'div',
-			{ className: 'quevedo-writer__group' },
-			ELEMENTS.map( ( { id, label, icon, text } ) =>
-				el(
-					Button,
-					{
-						key: id,
-						size: 'compact',
-						icon,
-						label,
-						showTooltip: !! ( icon || text ),
-						isPressed: id === active,
-						disabled,
-						accessibleWhenDisabled: true,
-						// Keep the cursor in the text.
-						onMouseDown: ( event ) => event.preventDefault(),
-						onClick: () => setElement( id ),
-					},
-					icon ? undefined : text || label
-				)
-			),
-			el( Separator ),
-			el( FormatButton, { name: 'bold', label: __( 'Bold', 'quevedo' ), icon: 'editor-bold' } ),
-			el( FormatButton, { name: 'italic', label: __( 'Italic', 'quevedo' ), icon: 'editor-italic' } ),
-			el( FormatButton, { name: 'link', label: __( 'Link', 'quevedo' ), icon: 'admin-links' } )
+			{ className: 'quevedo-writer__tools', ref: containerRef },
+			el(
+				'div',
+				{ className: 'quevedo-writer__group', ref: contentRef },
+				ELEMENTS.filter( ( { id } ) => ! hidden.includes( id ) ).map( ( { id, label, icon, text } ) =>
+					el(
+						Button,
+						{
+							key: id,
+							'data-element': id,
+							size: 'compact',
+							icon,
+							label,
+							showTooltip: !! ( icon || text ),
+							isPressed: id === active,
+							disabled,
+							accessibleWhenDisabled: true,
+							// Keep the cursor in the text.
+							onMouseDown: ( event ) => event.preventDefault(),
+							onClick: () => setElement( id ),
+						},
+						icon ? undefined : text || label
+					)
+				),
+				el( Separator ),
+				el( FormatButton, { name: 'bold', label: __( 'Bold', 'quevedo' ), icon: 'editor-bold' } ),
+				el( FormatButton, { name: 'italic', label: __( 'Italic', 'quevedo' ), icon: 'editor-italic' } ),
+				el( FormatButton, { name: 'link', label: __( 'Link', 'quevedo' ), icon: 'admin-links' } ),
+				hidden.length > 0 &&
+					el( DropdownMenu, {
+						icon: 'ellipsis',
+						label: __( 'More elements', 'quevedo' ),
+						popoverProps: { placement: 'bottom-end' },
+						toggleProps: { size: 'compact', isPressed: hidden.includes( active ), disabled },
+						controls: ELEMENTS.filter( ( { id } ) => hidden.includes( id ) ).map( ( { id, label } ) => ( {
+							title: label,
+							isActive: id === active,
+							role: 'menuitemradio',
+							onClick: () => {
+								setElement( id );
+								// Go back to the text once the menu has closed. The position has to be
+								// read now, because the editor moves the cursor to the start later.
+								const { getSelectionStart, getSelectionEnd } = wp.data.select( blockEditorStore );
+								setTimeout( focusSelection, 50, getSelectionStart(), getSelectionEnd() );
+							},
+						} ) ),
+					} )
+			)
 		);
 	}
 
 	/* Saving. */
 
+	// Tells the server that the text comes from the writer, which can save it empty.
+	wp.apiFetch.use( ( options, next ) =>
+		next( { ...options, headers: { ...options.headers, 'X-Quevedo-Writer': '1' } } )
+	);
+
+	function isEmptyRecord( record ) {
+		const content = 'function' === typeof record.content ? record.content( record ) : record.content;
+		return ! record.title?.trim() && ! content?.trim();
+	}
+
 	function useSaving() {
 		const registry = useRegistry();
 		const { saveEditedEntityRecord, editEntityRecord } = useDispatch( coreStore );
-		const { edits, isDirty, isSaving, error } = useSelect( ( select ) => {
+		const [ hasSaved, setHasSaved ] = useState( ! config.isNew );
+		const failures = useRef( 0 );
+		const retryAt = useRef( 0 );
+		const { edits, hasEdits, isEmpty, wasEmpty, isSaving, hasError } = useSelect( ( select ) => {
 			const core = select( coreStore );
 			return {
 				edits: core.getEntityRecordEdits( 'postType', 'post', POST_ID ),
-				isDirty: core.hasEditsForEntityRecord( 'postType', 'post', POST_ID ),
+				hasEdits: core.hasEditsForEntityRecord( 'postType', 'post', POST_ID ),
+				isEmpty: isEmptyRecord( core.getEditedEntityRecord( 'postType', 'post', POST_ID ) ),
+				wasEmpty: isEmptyRecord( core.getRawEntityRecord( 'postType', 'post', POST_ID ) ),
 				isSaving: core.isSavingEntityRecord( 'postType', 'post', POST_ID ),
-				error: core.getLastEntitySaveError( 'postType', 'post', POST_ID ),
+				hasError: !! core.getLastEntitySaveError( 'postType', 'post', POST_ID ),
 			};
 		}, [] );
-
-		const [ hasSaved, setHasSaved ] = useState( ! config.isNew );
+		// A new text does not exist until something is written in it.
+		const isUntouched = ! hasSaved && isEmpty;
+		// The empty paragraph to start writing in is not a change.
+		const isDirty = hasEdits && ! isUntouched && ! ( isEmpty && wasEmpty );
 
 		async function save() {
+			const core = registry.select( coreStore );
+			if ( ! hasSaved && isEmptyRecord( core.getEditedEntityRecord( 'postType', 'post', POST_ID ) ) ) {
+				return false;
+			}
 			editEntityRecord( 'postType', 'post', POST_ID, { status: 'draft' }, { undoIgnore: true } );
-			if ( ! registry.select( coreStore ).hasEditsForEntityRecord( 'postType', 'post', POST_ID ) ) {
+			if ( ! core.hasEditsForEntityRecord( 'postType', 'post', POST_ID ) ) {
 				return true;
 			}
 			const saved = await saveEditedEntityRecord( 'postType', 'post', POST_ID );
 			if ( saved ) {
+				failures.current = 0;
+				retryAt.current = 0;
 				setHasSaved( true );
 				// Reloading the page opens the same text.
 				window.history.replaceState( null, '', config.writerUrl );
+			} else {
+				// Wait longer after each failure.
+				failures.current++;
+				retryAt.current = Date.now() + Math.min( SAVE_DELAY * 2 ** failures.current, MAX_RETRY_DELAY );
 			}
-			return saved;
+			return !! saved;
 		}
 
 		// Save when the writer stops typing for a moment.
@@ -367,8 +486,13 @@
 			if ( ! isDirty || isSaving ) {
 				return;
 			}
-			const timer = setTimeout( save, SAVE_DELAY );
-			return () => clearTimeout( timer );
+			const timer = setTimeout( save, Math.max( SAVE_DELAY, retryAt.current - Date.now() ) );
+			// Do not wait when the connection comes back.
+			window.addEventListener( 'online', save );
+			return () => {
+				clearTimeout( timer );
+				window.removeEventListener( 'online', save );
+			};
 		}, [ edits, isDirty, isSaving ] );
 
 		useEffect( () => {
@@ -381,17 +505,18 @@
 			return () => window.removeEventListener( 'beforeunload', warn );
 		}, [ isDirty ] );
 
+		const isFailing = hasError && isDirty && ! isSaving;
 		let status = '';
 		if ( isSaving ) {
 			status = __( 'Saving…', 'quevedo' );
-		} else if ( error && isDirty ) {
+		} else if ( isFailing ) {
 			status = __( 'Could not save. Trying again…', 'quevedo' );
 		} else if ( isDirty ) {
 			status = __( 'Not saved yet', 'quevedo' );
 		} else if ( hasSaved ) {
 			status = __( 'Saved', 'quevedo' );
 		}
-		return { save, status };
+		return { save, status, isFailing, isUntouched };
 	}
 
 	/* Screen. */
@@ -431,7 +556,7 @@
 			} ),
 			[]
 		);
-		const { save, status } = useSaving();
+		const { save, status, isFailing, isUntouched } = useSaving();
 		const settings = useRef( {
 			hasFixedToolbar: true,
 			bodyPlaceholder: '',
@@ -482,7 +607,6 @@
 					el(
 						'div',
 						{ className: 'quevedo-writer__group' },
-						el( 'span', { className: 'quevedo-writer__status', role: 'status' }, status ),
 						Object.entries( ENVIRONMENTS ).map( ( [ id, { label, paper, ink } ] ) =>
 							el(
 								Button,
@@ -507,6 +631,8 @@
 							{
 								size: 'compact',
 								variant: 'primary',
+								disabled: isUntouched,
+								accessibleWhenDisabled: true,
 								onClick: async () => {
 									if ( await save() ) {
 										window.location.href = config.reviewUrl;
@@ -518,6 +644,11 @@
 					)
 				),
 				el( Canvas, { environment, isEmpty: 0 === blocks.length } ),
+				el(
+					'div',
+					{ className: 'quevedo-writer__status' + ( isFailing ? ' is-failing' : '' ), role: 'status' },
+					status
+				),
 				el( Popover.Slot )
 			)
 		);

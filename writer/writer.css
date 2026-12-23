@@ -29,10 +29,23 @@
 	align-items: center;
 	border-bottom: 1px solid var(--quevedo-line);
 	display: flex;
-	flex-wrap: wrap;
 	gap: 8px 16px;
 	justify-content: space-between;
 	padding: 8px 16px;
+}
+
+/* The elements that do not fit here go to a menu. The padding leaves room for the focus ring. */
+.quevedo-writer__tools {
+	flex: 1;
+	margin: -4px 0;
+	min-width: 0;
+	overflow: hidden;
+	padding: 4px;
+}
+
+.quevedo-writer__tools .quevedo-writer__group {
+	margin: 0 auto;
+	width: max-content;
 }
 
 .quevedo-writer__group {
@@ -85,15 +98,42 @@
 }
 
 .quevedo-writer__status {
+	background: var(--quevedo-paper);
+	bottom: 0;
+	color: color-mix(in srgb, var(--quevedo-ink) 65%, var(--quevedo-paper));
 	font-size: 12px;
-	margin-right: 8px;
-	opacity: 0.7;
+	left: 0;
+	padding: 8px 16px;
+	pointer-events: none;
+	position: absolute;
+}
+
+.quevedo-writer__status:empty {
+	display: none;
+}
+
+.quevedo-writer__status.is-failing {
+	color: var(--quevedo-ink);
+	font-weight: 600;
 }
 
 .quevedo-writer__canvas {
 	flex: 1;
 	min-height: 0;
 	position: relative;
+}
+
+/* On small screens, the tools have their own line. */
+@media (max-width: 782px) {
+	.quevedo-writer__bar {
+		flex-wrap: wrap;
+		padding: 8px;
+	}
+
+	.quevedo-writer__tools {
+		flex-basis: 100%;
+		order: 1;
+	}
 }
 
 /* No block interface: this is a sheet of paper. */
