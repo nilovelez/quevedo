@@ -12,6 +12,12 @@ Word processors and layout programs used to be separate tools: you wrote the tex
 
 Quevedo would add the missing step back. It is a place to write the text, before the block editor, with nothing in it that is not about writing. Page builders extended a basic editor with layout tools; this does the opposite, and adds a basic editor to a WordPress that already has the layout tools.
 
+> Gutenberg was a printer. Quevedo is the writer.
+>
+> Gutenberg era impresor. El escritor es Quevedo.
+
+This is the line to open the video, the readme, the WordPress.org page and any talk. It is not used inside the plugin, where the three steps already explain it. It goes as it is: no notes about who Quevedo was.
+
 ## Who it is for
 
 - **First: the solo blogger.** One person who writes all the content of their own site and mostly publishes text. The model is a columnist: nobody else touches their articles.
@@ -105,6 +111,21 @@ The process has three steps, always with the same words: **write, edit, publish*
 ## The welcome
 
 The Writing Room explains the three steps while it is empty, because people do not read. After activating the plugin (not together with others), it goes there. There is no welcome window: it would say the same twice. When the room has texts, "How it works" opens the explanation. The design is provisional.
+
+## The look
+
+The current design of the Writing Room and "How it works" is temporary. The final one should have some personality of its own instead of blending in with WordPress. Nilo is still working on it. The direction is the trade of making books, one picture for each step:
+
+1. **Write:** the manuscript, being written with the quill.
+2. **Edit:** the type case, composing the page piece by piece.
+3. **Publish:** the printing press, a traditional one like Gutenberg's.
+
+Details **(proposal)**:
+
+- The metaphor is in the pictures, not in the words: the buttons still say write, edit and publish.
+- The drawing of Quevedo in the settings page sets the style.
+- The personality goes in the empty room and in "How it works". The list and the editor stay plain, because that is where people work.
+- The pictures have to be clear at small sizes, on phones.
 
 ## What happens to the current plugin
 
