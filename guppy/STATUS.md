@@ -1,23 +1,52 @@
----
-estado: activo
-siguiente_paso: Publicar la 1.5 en WordPress.org (SVN)
-bloqueo: ""
-actualizado: 2026-10-13
----
+# Status
 
-# Estado
+WordPress plugin published on WordPress.org. Version 1.5 is published on WordPress.org (SVN r3753561) and on GitHub (tag v1.5): fixes from the code analysis, security, accessibility, PHP 8.2, and translations only from translate.wordpress.org. The code passes WPCS and Plugin Check with no errors.
 
-Plugin de WordPress publicado en WordPress.org. La 1.5 está publicada en GitHub (etiqueta v1.5) y pendiente de subir a WordPress.org: fallos del análisis, seguridad, accesibilidad, PHP 8.2 y traducciones solo desde translate.wordpress.org. El código pasa WPCS y Plugin Check sin errores.
+In progress: a remake of the plugin as a word processor for WordPress. The design is in `PRODUCT.md` and there is a prototype in the `development` branch: the editor and the writing stage with its list of texts, tried by Nilo with a good result. No blockers. Next: write a real post with it; then the ready mark for users who cannot publish.
 
-## Diario
+Branches: work happens in `development`. `master` keeps the published version (1.5) and this status until the remake is usable and tested.
 
-- 2026-10-13: versión 1.5 publicada en GitHub (etiqueta v1.5), probada en Studio con WordPress 7.1.3.
-- 2026-10-13: hito 1.5 fusionado en master. Plugin Check sin errores en el sitio de Studio (Studio/quevedo); su único aviso (load_plugin_textdomain) se resuelve quitando las traducciones incluidas, que ya llegan de translate.wordpress.org (rama chore/remove-bundled-translations, sin fusionar).
-- 2026-10-13: hito 1.5: etiquetas ocultas y redirigidas, páginas de adjunto con el ajuste de WordPress, una sola redirección, imagen por defecto solo en la web, botón «Select image», interruptores accesibles, erratas (cadenas nuevas sin traducir), PHP 8.2 y Tested up to 7.1.
-- 2026-10-13: hito 1.5: corregidos los cuatro fallos (listas, og:image, [lipsum], formatos), comprobación de permisos al guardar, escapado y CSS/JS encolados en admin/. Probado en Playground.
-- 2026-10-13: hito 1.5 abierto en la rama release/1.5; su changelog recoge la limpieza de WPCS. Alcance: los apartados «Bugs» y «Security and WordPress.org review» del BACKLOG.md.
-- 2026-10-13: código limpio de WPCS (composer lint sin avisos) y probado en Playground (rama fix/phpcs, sin fusionar).
-- 2026-10-13: PHPCS configurado con el estándar WordPress completo, prefijo y text domain `quevedo` y `composer lint` (rama chore/phpcs-setup, sin fusionar). Quedan 28 avisos en el código.
-- 2026-10-13: backlog con lo que hay que reparar en BACKLOG.md; el blueprint de Playground, fusionado en master.
-- 2026-10-13: análisis del código y pruebas en Playground con un blueprint nuevo (rama chore/playground-blueprint, sin fusionar).
-- 2026-10-13: guppy/STATUS.md creado.
+## Machine
+
+The project lives on bender (Mac mini M1, macOS). Repo at `~/repos/quevedo` (`~/repos` is a link to `/Volumes/Datos/repos`). Run `composer install` after a fresh clone: `vendor/` is not in the repo.
+
+## Publishing to WordPress.org (SVN)
+
+Version 1.5 was published on 2026-10-18 by Claude, step by step with Nilo's confirmation. How it was done, for the next release:
+
+- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matched `git archive v1.5` when it was checked out on bender.
+- The command-line client is Homebrew's `svn`. The WordPress.org credentials of `nilovelez` are not cached on bender yet (check with `svn auth plugins.svn.wordpress.org`): Nilo enters the password on the first commit, never in the chat.
+- Steps: replace the contents of `trunk/` (keeping `.svn`) with `git archive --format=zip v<version>`; `svn add` the new files and `svn rm` the missing ones; `svn cp trunk tags/<version>`; compare the root `assets/` with the repo's by hash; commit trunk and tag together with the message "Release version <version>.".
+- Afterwards: wait for the plugin API to report the new version, download the zip from wordpress.org, compare it with `git archive`, and check the plugin page.
+- The old trunk's development files (`README.md`, `phpcs.xml`, `trunk/assets/`, `languages/`) were removed with 1.5. The root `assets/` matched the repo's and was not touched.
+
+## Test environment
+
+- Studio site at `/Volumes/Datos/scratch/quevedo/quevedo` (http://quevedo.local/, admin / password), WordPress 7.2 in Spanish, with the plugin linked from the repo (symbolic link to `/Volumes/Datos/repos/quevedo`) and Plugin Check 2.1.0 installed. It lives in scratch (no backup) and can be recreated with the wp-agentic-workflow `studio-site.mjs` script. It is stopped; start it with `studio start --path "/Volumes/Datos/scratch/quevedo/quevedo" --skip-browser` (adding `quevedo.local` to the hosts file may ask for the administrator password at bender).
+- For Playground: `blueprint.json` at the repo root. Port 9400 may be taken by another project: use `--port 9401` together with `--site-url`.
+- Studio sites can only be opened from bender itself since Studio 2.5.0. To try the plugin from another computer or a phone, use Playground. There is a persistent site in `/Volumes/Datos/scratch/quevedo/playground` (no backup); serve it on the address given by the wp-agentic-workflow `site-address.mjs` script, on port 9473, because other projects use the ports from 9400.
+
+## Log
+
+Newest entries first. One per work session, brief.
+
+- 2026-12-23: `development` branch created with the prototype, replacing `experiment/writing-editor`. Added the quill icon, access to the list from the mobile admin bar, the back arrow, and clearer saving messages.
+- 2026-12-23: writing stage added to the prototype: custom post status, list of texts, confirmation to move to the block editor, and conversion to drafts on deactivation. Decisions in PRODUCT.md.
+- 2026-12-23: product design conversation with Nilo, written up in PRODUCT.md: a word processor for WordPress, as a writing stage before the block editor. Points marked "(proposal)" are not confirmed. Researched the editor of the WordPress.org forums as a possible engine (see PRODUCT.md) and emptied the backlog. Then built and tried a prototype of the editor on the components included in WordPress (branch `experiment/writing-editor`).
+- 2026-11-04: moved to bender. composer install and lint clean; SVN sparse checkout redone (trunk identical to v1.5), credentials not cached yet; Studio site recreated in /Volumes/Datos/scratch/quevedo.
+- 2026-11-04: preparing the move to bender (Mac mini M1); repo and memory checked. Machine-specific setup listed under "Pending: migration to bender".
+
+- 2026-10-18: version 1.5 published on WordPress.org (SVN r3753561), without an Upgrade Notice. Download zip verified identical to `git archive v1.5`; the plugin page shows 1.5 and PHP 8.2.
+- 2026-10-16: migrated to the new Guppy format (STATUS.json).
+- 2026-10-14: repo moved from `C:\Users\manolito\quevedo` to `D:\repos\quevedo`; Studio plugin junction recreated to point to the new path.
+- 2026-10-13: session closed. SVN release plan documented above; servers stopped.
+- 2026-10-13: version 1.5 published on GitHub (tag v1.5), tested in Studio with WordPress 7.1.3.
+- 2026-10-13: 1.5 milestone merged into master. Plugin Check with no errors on the Studio site (Studio/quevedo); its only warning (load_plugin_textdomain) is resolved by removing the bundled translations, which already come from translate.wordpress.org (branch chore/remove-bundled-translations, not merged).
+- 2026-10-13: 1.5 milestone: tags hidden and redirected, attachment pages following the WordPress setting, a single redirect, default image only on the website, "Select image" button, accessible toggles, typos (new strings untranslated), PHP 8.2 and Tested up to 7.1.
+- 2026-10-13: 1.5 milestone: fixed the four bugs (lists, og:image, [lipsum], formats), capability check on save, escaping, and CSS/JS enqueued in admin/. Tested in Playground.
+- 2026-10-13: 1.5 milestone opened on the release/1.5 branch; its changelog includes the WPCS cleanup. Scope: the "Bugs" and "Security and WordPress.org review" sections of BACKLOG.md.
+- 2026-10-13: code clean under WPCS (composer lint with no warnings) and tested in Playground (branch fix/phpcs, not merged).
+- 2026-10-13: PHPCS configured with the full WordPress standard, prefix and text domain `quevedo`, and `composer lint` (branch chore/phpcs-setup, not merged). 28 warnings left in the code.
+- 2026-10-13: backlog of what needs fixing in BACKLOG.md; the Playground blueprint merged into master.
+- 2026-10-13: code analysis and tests in Playground with a new blueprint (branch chore/playground-blueprint, not merged).
+- 2026-10-13: guppy/STATUS.md created.

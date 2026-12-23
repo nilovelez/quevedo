@@ -1,11 +1,11 @@
 # Backlog
 
-Known issues and pending work, found while analyzing and testing Quevedo 1.4 in WordPress Playground (WordPress 7.1.3, PHP 8.3) on 2026-10-13. Not grouped into milestones yet.
+Known issues and pending work. The design of the plugin is in [PRODUCT.md](PRODUCT.md).
 
-## Features
+## Current version
 
-- **Editor notice for the default featured image.** Posts without a featured image now show none in the editor, which is accurate but hides that the site will use the default one. Add a note in the editor's featured image panel, such as "The default featured image will be used".
+Nothing pending.
 
-## Accessibility and UI
+## Writing editor
 
-- **The image picker opens on the upload tab.** Opening it on the media library tab would save a click.
+- **Editor settings for each user.** Store the settings of the writing editor per user, as an array in a single user meta (for example, `quevedo_editor_settings`), so that more settings can be added later. For now it only needs one: the editor theme (`theme`: light, sepia, or dark). If a user chooses the dark theme, the editor opens with it the next time, on any computer, and other users keep their own. The prototype stores the theme in the browser (`localStorage`), so it is lost when changing computers and shared by everyone who uses the same browser.
