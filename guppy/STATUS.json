@@ -3,9 +3,9 @@
   "title": "Quevedo",
   "description": "WordPress plugin with writing-focused tools: removes features single-author blogs don't need, simplifies the editor and adds Open Graph metadata.",
   "status": "active",
-  "status_text": "Version 1.5 is published in the WordPress.org plugin directory. Now designing a remake as a word processor for WordPress; next, settling the open design questions.",
-  "last_update": "2026-12-23 01:13:42 +0100",
-  "last_update_unix": 1797984822,
+  "status_text": "Version 1.5 is published in the WordPress.org plugin directory. A remake as a word processor for WordPress has a working prototype of the editor; next, the writing stage and the list of texts.",
+  "last_update": "2026-12-23 10:56:15 +0100",
+  "last_update_unix": 1798019775,
   "url": "https://github.com/nilovelez/quevedo",
   "status_url": "https://raw.githubusercontent.com/nilovelez/quevedo/master/guppy/STATUS.md",
   "icon": "https://ps.w.org/quevedo/assets/icon-128x128.png"

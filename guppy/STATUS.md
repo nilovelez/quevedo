@@ -2,7 +2,7 @@
 
 WordPress plugin published on WordPress.org. Version 1.5 is published on WordPress.org (SVN r3753561) and on GitHub (tag v1.5): fixes from the code analysis, security, accessibility, PHP 8.2, and translations only from translate.wordpress.org. The code passes WPCS and Plugin Check with no errors.
 
-In progress: product design for a remake of the plugin as a word processor for WordPress, in `PRODUCT.md`. No code yet and no blockers. Next: settle the open questions and proposals in that document with Nilo.
+In progress: a remake of the plugin as a word processor for WordPress. The design is in `PRODUCT.md` and there is a prototype of the editor in the branch `experiment/writing-editor`, tried by Nilo with a good result. No blockers. Next: decide how the writing stage, the list of texts, and the warning in the block editor work.
 
 ## Machine
 
@@ -20,14 +20,15 @@ Version 1.5 was published on 2026-10-18 by Claude, step by step with Nilo's conf
 
 ## Test environment
 
-- Studio site at `/Volumes/Datos/scratch/quevedo/quevedo` (http://quevedo.local/, admin / password), WordPress 7.1.4 in Spanish, with the plugin linked from the repo (symbolic link to `/Volumes/Datos/repos/quevedo`) and Plugin Check 2.1.0 installed. It lives in scratch (no backup) and can be recreated with the wp-agentic-workflow `studio-site.mjs` script. It is stopped; start it with `studio start --path "/Volumes/Datos/scratch/quevedo/quevedo" --skip-browser` (adding `quevedo.local` to the hosts file may ask for the administrator password at bender).
+- Studio site at `/Volumes/Datos/scratch/quevedo/quevedo` (http://quevedo.local/, admin / password), WordPress 7.2 in Spanish, with the plugin linked from the repo (symbolic link to `/Volumes/Datos/repos/quevedo`) and Plugin Check 2.1.0 installed. It lives in scratch (no backup) and can be recreated with the wp-agentic-workflow `studio-site.mjs` script. It is stopped; start it with `studio start --path "/Volumes/Datos/scratch/quevedo/quevedo" --skip-browser` (adding `quevedo.local` to the hosts file may ask for the administrator password at bender).
 - For Playground: `blueprint.json` at the repo root. Port 9400 may be taken by another project: use `--port 9401` together with `--site-url`.
+- Studio sites can only be opened from bender itself since Studio 2.5.0. To try the plugin from another computer or a phone, use Playground. There is a persistent site in `/Volumes/Datos/scratch/quevedo/playground` (no backup); serve it on the address given by the wp-agentic-workflow `site-address.mjs` script, on port 9473, because other projects use the ports from 9400.
 
 ## Log
 
 Newest entries first. One per work session, brief.
 
-- 2026-12-23: product design conversation with Nilo, written up in PRODUCT.md: a word processor for WordPress, as a writing stage before the block editor. Points marked "(proposal)" are not confirmed. Researched the editor of the WordPress.org forums as a possible engine (see PRODUCT.md) and emptied the backlog. No code changes.
+- 2026-12-23: product design conversation with Nilo, written up in PRODUCT.md: a word processor for WordPress, as a writing stage before the block editor. Points marked "(proposal)" are not confirmed. Researched the editor of the WordPress.org forums as a possible engine (see PRODUCT.md) and emptied the backlog. Then built and tried a prototype of the editor on the components included in WordPress (branch `experiment/writing-editor`).
 - 2026-11-04: moved to bender. composer install and lint clean; SVN sparse checkout redone (trunk identical to v1.5), credentials not cached yet; Studio site recreated in /Volumes/Datos/scratch/quevedo.
 - 2026-11-04: preparing the move to bender (Mac mini M1); repo and memory checked. Machine-specific setup listed under "Pending: migration to bender".
 
