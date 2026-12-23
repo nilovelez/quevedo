@@ -27,7 +27,7 @@ add_action(
 		$ready_count = can_move_to_editing() ? count_texts( 'ready' ) : 0;
 		if ( $ready_count ) {
 			/* translators: %s: number of texts. */
-			$ready_text  = sprintf( _n( '%s text ready for editing', '%s texts ready for editing', $ready_count, 'quevedo' ), number_format_i18n( $ready_count ) );
+			$ready_text  = sprintf( _n( '%s item ready for editing', '%s items ready for editing', $ready_count, 'quevedo' ), number_format_i18n( $ready_count ) );
 			$menu_title .= sprintf(
 				' <span class="awaiting-mod"><span class="pending-count" aria-hidden="true">%s</span><span class="screen-reader-text">%s</span></span>',
 				esc_html( number_format_i18n( $ready_count ) ),
@@ -119,7 +119,7 @@ function get_writer_post() {
 
 	$post = get_post( $post_id );
 	if ( ! $post || 'post' !== $post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
-		wp_die( esc_html__( 'You cannot edit this text.', 'quevedo' ) );
+		wp_die( esc_html__( 'You can’t edit this text.', 'quevedo' ) );
 	}
 	if ( 'auto-draft' !== $post->post_status && ! is_in_writing( $post_id ) ) {
 		wp_die( esc_html__( 'This text is no longer in the Writing Room.', 'quevedo' ) );

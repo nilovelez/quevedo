@@ -41,15 +41,15 @@ function print_welcome() {
 	$steps = array(
 		'write'   => array(
 			__( 'Write', 'quevedo' ),
-			__( 'You write the text in Quevedo, without distractions. It saves itself.', 'quevedo' ),
+			__( 'Write your text in a simple, clean, distraction-free editor.', 'quevedo' ),
 		),
 		'edit'    => array(
 			__( 'Edit', 'quevedo' ),
-			__( 'The post is edited in WordPress, with its images, categories and design.', 'quevedo' ),
+			__( 'Edit the post in the WordPress block editor, with its categories and design.', 'quevedo' ),
 		),
 		'publish' => array(
 			__( 'Publish', 'quevedo' ),
-			__( 'The post is published from WordPress. Quevedo never publishes anything.', 'quevedo' ),
+			__( 'The post is published from the block editor.', 'quevedo' ),
 		),
 	);
 	?>
@@ -63,7 +63,7 @@ function print_welcome() {
 			</li>
 		<?php endforeach; ?>
 	</ol>
-	<p class="quevedo-steps__note"><?php esc_html_e( 'Once a text moves to editing, you will find it in Posts, and it does not come back to Quevedo.', 'quevedo' ); ?></p>
+	<p class="quevedo-steps__note"><?php esc_html_e( 'Once you move a text to editing, you’ll find it in Posts. You won’t be able to open it in Quevedo again.', 'quevedo' ); ?></p>
 	<?php
 }
 

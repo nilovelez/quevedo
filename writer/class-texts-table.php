@@ -147,7 +147,7 @@ class Texts_Table extends \WP_List_Table {
 	 * Prints the message of an empty list.
 	 */
 	public function no_items() {
-		esc_html_e( 'No texts found.', 'quevedo' );
+		esc_html_e( 'Nothing found.', 'quevedo' );
 	}
 
 	/**
@@ -246,7 +246,7 @@ class Texts_Table extends \WP_List_Table {
 	protected function column_date( $post ) {
 		printf(
 			'%s<br><span title="%s">%s</span>',
-			esc_html__( 'Last changed', 'quevedo' ),
+			esc_html__( 'Last modified', 'quevedo' ),
 			esc_attr( get_the_modified_date( '', $post ) . ' ' . get_the_modified_time( '', $post ) ),
 			/* translators: %s: time since the last change, like "5 minutes". */
 			esc_html( sprintf( __( '%s ago', 'quevedo' ), human_time_diff( get_post_timestamp( $post, 'modified' ) ) ) )

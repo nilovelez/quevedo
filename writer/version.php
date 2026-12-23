@@ -56,7 +56,7 @@ add_filter(
 		}
 		return new \WP_Error(
 			'quevedo_changed',
-			__( 'This text has changed somewhere else.', 'quevedo' ),
+			__( 'This text was changed somewhere else.', 'quevedo' ),
 			array( 'status' => 409 )
 		);
 	},

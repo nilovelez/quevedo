@@ -792,9 +792,9 @@
 		} else if ( isFailing && [ 'quevedo_not_in_writing', 'quevedo_ready' ].includes( error.code ) ) {
 			status = error.message;
 		} else if ( isFailing ) {
-			status = __( 'Could not save. Trying again…', 'quevedo' );
+			status = __( 'Couldn’t save. Trying again…', 'quevedo' );
 		} else if ( isDirty ) {
-			status = __( 'Not saved yet', 'quevedo' );
+			status = __( 'Unsaved changes', 'quevedo' );
 		} else if ( hasSaved ) {
 			status = '✓ ' + __( 'Saved', 'quevedo' );
 		} else if ( isUntouched ) {
@@ -855,8 +855,8 @@
 	function TakenOver( { otherWriter, lastChanges } ) {
 		const messages = {
 			saving: __( 'Saving…', 'quevedo' ),
-			kept: __( 'Your last changes are not in the text, but they are kept in its revisions.', 'quevedo' ),
-			failed: __( 'Your last changes could not be saved. Copy them before you leave.', 'quevedo' ),
+			kept: __( 'Your latest changes aren’t in the text, but you can find them in its revisions.', 'quevedo' ),
+			failed: __( 'Your latest changes couldn’t be saved. Copy them before you leave.', 'quevedo' ),
 		};
 
 		return el(
@@ -864,13 +864,13 @@
 			{
 				/* translators: %s: name of the person who is writing in the text. */
 				title: sprintf( __( '%s has taken over this text', 'quevedo' ), otherWriter ),
-				message: messages[ lastChanges ] || __( 'Everything you have written is saved.', 'quevedo' ),
+				message: messages[ lastChanges ] || __( 'Everything you’ve written is saved.', 'quevedo' ),
 			},
 			'failed' === lastChanges &&
 				el(
 					'button',
 					{ className: 'button', onClick: ( event ) => event.target.closest( 'dialog' ).close() },
-					__( 'See the text', 'quevedo' )
+					__( 'View text', 'quevedo' )
 				),
 			el(
 				'button',
@@ -881,7 +881,7 @@
 						window.location.href = config.exitUrl;
 					},
 				},
-				__( 'Back to your texts', 'quevedo' )
+				__( 'Back to the Writing Room', 'quevedo' )
 			)
 		);
 	}
@@ -890,11 +890,11 @@
 		return el(
 			Dialog,
 			{
-				title: __( 'This text has changed somewhere else', 'quevedo' ),
-				message: __( 'It was changed in another window or on another device after you opened it here. The version that you do not choose is kept in the revisions of the text.', 'quevedo' ),
+				title: __( 'This text was changed somewhere else', 'quevedo' ),
+				message: __( 'It was changed in another window or on another device. The version you don’t choose will be saved as a revision.', 'quevedo' ),
 			},
-			el( 'button', { className: 'button', onClick: onKeep }, __( 'Keep this one', 'quevedo' ) ),
-			el( 'button', { className: 'button button-primary', onClick: onLoad }, __( 'Load the latest', 'quevedo' ) )
+			el( 'button', { className: 'button', onClick: onKeep }, __( 'Keep this version', 'quevedo' ) ),
+			el( 'button', { className: 'button button-primary', onClick: onLoad }, __( 'Load the latest version', 'quevedo' ) )
 		);
 	}
 
@@ -974,7 +974,7 @@
 					el(
 						'div',
 						{ className: 'quevedo-writer__group' },
-						el( Button, { size: 'compact', icon: 'arrow-left-alt', label: __( 'Back to your texts', 'quevedo' ), onClick: async () => {
+						el( Button, { size: 'compact', icon: 'arrow-left-alt', label: __( 'Back to the Writing Room', 'quevedo' ), onClick: async () => {
 							await save();
 							window.location.href = config.exitUrl;
 						} } ),
@@ -1034,7 +1034,7 @@
 							Snackbar,
 							// A new key starts the time again. It goes away by itself.
 							{ key: imagePastes, onRemove: () => setImagePastes( 0 ) },
-							__( 'Images are not pasted here. You can add them later, when you edit the post in WordPress.', 'quevedo' )
+							__( 'Images can’t be pasted here. You can add them later, in the block editor.', 'quevedo' )
 						)
 					),
 				el(

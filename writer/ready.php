@@ -123,7 +123,7 @@ function print_resume_dialog() {
 	<dialog id="quevedo-resume" class="quevedo-dialog" aria-labelledby="quevedo-resume-title">
 		<h2 id="quevedo-resume-title"><?php esc_html_e( 'This text is ready for editing', 'quevedo' ); ?></h2>
 		<p><strong class="quevedo-dialog__name"></strong></p>
-		<p><?php esc_html_e( 'If you keep writing, it will no longer be marked as ready.', 'quevedo' ); ?></p>
+		<p><?php esc_html_e( 'If you keep writing, it won’t be marked as ready anymore.', 'quevedo' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="quevedo_resume">
 			<input type="hidden" name="text" value="">

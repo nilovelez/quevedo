@@ -148,7 +148,7 @@ function get_text_name( $post ) {
 		return $post->post_title;
 	}
 	$first_words = wp_trim_words( get_plain_text( $post ), 8, '…' );
-	return '' !== $first_words ? $first_words : __( '(empty text)', 'quevedo' );
+	return '' !== $first_words ? $first_words : __( '(untitled)', 'quevedo' );
 }
 
 // The list of posts does not show these texts, but says where they are.
@@ -162,7 +162,7 @@ add_filter(
 		$link = sprintf(
 			'<a href="%s">%s <span class="count">(%s)</span></a>',
 			esc_url( get_room_url() ),
-			esc_html__( 'In writing', 'quevedo' ),
+			esc_html__( 'In progress', 'quevedo' ),
 			esc_html( number_format_i18n( $count ) )
 		);
 
@@ -270,7 +270,7 @@ function print_room_notice() {
 		$post_ids = array_filter( array_map( 'absint', explode( ',', $trashed ) ), __NAMESPACE__ . '\is_trashed_text' );
 		if ( $post_ids ) {
 			/* translators: %s: number of texts. */
-			$message = sprintf( _n( '%s text moved to the Trash.', '%s texts moved to the Trash.', count( $post_ids ), 'quevedo' ), number_format_i18n( count( $post_ids ) ) );
+			$message = sprintf( _n( '%s item moved to the Trash.', '%s items moved to the Trash.', count( $post_ids ), 'quevedo' ), number_format_i18n( count( $post_ids ) ) );
 			$undo    = add_query_arg(
 				array(
 					'action' => 'restore',
@@ -283,12 +283,12 @@ function print_room_notice() {
 	$untrashed = absint( filter_input( INPUT_GET, 'untrashed', FILTER_VALIDATE_INT ) );
 	if ( $untrashed ) {
 		/* translators: %s: number of texts. */
-		$message = sprintf( _n( '%s text restored from the Trash.', '%s texts restored from the Trash.', $untrashed, 'quevedo' ), number_format_i18n( $untrashed ) );
+		$message = sprintf( _n( '%s item restored from the Trash.', '%s items restored from the Trash.', $untrashed, 'quevedo' ), number_format_i18n( $untrashed ) );
 	}
 	$deleted = absint( filter_input( INPUT_GET, 'deleted', FILTER_VALIDATE_INT ) );
 	if ( $deleted ) {
 		/* translators: %s: number of texts. */
-		$message = sprintf( _n( '%s text permanently deleted.', '%s texts permanently deleted.', $deleted, 'quevedo' ), number_format_i18n( $deleted ) );
+		$message = sprintf( _n( '%s item permanently deleted.', '%s items permanently deleted.', $deleted, 'quevedo' ), number_format_i18n( $deleted ) );
 	}
 	if ( ! $message ) {
 		return;
@@ -376,7 +376,7 @@ function print_room() {
 				<?php endif; ?>
 				<?php
 				$table->prepare_items();
-				$table->search_box( __( 'Search texts', 'quevedo' ), 'quevedo-text' );
+				$table->search_box( __( 'Search', 'quevedo' ), 'quevedo-text' );
 				$table->display();
 				?>
 			</form>
@@ -405,7 +405,7 @@ function print_review_dialog( $post = null ) {
 		<h2 id="quevedo-review-title">
 			<?php
 			if ( can_move_to_editing() ) {
-				esc_html_e( 'Move this text to editing?', 'quevedo' );
+				esc_html_e( 'Ready to move on to editing?', 'quevedo' );
 			} else {
 				esc_html_e( 'Is this text ready for editing?', 'quevedo' );
 			}
@@ -415,10 +415,10 @@ function print_review_dialog( $post = null ) {
 			<p><strong class="quevedo-dialog__name"></strong></p>
 		<?php endif; ?>
 		<?php if ( can_move_to_editing() ) : ?>
-			<p><?php esc_html_e( 'You will edit it in WordPress, where you can add images, categories and design, and publish it. You will find it in Posts.', 'quevedo' ); ?></p>
-			<p><?php esc_html_e( 'It does not come back to Quevedo.', 'quevedo' ); ?></p>
+			<p><?php esc_html_e( 'You’ll edit and publish it in the block editor, where you can add images, categories, and design. You’ll find it in Posts.', 'quevedo' ); ?></p>
+			<p><?php esc_html_e( 'You won’t be able to open it in Quevedo again.', 'quevedo' ); ?></p>
 		<?php else : ?>
-			<p><?php esc_html_e( 'Somebody else will edit it and publish it. Until they start, you can go back to writing it.', 'quevedo' ); ?></p>
+			<p><?php esc_html_e( 'Someone else will edit and publish it. You can keep writing until they start.', 'quevedo' ); ?></p>
 		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="<?php echo esc_attr( $way_out ); ?>">
@@ -459,11 +459,11 @@ function print_locked_dialog( $post_id ) {
 		<h2 id="quevedo-locked-title">
 			<?php
 			/* translators: %s: name of the person who is writing in the text. */
-			echo esc_html( sprintf( __( '%s is already writing in this text', 'quevedo' ), $other_writer ) );
+			echo esc_html( sprintf( __( '%s is already working on this text', 'quevedo' ), $other_writer ) );
 			?>
 		</h2>
 		<p><strong><?php echo esc_html( get_text_name( get_post( $post_id ) ) ); ?></strong></p>
-		<p><?php esc_html_e( 'If you take over, the other person will not be able to keep writing in it.', 'quevedo' ); ?></p>
+		<p><?php esc_html_e( 'If you take over, they won’t be able to keep writing.', 'quevedo' ); ?></p>
 		<form method="dialog" class="quevedo-dialog__actions">
 			<button class="button button-primary" autofocus><?php esc_html_e( 'Cancel', 'quevedo' ); ?></button>
 			<a class="button" href="<?php echo esc_url( get_take_over_url( $post_id ) ); ?>"><?php esc_html_e( 'Take over', 'quevedo' ); ?></a>

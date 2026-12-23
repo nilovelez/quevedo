@@ -71,7 +71,7 @@ add_filter(
 		}
 		return new \WP_Error(
 			'quevedo_locked',
-			__( 'Somebody else is writing in this text.', 'quevedo' ),
+			__( 'Someone else is working on this text.', 'quevedo' ),
 			array(
 				'status' => 409,
 				'name'   => $other_writer,

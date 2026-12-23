@@ -52,7 +52,7 @@ Rules:
 - **It is one way.** Once a text leaves the writing stage, it cannot be opened in Quevedo again. This avoids having to deal with blocks and styles that Quevedo does not understand.
 - **Quevedo never publishes.** Every text goes through the block editor before it is published, so Quevedo does not need to ask for categories, excerpt or featured image.
 - **Quevedo only holds unpublished texts.** Its list is what is still being written, never a mix of drafts and published posts. Corrections after publishing are made in the block editor.
-- **Texts in the writing stage are visible in WordPress.** The list of posts leaves them out, but has an "In writing" link, with their number, that goes to the list in Quevedo. Opening one in the block editor through a direct link shows a warning and asks whether to move it to the next stage. Accepting removes the mark.
+- **Texts in the writing stage are visible in WordPress.** The list of posts leaves them out, but has an "In progress" link, with their number, that goes to the list in Quevedo. Opening one in the block editor through a direct link shows a warning and asks whether to move it to the next stage. Accepting removes the mark.
 - **A text is in one place or the other, never in both.** In Quevedo while it is being written, in Posts from then on. Drafts that already exist stay in Posts.
 - **The result is a normal post.** Texts are saved as standard WordPress blocks. If the plugin is removed, the content stays intact.
 
@@ -111,13 +111,14 @@ The process has three steps, always with the same words: **write, edit, publish*
 | What is written in Quevedo | text | texto |
 | What it becomes in WordPress | post | entrada |
 | Start a text | Write | Escribir |
-| Link in the list of posts | In writing | En escritura |
+| Link in the list of posts | In progress | En escritura |
 | Way out, in the list and in the editor | Move to editing | Pasar a edición |
 | Way out for people who cannot publish | Ready for editing | Listo para editar |
 | Cancel the way out, or go back to writing a text that is ready | Keep writing | Seguir escribiendo |
 
-- In Quevedo there are texts, and in WordPress there are posts.
-- In Quevedo you write, you do not edit. "Edit" is only for what comes after, so the list says "Last changed 5 minutes ago".
+- In Quevedo there are texts, and in WordPress there are posts. In English, only in the singular: "texts" sounds like phone messages, so the plural is "items", or nothing.
+- The English has to sound like English, not like translated Spanish. "In writing", for example, means "por escrito".
+- In Quevedo you write, you do not edit. "Edit" is only for what comes after, so the list says "Last modified 5 minutes ago".
 - Do not say "blocks", "status", or "draft" about something that is in Quevedo. The block editor is "WordPress".
 - Not "Edit post" for the way out: next to an unfinished text, it looks like the way to go on with it.
 

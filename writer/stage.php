@@ -19,7 +19,7 @@ const WRITING_STATUS = 'quevedo-writing';
 register_post_status(
 	WRITING_STATUS,
 	array(
-		'label'                     => __( 'In writing', 'quevedo' ),
+		'label'                     => __( 'In progress', 'quevedo' ),
 		'protected'                 => true,
 		'date_floating'             => true,
 		'show_in_admin_all_list'    => false,
@@ -117,7 +117,7 @@ function check_text_action( $action, $capability ) {
 	$post_id = isset( $_REQUEST['text'] ) ? absint( $_REQUEST['text'] ) : 0;
 	check_admin_referer( $action . '_' . $post_id );
 	if ( ! $post_id || ! current_user_can( $capability, $post_id ) ) {
-		wp_die( esc_html__( 'You cannot edit this text.', 'quevedo' ) );
+		wp_die( esc_html__( 'You can’t edit this text.', 'quevedo' ) );
 	}
 	return $post_id;
 }
@@ -128,7 +128,7 @@ add_action(
 	function () {
 		$post_id = check_text_action( 'quevedo_review', 'edit_post' );
 		if ( ! can_move_to_editing() ) {
-			wp_die( esc_html__( 'You cannot move this text to editing.', 'quevedo' ) );
+			wp_die( esc_html__( 'You can’t move this text to editing.', 'quevedo' ) );
 		}
 		if ( is_in_writing( $post_id ) ) {
 			stop_if_locked( $post_id );
@@ -183,7 +183,7 @@ add_action(
 		$post_id = check_text_action( 'quevedo_trash', 'delete_post' );
 		stop_if_locked( $post_id );
 		if ( ! apply_text_action( 'trash', $post_id ) ) {
-			wp_die( esc_html__( 'The text could not be moved to the Trash.', 'quevedo' ) );
+			wp_die( esc_html__( 'The text couldn’t be moved to the Trash.', 'quevedo' ) );
 		}
 		wp_safe_redirect( add_query_arg( 'trashed', $post_id, get_room_url() ) );
 		exit;
@@ -195,7 +195,7 @@ add_action(
 	function () {
 		$post_id = check_text_action( 'quevedo_restore', 'delete_post' );
 		if ( ! apply_text_action( 'restore', $post_id ) ) {
-			wp_die( esc_html__( 'The text could not be restored.', 'quevedo' ) );
+			wp_die( esc_html__( 'The text couldn’t be restored.', 'quevedo' ) );
 		}
 		wp_safe_redirect( add_query_arg( 'untrashed', 1, get_room_url() ) );
 		exit;
@@ -207,7 +207,7 @@ add_action(
 	function () {
 		$post_id = check_text_action( 'quevedo_delete', 'delete_post' );
 		if ( ! apply_text_action( 'delete', $post_id ) ) {
-			wp_die( esc_html__( 'The text could not be deleted.', 'quevedo' ) );
+			wp_die( esc_html__( 'The text couldn’t be deleted.', 'quevedo' ) );
 		}
 		wp_safe_redirect( add_query_arg( 'deleted', 1, get_room_url( 'trash' ) ) );
 		exit;
