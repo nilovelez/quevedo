@@ -12,27 +12,43 @@ Gutenberg is the editor. Quevedo is the writer. Write without distractions and l
 
 == Description ==
 
-Quevedo is a set of tools aimed at those authors, writers or bloggers who want to use WordPress for writing. It removes some unnecessary features for single-author sites and improves SEO, but without complications.
+**Quevedo is a word processor for WordPress.** It gives you a screen just for writing, with no panels and no design options. When your text is finished, it moves to the block editor, where it's edited and published like any other post.
 
-WordPress was born as a small blogging tool. Over the years it has grown and now serves for many more things, but deep down there is still a lot of that little blogging tool. Quevedo helps you focus on what matters: writing.
+= How it works =
 
-= WordPress features =
-Some minor tweaks to make WordPress a bit more appealing to bloggers and single-user site owners.
+1. **Write.** Write your text in a simple, clean, distraction-free editor.
+2. **Edit.** Edit the post in the WordPress block editor, with its categories and design.
+3. **Publish.** The post is published from the block editor.
 
-* Disable post tags: Prevents duplicate content by hiding tags and redirecting tag archives to the homepage
-* Disable post formats: Removes clutter from the post editor
-* Disable author archives: Avoids SEO issues for single-author blogs
-* Disable date archives: Redirects year, month and day archive pages to the homepage
-* Disable attachment pages: Prevents thin content by redirecting attachment pages to the file, as WordPress does by default on sites created with version 6.4 or later
+= Just what you need to write =
 
-= Shortcodes =
-`[year]`
-Returns the current year in four-digit format. Very useful for copyright notices.
+* A full-screen editor that saves as you type, with only the essentials: headings, lists, quotes, code, bold, italics, and links.
+* Three color themes: light, sepia, and dark. Each user can pick their own.
 
-`[lipsum words="200"]`
-Returns a paragraph full of "Lorem ipsum" fill text. The optional attribute "words" defines the number of words, default is 200.
+= A place for unfinished work =
 
-If another plugin already has a shortcode with one of these names, Quevedo does not replace it.
+* The Writing Room keeps everything you're working on in one place, separate from your posts.
+* Do some people write and others publish on your site? Writers can mark their work as ready for editing.
+
+= Why Quevedo? =
+
+Gutenberg is the editor. Quevedo is the writer.
+
+Writing and layout used to be two separate jobs. You wrote in a word processor, and once the text was finished, it was laid out in a different program. WordPress used to work much the same way: you wrote, and your theme took care of the design. With page builders and the block editor, you do both at once, on the same screen.
+
+The block editor is for layout. Quevedo is for writing. The right tool for each job.
+
+= Your work stays yours =
+
+Everything is saved as standard WordPress blocks. If you deactivate Quevedo, your unfinished work is turned into regular drafts.
+
+= What it doesn't do =
+
+Quevedo doesn't replace or disable the block editor. It doesn't open existing posts, either: it's for writing new ones.
+
+= Extras for bloggers =
+
+In the settings, you can turn off features that small blogs rarely need: tags, post formats, author archives, date archives, and attachment pages. There are also two shortcodes: `[year]`, which shows the current year, and `[lipsum]`, which adds filler text.
 
 == Installation ==
 

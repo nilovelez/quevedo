@@ -148,7 +148,7 @@ The direction is a full remake: general settings that make sense for writers, pl
 | Simplify editor blocks | Done in `development`. Remove: it restricts the block editor, which is now the layout stage and needs all the blocks. Writing without distractions is the job of the word processor |
 | Default featured image | Done in `development`. Deprecate, then remove after a couple of versions. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
 | Featured image in Open Graph and Twitter metadata | Done in `development`. Remove, for the same reason: it is a job for an SEO plugin |
-| `[year]` and `[lipsum]` shortcodes | Keep them working, because sites use them, but only if no other plugin has declared them. They are not part of writing, so they are not offered in the editor or listed in the settings, only explained in the readme |
+| `[year]` and `[lipsum]` shortcodes | Keep them working, because sites use them, but only if no other plugin has declared them. They are not part of writing, so they are not offered in the editor or listed in the settings, only mentioned in the readme |
 
 ## Later: writing for others
 

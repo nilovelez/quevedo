@@ -16,20 +16,20 @@ The words to use, the argument and the title are explained in [PRODUCT.md](PRODU
 - Gutenberg is the editor. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
 - Gutenberg es el editor. Quevedo es el escritor. Escribe sin distracciones y deja el resto para el editor de bloques.
 
-**Long description for the plugin directory, in Spanish**
+**Long description for the plugin directory, in Spanish.** The English one is in `readme.txt`. It says the same, but it is not a literal translation.
 
 > **Quevedo es un procesador de textos para WordPress.** Añade una pantalla solo para escribir, sin paneles ni opciones de diseño. Cuando el texto está terminado, pasa al editor de bloques, donde se edita y se publica como cualquier entrada.
 >
 > **Cómo funciona**
 >
-> 1. **Escribe.** Escribes el texto en Quevedo.
+> 1. **Escribe.** Escribes el texto en un editor sencillo, claro y sin distracciones.
 > 2. **Edita.** Editas la entrada en el editor de bloques de WordPress, con sus categorías y su diseño.
 > 3. **Publica.** La entrada se publica desde el editor de bloques.
 >
 > **Para escribir**
 >
 > * Un editor a pantalla completa que guarda solo, con lo justo: títulos, listas, citas, código, negrita, cursiva y enlaces.
-> * Tres temas: claro, sepia y oscuro. Cada usuario tiene el suyo.
+> * Tres temas de color: claro, sepia y oscuro. Cada usuario tiene el suyo.
 >
 > **Para organizarte**
 >
@@ -95,6 +95,5 @@ Nilo likes it as a base. It tells the philosophy before getting to the point, so
 
 ## To write
 
-- **Long description in English**, for `readme.txt`, translated from the Spanish one. `readme.txt` keeps the old description until it is approved.
 - **Script for the video or the reel**, from the story.
 - **New README and guide.**
