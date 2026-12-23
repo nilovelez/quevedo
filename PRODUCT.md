@@ -18,6 +18,8 @@ Quevedo would add the missing step back. It is a place to write the text, before
 
 This is the line to open the video, the readme, the WordPress.org page and any talk. It is not used inside the plugin, where the three steps already explain it. It goes as it is: no notes about who Quevedo was.
 
+The title in the plugin directory is **Quevedo – A classic editor for Gutenberg** (*Quevedo – Un editor clásico para Gutenberg*). "Classic" has two meanings: the editor of the old days, and a classic of literature. "Classic editor" goes in lowercase, in both languages, because it is used as a generic term and not as the name of the other plugin, but people who search for it will find it. The title goes in `readme.txt`, where it can be translated; inside WordPress the plugin is just "Quevedo".
+
 ## Who it is for
 
 - **First: the solo blogger.** One person who writes all the content of their own site and mostly publishes text. The model is a columnist: nobody else touches their articles.

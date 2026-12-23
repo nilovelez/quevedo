@@ -1,4 +1,4 @@
-=== Quevedo ===
+=== Quevedo – A classic editor for Gutenberg ===
 Contributors: nilovelez
 Tags: writing, blogging, seo, content
 Requires at least: 5.9
