@@ -75,6 +75,7 @@ Details **(proposal)**:
 - The back arrow of the editor saves and goes back to the list.
 - Quevedo has its own icon, a quill, in the menu, the admin bar and the "Write" button. On small screens the admin bar shows only the quill, next to "+", and it opens the list.
 - Leaving the writing stage always goes through the same confirmation, a small dialog over the list or the editor, which offers to keep writing. A direct link to the block editor opens it over the list.
+- The lock does not tell apart the devices of the same person. An editor left open loads the latest version by itself if the text changes somewhere else, and if there are changes in both places it asks which one to keep. The other one is kept in the revisions.
 - Only one person writes in a text at a time, using the post lock of WordPress. Opening, reviewing or trashing a text that somebody else has open says who it is, and offers to cancel or take over. There is no preview, unlike in WordPress. Whoever loses the text sees it on the screen, and any change not yet saved is kept as a revision.
 
 Details **(proposal)**:

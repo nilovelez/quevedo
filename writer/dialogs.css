@@ -9,6 +9,7 @@
 	color: #1e1e1e;
 	font-size: 14px;
 	max-width: min(440px, calc(100vw - 32px));
+	outline: 0;
 	padding: 24px;
 }
 

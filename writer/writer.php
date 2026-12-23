@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require __DIR__ . '/stage.php';
 require __DIR__ . '/room.php';
 require __DIR__ . '/lock.php';
+require __DIR__ . '/version.php';
 
 add_action(
 	'admin_menu',
