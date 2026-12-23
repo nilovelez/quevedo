@@ -70,27 +70,11 @@
 	text-align: center;
 }
 
-.quevedo-steps__step::before {
-	background: var(--wp-admin-theme-color, #2271b1);
-	content: "";
+.quevedo-steps__step img {
 	display: block;
-	height: 48px;
-	margin: 0 auto 12px;
-	-webkit-mask: var(--quevedo-step) center / contain no-repeat;
-	mask: var(--quevedo-step) center / contain no-repeat;
-	width: 48px;
-}
-
-.quevedo-steps__step.is-write {
-	--quevedo-step: url(quill.svg);
-}
-
-.quevedo-steps__step.is-edit {
-	--quevedo-step: url(step-edit.svg);
-}
-
-.quevedo-steps__step.is-publish {
-	--quevedo-step: url(step-publish.svg);
+	height: 128px;
+	margin: 0 auto 8px;
+	width: 128px;
 }
 
 .quevedo-steps__step strong {
@@ -118,14 +102,18 @@
 	.quevedo-steps__step {
 		display: grid;
 		gap: 0 16px;
-		grid-template-columns: 36px 1fr;
+		grid-template-columns: 72px 1fr;
 		text-align: left;
 	}
 
-	.quevedo-steps__step::before {
+	.quevedo-steps__step img {
 		grid-row: 1 / 3;
-		height: 36px;
-		margin: 4px 0 0;
-		width: 36px;
+		height: 72px;
+		margin: 0;
+		width: 72px;
+	}
+
+	.quevedo-steps__step strong {
+		align-self: end;
 	}
 }

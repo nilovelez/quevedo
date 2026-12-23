@@ -6,11 +6,33 @@
 }
 
 .quevedo-room__welcome {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+	box-sizing: border-box;
 	clear: both;
 	margin: 0 auto;
-	max-width: 800px;
-	padding-top: 48px;
+	max-width: 840px;
+	padding: 40px;
+	position: relative;
 	text-align: center;
+	top: 40px;
+}
+
+.quevedo-room__welcome .quevedo-steps__title {
+	margin-top: 0;
+}
+
+.quevedo-room__welcome .button-hero {
+	margin-top: 8px;
+}
+
+@media (max-width: 782px) {
+	.quevedo-room__welcome {
+		padding: 24px 20px;
+		top: 16px;
+	}
 }
 
 .quevedo-room .column-words {

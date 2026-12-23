@@ -34,28 +34,30 @@ add_action(
 );
 
 /**
- * Prints the explanation: the three steps of a text.
+ * Prints the explanation: the three steps of a text. It does not say who edits
+ * and publishes, because it may not be the person who writes.
  */
 function print_welcome() {
 	$steps = array(
 		'write'   => array(
 			__( 'Write', 'quevedo' ),
-			__( 'In Quevedo. Just you and your text. It saves itself.', 'quevedo' ),
+			__( 'You write the text in Quevedo, without distractions. It saves itself.', 'quevedo' ),
 		),
 		'edit'    => array(
 			__( 'Edit', 'quevedo' ),
-			__( 'In WordPress. Add images, categories and design to the post.', 'quevedo' ),
+			__( 'The post is edited in WordPress, with its images, categories and design.', 'quevedo' ),
 		),
 		'publish' => array(
 			__( 'Publish', 'quevedo' ),
-			__( 'Whenever you want. Quevedo never publishes for you.', 'quevedo' ),
+			__( 'The post is published from WordPress. Quevedo never publishes anything.', 'quevedo' ),
 		),
 	);
 	?>
 	<h2 id="quevedo-welcome-title" class="quevedo-steps__title"><?php esc_html_e( 'Write first, edit later', 'quevedo' ); ?></h2>
 	<ol class="quevedo-steps">
 		<?php foreach ( $steps as $slug => $step ) : ?>
-			<li class="quevedo-steps__step is-<?php echo esc_attr( $slug ); ?>">
+			<li class="quevedo-steps__step">
+				<img src="<?php echo esc_url( plugins_url( 'img/' . $slug . '.png', __DIR__ ) ); ?>" alt="" width="128" height="128">
 				<strong><?php echo esc_html( $step[0] ); ?></strong>
 				<span><?php echo esc_html( $step[1] ); ?></span>
 			</li>

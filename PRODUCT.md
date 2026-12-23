@@ -123,22 +123,19 @@ The process has three steps, always with the same words: **write, edit, publish*
 
 ## The welcome
 
-The Writing Room explains the three steps while it is empty, because people do not read. After activating the plugin (not together with others), it goes there. There is no welcome window: it would say the same twice. When the room has texts, "How it works" opens the explanation. The design is provisional.
+The Writing Room explains the three steps while it is empty, because people do not read. After activating the plugin (not together with others), it goes there. There is no welcome window: it would say the same twice. When the room has texts, "How it works" opens the explanation. The steps do not say who edits and publishes the post, because it may not be the person who writes.
 
 ## The look
 
-The current design of the Writing Room and "How it works" is temporary. The final one should have some personality of its own instead of blending in with WordPress. Nilo is still working on it. The direction is the trade of making books, one picture for each step:
+The explanation of the three steps has some personality of its own, instead of blending in with WordPress. It is a rounded box with one picture for each step, made by Nilo in the style of the plugin's icon (`img/write.png`, `img/edit.png` and `img/publish.png`). They show the trade of making books:
 
 1. **Write:** the manuscript, being written with the quill.
 2. **Edit:** the type case, composing the page piece by piece.
 3. **Publish:** the printing press, a traditional one like Gutenberg's.
 
-Details **(proposal)**:
-
 - The metaphor is in the pictures, not in the words: the buttons still say write, edit and publish.
 - The drawing of Quevedo in the settings page sets the style.
 - The personality goes in the empty room and in "How it works". The list and the editor stay plain, because that is where people work.
-- The pictures have to be clear at small sizes, on phones.
 
 ## What happens to the current plugin
 
