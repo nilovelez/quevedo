@@ -428,7 +428,7 @@
 
 	/* Saving. */
 
-	// Tells the server that the text comes from the writer, which can save it empty.
+	// Tells the server that the text comes from the writer, which cannot change it after the writing stage.
 	wp.apiFetch.use( ( options, next ) =>
 		next( { ...options, headers: { ...options.headers, 'X-Quevedo-Writer': '1' } } )
 	);
@@ -444,7 +444,7 @@
 		const [ hasSaved, setHasSaved ] = useState( ! config.isNew );
 		const failures = useRef( 0 );
 		const retryAt = useRef( 0 );
-		const { edits, hasEdits, isEmpty, wasEmpty, isSaving, hasError } = useSelect( ( select ) => {
+		const { edits, hasEdits, isEmpty, wasEmpty, isSaving, error } = useSelect( ( select ) => {
 			const core = select( coreStore );
 			return {
 				edits: core.getEntityRecordEdits( 'postType', 'post', POST_ID ),
@@ -452,7 +452,7 @@
 				isEmpty: isEmptyRecord( core.getEditedEntityRecord( 'postType', 'post', POST_ID ) ),
 				wasEmpty: isEmptyRecord( core.getRawEntityRecord( 'postType', 'post', POST_ID ) ),
 				isSaving: core.isSavingEntityRecord( 'postType', 'post', POST_ID ),
-				hasError: !! core.getLastEntitySaveError( 'postType', 'post', POST_ID ),
+				error: core.getLastEntitySaveError( 'postType', 'post', POST_ID ),
 			};
 		}, [] );
 		// A new text does not exist until something is written in it.
@@ -465,7 +465,7 @@
 			if ( ! hasSaved && isEmptyRecord( core.getEditedEntityRecord( 'postType', 'post', POST_ID ) ) ) {
 				return false;
 			}
-			editEntityRecord( 'postType', 'post', POST_ID, { status: 'draft' }, { undoIgnore: true } );
+			editEntityRecord( 'postType', 'post', POST_ID, { status: config.status }, { undoIgnore: true } );
 			if ( ! core.hasEditsForEntityRecord( 'postType', 'post', POST_ID ) ) {
 				return true;
 			}
@@ -508,10 +508,12 @@
 			return () => window.removeEventListener( 'beforeunload', warn );
 		}, [ isDirty ] );
 
-		const isFailing = hasError && isDirty && ! isSaving;
+		const isFailing = !! error && isDirty && ! isSaving;
 		let status = '';
 		if ( isSaving ) {
 			status = __( 'Saving…', 'quevedo' );
+		} else if ( isFailing && 'quevedo_not_in_writing' === error.code ) {
+			status = error.message;
 		} else if ( isFailing ) {
 			status = __( 'Could not save. Trying again…', 'quevedo' );
 		} else if ( isDirty ) {
@@ -602,7 +604,10 @@
 					el(
 						'div',
 						{ className: 'quevedo-writer__group' },
-						el( Button, { size: 'compact', icon: 'no-alt', label: __( 'Close', 'quevedo' ), href: config.exitUrl } ),
+						el( Button, { size: 'compact', icon: 'no-alt', label: __( 'Close', 'quevedo' ), onClick: async () => {
+							await save();
+							window.location.href = config.exitUrl;
+						} } ),
 						el( Button, { size: 'compact', icon: 'undo', label: __( 'Undo', 'quevedo' ), disabled: ! hasUndo, onClick: () => undo() } ),
 						el( Button, { size: 'compact', icon: 'redo', label: __( 'Redo', 'quevedo' ), disabled: ! hasRedo, onClick: () => redo() } )
 					),

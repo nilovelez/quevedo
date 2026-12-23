@@ -1,0 +1,201 @@
+<?php
+/**
+ * The writing stage: the status that marks a text as still being written, and
+ * the only two ways out of it (review and trash). Experimental.
+ *
+ * @package WordPress
+ * @subpackage Quevedo
+ */
+
+namespace quevedo;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+const WRITING_STATUS = 'quevedo-writing';
+
+// Protected: only the people who can edit the text can see it.
+register_post_status(
+	WRITING_STATUS,
+	array(
+		'label'                     => __( 'In writing', 'quevedo' ),
+		'protected'                 => true,
+		'date_floating'             => true,
+		'show_in_admin_all_list'    => false,
+		// The list of posts gets its own link, see room.php.
+		'show_in_admin_status_list' => false,
+	)
+);
+
+/**
+ * Whether a post is in the writing stage.
+ *
+ * @param int $post_id Post ID.
+ */
+function is_in_writing( $post_id ) {
+	return 'post' === get_post_type( $post_id ) && WRITING_STATUS === get_post_status( $post_id );
+}
+
+// WordPress gives a permalink to every post that is not a draft, so the first
+// words of the title would be fixed in it. Drop it when the text moves on.
+add_filter(
+	'wp_insert_post_data',
+	function ( $data, $postarr ) {
+		if ( ! empty( $postarr['ID'] ) && WRITING_STATUS !== $data['post_status'] && is_in_writing( $postarr['ID'] ) ) {
+			$data['post_name'] = '';
+		}
+		return $data;
+	},
+	10,
+	2
+);
+
+// WordPress refuses to save a post without title and content. In the writing
+// stage, deleting everything has to be saved too, or the old text would come back.
+add_filter(
+	'wp_insert_post_empty_content',
+	function ( $maybe_empty, $postarr ) {
+		if ( ! $maybe_empty || empty( $postarr['ID'] ) ) {
+			return $maybe_empty;
+		}
+		$is_restoring = isset( $postarr['post_status'] ) && WRITING_STATUS === $postarr['post_status'];
+		return ! ( $is_restoring || is_in_writing( $postarr['ID'] ) );
+	},
+	10,
+	2
+);
+
+// It is one way: a writer left open in another tab cannot change a text that has moved on.
+add_filter(
+	'rest_pre_insert_post',
+	function ( $prepared_post ) {
+		if ( ! isset( $_SERVER['HTTP_X_QUEVEDO_WRITER'] ) || empty( $prepared_post->ID ) ) {
+			return $prepared_post;
+		}
+		if ( 'auto-draft' === get_post_status( $prepared_post->ID ) || is_in_writing( $prepared_post->ID ) ) {
+			return $prepared_post;
+		}
+		return new \WP_Error(
+			'quevedo_not_in_writing',
+			__( 'This text is no longer in the writing stage.', 'quevedo' ),
+			array( 'status' => 409 )
+		);
+	}
+);
+
+// Texts restored from the trash go back to the writing stage.
+add_filter(
+	'wp_untrash_post_status',
+	function ( $new_status, $post_id, $previous_status ) {
+		return WRITING_STATUS === $previous_status ? WRITING_STATUS : $new_status;
+	},
+	10,
+	3
+);
+
+/**
+ * Checks the request of an action on a text in the writing stage.
+ *
+ * @param string $action     Action name, used in the nonce.
+ * @param string $capability Capability needed on the text.
+ * @return int Post ID.
+ */
+function check_text_action( $action, $capability ) {
+	$post_id = isset( $_REQUEST['text'] ) ? absint( $_REQUEST['text'] ) : 0;
+	check_admin_referer( $action . '_' . $post_id );
+	if ( ! $post_id || ! current_user_can( $capability, $post_id ) ) {
+		wp_die( esc_html__( 'You cannot edit this text.', 'quevedo' ) );
+	}
+	return $post_id;
+}
+
+// The way out: the text becomes a normal draft and opens in the block editor.
+add_action(
+	'admin_post_quevedo_review',
+	function () {
+		$post_id = check_text_action( 'quevedo_review', 'edit_post' );
+		if ( is_in_writing( $post_id ) ) {
+			$result = wp_update_post(
+				array(
+					'ID'          => $post_id,
+					'post_status' => 'draft',
+				),
+				true
+			);
+			if ( is_wp_error( $result ) ) {
+				wp_die( esc_html( $result->get_error_message() ) );
+			}
+		}
+		wp_safe_redirect( admin_url( 'post.php?action=edit&post=' . $post_id ) );
+		exit;
+	}
+);
+
+add_action(
+	'admin_post_quevedo_trash',
+	function () {
+		$post_id = check_text_action( 'quevedo_trash', 'delete_post' );
+		if ( ! is_in_writing( $post_id ) || ! wp_trash_post( $post_id ) ) {
+			wp_die( esc_html__( 'The text could not be moved to the Trash.', 'quevedo' ) );
+		}
+		wp_safe_redirect( add_query_arg( 'trashed', $post_id, get_room_url() ) );
+		exit;
+	}
+);
+
+add_action(
+	'admin_post_quevedo_restore',
+	function () {
+		$post_id = check_text_action( 'quevedo_restore', 'delete_post' );
+		if ( 'trash' !== get_post_status( $post_id ) || ! wp_untrash_post( $post_id ) ) {
+			wp_die( esc_html__( 'The text could not be restored.', 'quevedo' ) );
+		}
+		wp_safe_redirect( get_room_url() );
+		exit;
+	}
+);
+
+/**
+ * Turns the texts of the current site into drafts. Without the plugin, WordPress
+ * does not know the writing status and would not show them anywhere.
+ */
+function release_texts() {
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One time, on deactivation.
+	$post_ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM $wpdb->posts WHERE post_status = %s", WRITING_STATUS ) );
+	foreach ( $post_ids as $post_id ) {
+		// Directly in the database, to keep the date of the last edit.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One time, on deactivation.
+		$wpdb->update(
+			$wpdb->posts,
+			array(
+				'post_status' => 'draft',
+				'post_name'   => '',
+			),
+			array( 'ID' => $post_id )
+		);
+		clean_post_cache( (int) $post_id );
+	}
+}
+
+register_deactivation_hook(
+	dirname( __DIR__ ) . '/quevedo.php',
+	function ( $network_wide ) {
+		if ( ! is_multisite() || ! $network_wide ) {
+			release_texts();
+			return;
+		}
+		$site_ids = get_sites(
+			array(
+				'fields' => 'ids',
+				'number' => 0,
+			)
+		);
+		foreach ( $site_ids as $site_id ) {
+			switch_to_blog( $site_id );
+			release_texts();
+			restore_current_blog();
+		}
+	}
+);

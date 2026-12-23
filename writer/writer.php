@@ -12,12 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require __DIR__ . '/stage.php';
+require __DIR__ . '/room.php';
+
 add_action(
 	'admin_menu',
 	function () {
 		add_menu_page(
-			__( 'Write', 'quevedo' ),
-			__( 'Write', 'quevedo' ),
+			__( 'Writing', 'quevedo' ),
+			__( 'Writing', 'quevedo' ),
 			'edit_posts',
 			'quevedo-writer',
 			__NAMESPACE__ . '\writer_page_callback',
@@ -37,12 +40,19 @@ add_action(
 			array(
 				'id'    => 'quevedo-writer',
 				'title' => __( 'Write', 'quevedo' ),
-				'href'  => admin_url( 'admin.php?page=quevedo-writer' ),
+				'href'  => get_writer_url(),
 			)
 		);
 	},
 	75
 );
+
+/**
+ * Whether the current screen is the editor, and not the list of texts.
+ */
+function is_writer_editor() {
+	return null !== filter_input( INPUT_GET, 'post' );
+}
 
 /**
  * Returns the post to write: the one in the URL, or a new empty one.
@@ -59,8 +69,8 @@ function get_writer_post() {
 	if ( ! $post || 'post' !== $post->post_type || ! current_user_can( 'edit_post', $post_id ) ) {
 		wp_die( esc_html__( 'You cannot edit this text.', 'quevedo' ) );
 	}
-	if ( ! in_array( $post->post_status, array( 'auto-draft', 'draft' ), true ) ) {
-		wp_die( esc_html__( 'Only drafts can be opened in Quevedo.', 'quevedo' ) );
+	if ( 'auto-draft' !== $post->post_status && ! is_in_writing( $post_id ) ) {
+		wp_die( esc_html__( 'This text is no longer in the writing stage.', 'quevedo' ) );
 	}
 	return $post;
 }
@@ -69,6 +79,16 @@ add_action(
 	'admin_enqueue_scripts',
 	function ( $hook_suffix ) {
 		if ( 'toplevel_page_quevedo-writer' !== $hook_suffix ) {
+			return;
+		}
+
+		if ( ! is_writer_editor() ) {
+			wp_enqueue_style(
+				'quevedo-room',
+				plugin_dir_url( __FILE__ ) . 'room.css',
+				array(),
+				filemtime( __DIR__ . '/room.css' )
+			);
 			return;
 		}
 
@@ -106,9 +126,10 @@ add_action(
 			array(
 				'postId'    => (string) $post->ID,
 				'isNew'     => 'auto-draft' === $post->post_status ? '1' : '',
-				'writerUrl' => admin_url( 'admin.php?page=quevedo-writer&post=' . $post->ID ),
-				'reviewUrl' => admin_url( 'post.php?action=edit&post=' . $post->ID ),
-				'exitUrl'   => admin_url(),
+				'writerUrl' => get_writer_url( $post->ID ),
+				'reviewUrl' => get_review_url( $post->ID ),
+				'exitUrl'   => get_room_url(),
+				'status'    => WRITING_STATUS,
 				// Styles and scripts that the editor canvas loads inside its iframe.
 				'assets'    => _wp_get_iframed_editor_assets(),
 			)
@@ -122,30 +143,23 @@ add_filter(
 	'admin_viewport_meta',
 	function ( $viewport_meta ) {
 		$screen = get_current_screen();
-		if ( $screen && 'toplevel_page_quevedo-writer' === $screen->id ) {
+		if ( $screen && 'toplevel_page_quevedo-writer' === $screen->id && is_writer_editor() ) {
 			$viewport_meta .= ',interactive-widget=resizes-content';
 		}
 		return $viewport_meta;
 	}
 );
 
-// WordPress refuses to save a post without title and content. In the writer,
-// deleting everything has to be saved too, or the old text would come back.
-add_filter(
-	'wp_insert_post_empty_content',
-	function ( $maybe_empty, $postarr ) {
-		if ( ! $maybe_empty || ! isset( $_SERVER['HTTP_X_QUEVEDO_WRITER'] ) || empty( $postarr['ID'] ) ) {
-			return $maybe_empty;
-		}
-		return ! ( 'post' === get_post_type( $postarr['ID'] ) && 'draft' === get_post_status( $postarr['ID'] ) );
-	},
-	10,
-	2
-);
-
 /**
- * Prints the container of the writing editor.
+ * Prints the editor, the confirmation to leave the writing stage or the list of texts.
  */
 function writer_page_callback() {
-	echo '<div id="quevedo-writer"></div>';
+	$review_id = absint( filter_input( INPUT_GET, 'review', FILTER_VALIDATE_INT ) );
+	if ( is_writer_editor() ) {
+		echo '<div id="quevedo-writer"></div>';
+	} elseif ( $review_id ) {
+		print_review_confirmation( $review_id );
+	} else {
+		print_room();
+	}
 }
