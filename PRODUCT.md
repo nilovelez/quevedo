@@ -138,7 +138,7 @@ The way to go is to build the editor on the components included in WordPress. Th
 
 ## The prototype
 
-In the branch `experiment/writing-editor`, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It does not have the writer role or the ready mark: for now, users who cannot publish also go to the block editor, where they can submit for review.
+In the `development` branch, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It does not have the writer role or the ready mark: for now, users who cannot publish also go to the block editor, where they can submit for review.
 
 Nilo tried the editor on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
 
