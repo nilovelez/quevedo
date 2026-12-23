@@ -116,6 +116,19 @@ add_action(
 	}
 );
 
+// Ask the browser to shrink the page when the on-screen keyboard opens, instead
+// of covering it. Supported by Chrome on Android; writer.js covers the rest.
+add_filter(
+	'admin_viewport_meta',
+	function ( $viewport_meta ) {
+		$screen = get_current_screen();
+		if ( $screen && 'toplevel_page_quevedo-writer' === $screen->id ) {
+			$viewport_meta .= ',interactive-widget=resizes-content';
+		}
+		return $viewport_meta;
+	}
+);
+
 // WordPress refuses to save a post without title and content. In the writer,
 // deleting everything has to be saved too, or the old text would come back.
 add_filter(

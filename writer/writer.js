@@ -54,6 +54,9 @@
 					min-height: 100vh;
 					padding: 8vh 24px 40vh;
 				}
+				@media (max-width: 782px) {
+					body { padding: 24px 24px 32px; }
+				}
 				.quevedo-title,
 				.is-root-container {
 					margin: 0 auto;
@@ -654,7 +657,60 @@
 		);
 	}
 
+	// Scrolls the text so that the line with the cursor is not cut off.
+	function revealCursor() {
+		const canvas = document.querySelector( 'iframe[name="editor-canvas"]' );
+		const element = canvas?.contentDocument?.activeElement;
+		if ( ! element?.isContentEditable ) {
+			return;
+		}
+		const margin = 16;
+		const selection = canvas.contentWindow.getSelection();
+		if ( ! selection.rangeCount || ! selection.isCollapsed ) {
+			return;
+		}
+		let rect = selection.getRangeAt( 0 ).getBoundingClientRect();
+		// An empty line has no position of its own: use its paragraph.
+		if ( ! rect.height ) {
+			const { anchorNode } = selection;
+			const parent = anchorNode.closest ? anchorNode : anchorNode.parentElement;
+			const line = parent.closest( '[data-block]' );
+			if ( ! line ) {
+				return;
+			}
+			rect = line.getBoundingClientRect();
+		}
+		const below = rect.bottom + margin - canvas.clientHeight;
+		const above = rect.top - margin;
+		if ( below > 0 ) {
+			canvas.contentWindow.scrollBy( 0, below );
+		} else if ( above < 0 ) {
+			canvas.contentWindow.scrollBy( 0, above );
+		}
+	}
+
+	function useVisibleCursor( ref ) {
+		const cursor = useSelect( ( select ) => {
+			const { clientId, offset } = select( blockEditorStore ).getSelectionStart();
+			return clientId + ':' + offset;
+		}, [] );
+
+		useEffect( () => {
+			const frame = window.requestAnimationFrame( revealCursor );
+			return () => window.cancelAnimationFrame( frame );
+		}, [ cursor ] );
+
+		// The canvas gets shorter when the on-screen keyboard opens.
+		useEffect( () => {
+			const observer = new window.ResizeObserver( () => window.requestAnimationFrame( revealCursor ) );
+			observer.observe( ref.current );
+			return () => observer.disconnect();
+		}, [] );
+	}
+
 	function Canvas( { environment, isEmpty } ) {
+		const ref = useRef();
+		useVisibleCursor( ref );
 		const registry = useRegistry();
 		const { insertDefaultBlock, selectBlock } = useDispatch( blockEditorStore );
 
@@ -672,7 +728,7 @@
 
 		return el(
 			'div',
-			{ className: 'quevedo-writer__canvas' },
+			{ className: 'quevedo-writer__canvas', ref },
 			el(
 				BlockCanvas,
 				{ height: '100%', styles: getCanvasStyles( ENVIRONMENTS[ environment ] ) },
@@ -712,6 +768,28 @@
 		return isReady && isPrepared ? el( SlotFillProvider, null, el( Writer ) ) : null;
 	}
 
+	// Some browsers (Safari on iPhone) open the on-screen keyboard over the page
+	// without shrinking it: keep the writer in the part that stays visible.
+	function fitToVisibleArea() {
+		const viewport = window.visualViewport;
+		if ( ! viewport ) {
+			return;
+		}
+		const { style } = document.getElementById( 'quevedo-writer' );
+		const update = () => {
+			// Not while the user zooms in.
+			if ( viewport.scale > 1.01 ) {
+				return;
+			}
+			style.setProperty( '--quevedo-height', viewport.height + 'px' );
+			style.setProperty( '--quevedo-top', viewport.offsetTop + 'px' );
+		};
+		update();
+		viewport.addEventListener( 'resize', update );
+		viewport.addEventListener( 'scroll', update );
+	}
+
 	registerElements();
+	fitToVisibleArea();
 	wp.element.createRoot( document.getElementById( 'quevedo-writer' ) ).render( el( App ) );
 } )( window.wp, window.quevedoWriter );

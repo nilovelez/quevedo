@@ -1,3 +1,11 @@
+/* The dashboard behind the writer must not scroll. */
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+}
+
 /* The writer covers the whole dashboard. */
 #quevedo-writer {
 	--quevedo-paper: #fff;
@@ -8,8 +16,12 @@
 	color: var(--quevedo-ink);
 	display: flex;
 	flex-direction: column;
-	inset: 0;
+	/* Set in writer.js: the part of the page that the on-screen keyboard leaves visible. */
+	height: var(--quevedo-height, 100%);
+	left: 0;
 	position: fixed;
+	right: 0;
+	top: var(--quevedo-top, 0);
 	z-index: 99999;
 }
 
@@ -133,6 +145,12 @@
 	.quevedo-writer__tools {
 		flex-basis: 100%;
 		order: 1;
+	}
+
+	/* Below the text, so that it does not cover the line being written. */
+	.quevedo-writer__status {
+		padding: 4px 16px;
+		position: static;
 	}
 }
 
