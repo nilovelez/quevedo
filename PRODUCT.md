@@ -26,19 +26,23 @@ Quevedo would add the missing step back. It is a place to write the text, before
 ## The journey of a text
 
 1. **Writing.** The text is created in Quevedo and can only contain basic elements. It carries a mark that says it is in the writing stage.
-2. **Leaving Quevedo.** The writer decides the text is finished and it moves on to WordPress.
-3. **Layout and publishing.** From here it is a normal WordPress post, edited in the block editor: images, columns, colors, whatever it needs.
+2. **Finishing.** The writer decides the text is finished. What happens next depends on their permissions:
+   - **Users who can publish** go to the block editor with the text open, for the final review. The text leaves Quevedo.
+   - **Users who cannot publish** go back to the list in Quevedo, where the text is now marked as ready to publish. Someone with permission takes it from there.
+3. **Final review, layout and publishing.** From here it is a normal WordPress post in the block editor. This is where it gets its categories, excerpt and featured image, and any layout it needs.
 
 Rules:
 
 - **It is one way.** Once a text leaves the writing stage, it cannot be opened in Quevedo again. This avoids having to deal with blocks and styles that Quevedo does not understand.
+- **Quevedo never publishes.** Every text goes through the block editor before it is published, so Quevedo does not need to ask for categories, excerpt or featured image.
 - **Quevedo only holds unpublished texts.** Its list is what is still being written, never a mix of drafts and published posts. Corrections after publishing are made in the block editor.
 - **Texts in the writing stage are visible in WordPress.** Opening one in the block editor shows a warning and asks whether to move it to the next stage. Accepting removes the mark.
 - **The result is a normal post.** Texts are saved as standard WordPress blocks. If the plugin is removed, the content stays intact.
 
 Details **(proposal)**:
 
-- Two ways out: publish as is, for posts that are only text and need no layout, or move to draft to work on the layout. Both are final.
+- The block editor opens with the post settings sidebar visible, because that is where the excerpt, categories and featured image are.
+- A text marked as ready is still in Quevedo, so it can go back to writing if the reviewer asks for changes. It only leaves for good when someone with permission opens it in the block editor and accepts the warning.
 - The warning in the block editor also offers "Keep writing in Quevedo".
 - Leaving the writing stage saves a revision, so a clean copy of the text is kept.
 - When opening a text, Quevedo checks that it only has elements it knows, because other plugins or the mobile app could have changed it. If not, it says so and leaves the content alone.
@@ -78,17 +82,16 @@ The direction is a full remake: general settings that make sense for writers, pl
 | Disable author archives | Keep |
 | Disable tags, post formats, date archives and attachment pages | Probably keep, as general settings. To be reviewed one by one |
 | Simplify editor blocks | Superseded by the word processor. See the open questions |
-| Default featured image | Remove, probably. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
+| Default featured image | Deprecate, then remove after a couple of versions. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
 | Featured image in Open Graph and Twitter metadata | To be decided, together with the default image |
-| `[year]` shortcode | Keep it working for existing sites, but remove it from the settings page and the documentation |
-| `[lipsum]` shortcode | Remove from the settings page and the documentation. To be decided whether it keeps working |
+| `[year]` and `[lipsum]` shortcodes | Leave as they are for now. They could be offered inside the editor as small utilities, without turning it into an editor where everything is a shortcode |
 
 ## Later: writing for others
 
 Not part of the first version, but the design should not get in its way.
 
 - A writer role that only sees Quevedo: no dashboard, no other menus.
-- It cannot publish. It hands the text over for review, and someone with more responsibility lays it out and publishes it.
+- It cannot publish. It marks the text as ready to publish, and someone with more responsibility lays it out and publishes it.
 - The core Contributor role is close to this: it can write and submit for review, but not publish or upload files.
 - The benefit is that the text never leaves WordPress, instead of being drafted in Google Docs and copied over.
 - Comments are the gap: Google Docs lets a reviewer comment on a sentence, and Quevedo would need some answer to that.
@@ -102,14 +105,12 @@ Not part of the first version, but the design should not get in its way.
 ## Open questions
 
 - **The mark.** Custom post status, post meta or something else. A status is possible because nothing in the writing stage is published, but the block editor has never integrated custom statuses well.
-- **The way out.** Are there two exits (publish as is, or go to layout), or does everything go through draft?
-- **Returning a text to its writer.** If an editor wants changes before any layout work, can it go back to the writing stage? Only matters for teams.
+- **The ready mark.** Can the writer still edit a text marked as ready, or is it locked until it is sent back to writing?
+- **Shortcodes in the editor.** `[year]` always returns the current year, so an article that uses it would change every January. Is it useful inside a post?
 - **Simplify editor blocks.** It restricts the block editor for all posts, which is now the layout stage and needs the full set of blocks. Remove it, or keep it as an independent option?
-- **Existing sites.** What happens on update to sites that use a feature that is going away, especially the default featured image?
-- **Categories, excerpt and slug.** Does Quevedo ask for them when the text is finished, or are they left to WordPress?
 - **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
 - **The editing engine.** An existing library, the TinyMCE included in WordPress, or a stripped-down block editor. Not one written from scratch.
-- **The current backlog.** Both items in `BACKLOG.md` are about the default featured image, so they may no longer be worth doing.
+- **The current backlog.** Both items in `BACKLOG.md` are about the default featured image, which is going away. Discard them?
 
 ## First test
 
