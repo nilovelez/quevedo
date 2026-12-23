@@ -9,8 +9,9 @@
 	vertical-align: baseline;
 }
 
-.quevedo-room > .quevedo-steps {
-	margin: 48px 0;
+.quevedo-room__welcome {
+	margin-top: 48px;
+	text-align: center;
 }
 
 .quevedo-room__texts {

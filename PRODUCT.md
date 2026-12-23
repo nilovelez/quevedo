@@ -104,7 +104,7 @@ The process has three steps, always with the same words: **write, edit, publish*
 
 ## The welcome
 
-A small window with the three steps, because people do not read. After activating the plugin (not together with others), it goes to the Writing Room and opens the window. Each person sees it once, the first time they enter the room, so it also reaches those who update from 1.5 and new authors. "How it works", in the room, opens it again. When the room is empty, the three steps take the place of the list.
+The Writing Room explains the three steps while it is empty, because people do not read. After activating the plugin (not together with others), it goes there. There is no welcome window: it would say the same twice. When the room has texts, "How it works" opens the explanation. The design is provisional.
 
 ## What happens to the current plugin
 

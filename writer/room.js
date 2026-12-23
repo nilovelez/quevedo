@@ -15,11 +15,9 @@
 		}
 	} );
 
-	const welcome = document.getElementById( 'quevedo-welcome' );
-	document.querySelector( '.quevedo-room__help' ).addEventListener( 'click', () => welcome.showModal() );
-	if ( 'open' in welcome.dataset ) {
-		welcome.showModal();
-	}
+	document.querySelector( '.quevedo-room__help' )?.addEventListener( 'click', () => {
+		document.getElementById( 'quevedo-welcome' ).showModal();
+	} );
 
 	// Links from other screens open the list with a dialog.
 	const { review: reviewId, locked } = Object.fromEntries( new URLSearchParams( window.location.search ) );

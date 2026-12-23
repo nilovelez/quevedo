@@ -1,7 +1,7 @@
 <?php
 /**
- * The welcome: a small window that explains how writing with Quevedo works. Each
- * person sees it once, the first time they enter the writing room. Experimental.
+ * The welcome: explains how writing with Quevedo works. It fills the writing room
+ * while it is empty, and activating the plugin goes there. Experimental.
  *
  * @package WordPress
  * @subpackage Quevedo
@@ -13,8 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const WELCOME_META = 'quevedo_welcome_seen';
-
 // After activating the plugin, go to the writing room. See the activation hook in quevedo.php.
 add_action(
 	'admin_init',
@@ -25,9 +23,9 @@ add_action(
 		}
 		delete_transient( 'quevedo_activated' );
 
-		// Not while activating several plugins at once, or if the person already knows it.
+		// Not while activating several plugins at once.
 		$is_bulk = null !== filter_input( INPUT_GET, 'activate-multi' );
-		if ( $is_bulk || is_network_admin() || ! current_user_can( 'edit_posts' ) || get_user_meta( $user_id, WELCOME_META, true ) ) {
+		if ( $is_bulk || is_network_admin() || ! current_user_can( 'edit_posts' ) ) {
 			return;
 		}
 		wp_safe_redirect( get_room_url() );
@@ -36,9 +34,9 @@ add_action(
 );
 
 /**
- * Prints the three steps of a text.
+ * Prints the explanation: the three steps of a text.
  */
-function print_steps() {
+function print_welcome() {
 	$steps = array(
 		'write'   => array(
 			__( 'Write', 'quevedo' ),
@@ -54,6 +52,7 @@ function print_steps() {
 		),
 	);
 	?>
+	<h2 id="quevedo-welcome-title" class="quevedo-steps__title"><?php esc_html_e( 'Write first, edit later', 'quevedo' ); ?></h2>
 	<ol class="quevedo-steps">
 		<?php foreach ( $steps as $slug => $step ) : ?>
 			<li class="quevedo-steps__step is-<?php echo esc_attr( $slug ); ?>">
@@ -62,28 +61,19 @@ function print_steps() {
 			</li>
 		<?php endforeach; ?>
 	</ol>
+	<p class="quevedo-steps__note"><?php esc_html_e( 'Once a text moves to editing, you will find it in Posts, and it does not come back to Quevedo.', 'quevedo' ); ?></p>
 	<?php
 }
 
 /**
- * Prints the welcome dialog.
- *
- * @param bool $can_open Whether it can open by itself, if this person has not seen it.
+ * Prints the same explanation in a dialog, for when the room has texts.
  */
-function print_welcome_dialog( $can_open ) {
-	$user_id = get_current_user_id();
-	$is_open = $can_open && ! get_user_meta( $user_id, WELCOME_META, true );
-	if ( $is_open ) {
-		update_user_meta( $user_id, WELCOME_META, 1 );
-	}
+function print_welcome_dialog() {
 	?>
-	<dialog id="quevedo-welcome" class="quevedo-dialog is-wide" aria-labelledby="quevedo-welcome-title" <?php echo $is_open ? 'data-open' : ''; ?>>
-		<h2 id="quevedo-welcome-title"><?php esc_html_e( 'Write first, edit later', 'quevedo' ); ?></h2>
-		<?php print_steps(); ?>
-		<p><?php esc_html_e( 'Once a text moves to editing, you will find it in Posts, and it does not come back to Quevedo.', 'quevedo' ); ?></p>
+	<dialog id="quevedo-welcome" class="quevedo-dialog is-wide" aria-labelledby="quevedo-welcome-title">
+		<?php print_welcome(); ?>
 		<form method="dialog" class="quevedo-dialog__actions">
-			<button class="button"><?php esc_html_e( 'See the Writing Room', 'quevedo' ); ?></button>
-			<a class="button button-primary" href="<?php echo esc_url( get_writer_url() ); ?>" autofocus><?php esc_html_e( 'Start writing', 'quevedo' ); ?></a>
+			<button class="button button-primary"><?php esc_html_e( 'Close', 'quevedo' ); ?></button>
 		</form>
 	</dialog>
 	<?php

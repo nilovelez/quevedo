@@ -160,7 +160,9 @@ function print_room() {
 	<div class="wrap quevedo-room">
 		<h1 class="wp-heading-inline"><?php esc_html_e( 'Writing Room', 'quevedo' ); ?></h1>
 		<a href="<?php echo esc_url( get_writer_url() ); ?>" class="page-title-action"><?php esc_html_e( 'Write', 'quevedo' ); ?></a>
-		<button type="button" class="button-link quevedo-room__help"><?php esc_html_e( 'How it works', 'quevedo' ); ?></button>
+		<?php if ( $texts ) : ?>
+			<button type="button" class="button-link quevedo-room__help"><?php esc_html_e( 'How it works', 'quevedo' ); ?></button>
+		<?php endif; ?>
 		<hr class="wp-header-end">
 
 		<?php if ( $trashed_id && 'trash' === get_post_status( $trashed_id ) && current_user_can( 'delete_post', $trashed_id ) ) : ?>
@@ -171,22 +173,21 @@ function print_room() {
 		<?php endif; ?>
 
 		<?php if ( ! $texts ) : ?>
-			<?php print_steps(); ?>
+			<div class="quevedo-room__welcome">
+				<?php print_welcome(); ?>
+				<p><a class="button button-primary button-hero" href="<?php echo esc_url( get_writer_url() ); ?>"><?php esc_html_e( 'Start writing', 'quevedo' ); ?></a></p>
+			</div>
 		<?php else : ?>
 			<p><?php esc_html_e( 'The texts you are still writing. When you finish one, move it to editing.', 'quevedo' ); ?></p>
 			<ul class="quevedo-room__texts">
 				<?php array_map( __NAMESPACE__ . '\print_text', $texts ); ?>
 			</ul>
 			<?php
+			print_welcome_dialog();
 			print_review_dialog();
 			print_locked_dialog( absint( filter_input( INPUT_GET, 'locked', FILTER_VALIDATE_INT ) ) );
 			?>
 		<?php endif; ?>
-		<?php
-		// Another dialog may have to open: the welcome can wait.
-		$is_plain = null === filter_input( INPUT_GET, 'review' ) && null === filter_input( INPUT_GET, 'locked' );
-		print_welcome_dialog( $is_plain );
-		?>
 	</div>
 	<?php
 }

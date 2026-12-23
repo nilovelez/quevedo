@@ -39,18 +39,19 @@
 	margin-top: 20px;
 }
 
-/* The three steps, in the welcome and in the empty room. */
+/* The three steps, in the empty room and in "How it works". */
 
 .quevedo-dialog.is-wide {
 	max-width: min(680px, calc(100vw - 32px));
 }
 
-.quevedo-dialog.is-wide h2 {
+.quevedo-steps__title.quevedo-steps__title {
 	font-size: 22px;
 	text-align: center;
 }
 
-.quevedo-dialog.is-wide > p {
+.quevedo-steps__note {
+	font-size: 14px;
 	text-align: center;
 }
 
