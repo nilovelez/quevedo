@@ -1,8 +1,8 @@
 # Status
 
-WordPress plugin published on WordPress.org. Version 1.5 is the one published there (SVN r3753561). Version 2.0 is finished, tested, and on GitHub (tag v2.0): Quevedo is now a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
+WordPress plugin published on WordPress.org. Version 2.0 is published there (SVN r3890386) and on GitHub (tag v2.0): Quevedo is now a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
 
-No blockers. Next: publish 2.0 on WordPress.org, with Nilo's confirmation, including the new icons and the five screenshots in `assets/`. After that: a guide and a video (`TEXTS.md`), revisions from Quevedo, and a role that only sees Quevedo.
+No blockers. Next: the Spanish translation of the new strings and readme on translate.wordpress.org, a guide and a video (`TEXTS.md`), revisions from Quevedo, and a role that only sees Quevedo.
 
 Branches: work happens in `development`. `master` keeps the stable version.
 
@@ -12,10 +12,10 @@ The project lives on bender (Mac mini M1, macOS). Repo at `~/repos/quevedo` (`~/
 
 ## Publishing to WordPress.org (SVN)
 
-Version 1.5 was published on 2026-10-18 by Claude, step by step with Nilo's confirmation. How it was done, for the next release:
+Version 2.0 was published on 2026-12-24: Claude prepared the working copy and Nilo ran the commit. How it is done, for the next release:
 
-- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matched `git archive v1.5` when it was checked out on bender.
-- The command-line client is Homebrew's `svn`. The WordPress.org credentials of `nilovelez` are not cached on bender yet (check with `svn auth plugins.svn.wordpress.org`): Nilo enters the password on the first commit, never in the chat.
+- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matches `git archive v2.0`.
+- The command-line client is Homebrew's `svn`. The WordPress.org credentials of `nilovelez` may not be stored on bender: `svn auth` shows the user name even when there is no password, and a commit with `--non-interactive` then fails with E215004. In that case Nilo runs `svn commit` in the Terminal and enters the SVN password there, never in the chat.
 - Steps: replace the contents of `trunk/` (keeping `.svn`) with `git archive --format=zip v<version>`; `svn add` the new files and `svn rm` the missing ones; `svn cp trunk tags/<version>`; compare the root `assets/` with the repo's by hash; commit trunk and tag together with the message "Release version <version>.".
 - Afterwards: wait for the plugin API to report the new version, download the zip from wordpress.org, compare it with `git archive`, and check the plugin page.
 - The old trunk's development files (`README.md`, `phpcs.xml`, `trunk/assets/`, `languages/`) were removed with 1.5. The root `assets/` matched the repo's and was not touched.
@@ -30,7 +30,7 @@ Version 1.5 was published on 2026-10-18 by Claude, step by step with Nilo's conf
 
 Newest entries first. One per work session, brief.
 
-- 2026-12-24: version 2.0 finished and merged into master (tag v2.0). Since the prototype: onboarding, editor settings per user, locks and version conflicts, the ready mark for users who cannot publish, the Writing Room as a native WordPress table, the code element, and clean pasting. New readme, GitHub README, CHANGELOG.md, and screenshots. Tests pass in Chrome, Firefox, and WebKit; updating from 1.5 keeps the settings; Plugin Check has no errors, only two accepted warnings about the plugin name.
+- 2026-12-24: version 2.0 finished and merged into master (tag v2.0) and published on WordPress.org (SVN r3890386); the download zip is identical to `git archive v2.0`. Since the prototype: onboarding, editor settings per user, locks and version conflicts, the ready mark for users who cannot publish, the Writing Room as a native WordPress table, the code element, and clean pasting. New readme, GitHub README, CHANGELOG.md, and screenshots. Tests pass in Chrome, Firefox, and WebKit; updating from 1.5 keeps the settings; Plugin Check has no errors, only two accepted warnings about the plugin name.
 - 2026-12-23: `development` branch created with the prototype, replacing `experiment/writing-editor`. Added the quill icon, access to the list from the mobile admin bar, the back arrow, and clearer saving messages.
 - 2026-12-23: writing stage added to the prototype: custom post status, list of texts, confirmation to move to the block editor, and conversion to drafts on deactivation. Decisions in PRODUCT.md.
 - 2026-12-23: product design conversation with Nilo, written up in PRODUCT.md: a word processor for WordPress, as a writing stage before the block editor. Points marked "(proposal)" are not confirmed. Researched the editor of the WordPress.org forums as a possible engine (see PRODUCT.md) and emptied the backlog. Then built and tried a prototype of the editor on the components included in WordPress (branch `experiment/writing-editor`).
