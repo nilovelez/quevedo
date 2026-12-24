@@ -56,6 +56,14 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 2. Activate the plugin through the 'Plugins' screen in WordPress
 3. Go to **Writing** and start writing. The settings are in **Writing > Quevedo Settings**
 
+== Screenshots ==
+
+1. A simple, clean editor with only what you need to write
+2. The sepia theme
+3. The dark theme
+4. The Writing Room, with everything you're working on
+5. When you finish writing, move your post to the block editor
+
 == Changelog ==
 
 = 2.0 =
