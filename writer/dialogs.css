@@ -1,0 +1,119 @@
+/* Small windows to confirm the way out and to take over a text. */
+
+.quevedo-dialog {
+	background: #fff;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+	box-sizing: border-box;
+	color: #1e1e1e;
+	font-size: 14px;
+	max-width: min(440px, calc(100vw - 32px));
+	outline: 0;
+	padding: 24px;
+}
+
+.quevedo-dialog::backdrop {
+	background: rgba(0, 0, 0, 0.35);
+}
+
+.quevedo-dialog h2 {
+	color: inherit;
+	font-size: 18px;
+	line-height: 1.4;
+	margin: 0 0 12px;
+	overflow-wrap: anywhere;
+}
+
+.quevedo-dialog p {
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0 0 12px;
+}
+
+.quevedo-dialog__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: flex-end;
+	margin-top: 20px;
+}
+
+/* The three steps, in the empty room and in "How it works". */
+
+.quevedo-dialog.is-wide {
+	max-width: min(680px, calc(100vw - 32px));
+}
+
+.quevedo-steps__title.quevedo-steps__title {
+	font-size: 22px;
+	text-align: center;
+}
+
+.quevedo-steps__note {
+	font-size: 14px;
+	text-align: center;
+}
+
+.quevedo-steps {
+	counter-reset: step;
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(3, 1fr);
+	list-style: none;
+	margin: 24px 0;
+	padding: 0;
+}
+
+.quevedo-steps__step {
+	margin: 0;
+	text-align: center;
+}
+
+.quevedo-steps__step img {
+	display: block;
+	height: 128px;
+	margin: 0 auto 8px;
+	width: 128px;
+}
+
+.quevedo-steps__step strong {
+	counter-increment: step;
+	display: block;
+	font-size: 16px;
+	margin-bottom: 4px;
+}
+
+.quevedo-steps__step strong::before {
+	content: counter(step) ". ";
+}
+
+.quevedo-steps__step span {
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+	.quevedo-steps {
+		gap: 16px;
+		grid-template-columns: 1fr;
+	}
+
+	.quevedo-steps__step {
+		display: grid;
+		gap: 0 16px;
+		grid-template-columns: 72px 1fr;
+		text-align: left;
+	}
+
+	.quevedo-steps__step img {
+		grid-row: 1 / 3;
+		height: 72px;
+		margin: 0;
+		width: 72px;
+	}
+
+	.quevedo-steps__step strong {
+		align-self: end;
+	}
+}

@@ -1,12 +1,12 @@
 <?php
 /**
  * Plugin Name: Quevedo
- * Description: Quevedo is a set of tools aimed at those authors, writers or bloggers who want to use WordPress for writing. It removes some unnecessary features for single-author sites and improves SEO, but without complications.
- * Version: 1.5
+ * Description: A word processor for WordPress: a simple, distraction-free screen for writing. When your text is finished, it moves to the block editor to be edited and published.
+ * Version: 2.0
  * Author: Nilo Velez
  * Author URI: https://www.nilovelez.com
  * Text Domain: quevedo
- * Requires at least: 5.9
+ * Requires at least: 7.0
  * Requires PHP: 8.2
 
  * License: GPLv2 or later
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin version, used to refresh the cached admin files. Keep it in sync with the header.
  */
-const VERSION = '1.5';
+const VERSION = '2.0';
 
 /**
  * Global settings array for the plugin
@@ -41,17 +41,20 @@ $quevedo_settings = array();
  */
 $quevedo_features_array = array();
 
-/**
- * Global featured image options array for the plugin
- *
- * @var array
- */
-$quevedo_thumbnail_features_array = array();
+// Remember who activated the plugin, to show the welcome. See writer/welcome.php.
+register_activation_hook(
+	__FILE__,
+	function () {
+		if ( get_current_user_id() ) {
+			set_transient( 'quevedo_activated', get_current_user_id(), MINUTE_IN_SECONDS );
+		}
+	}
+);
 
 add_action(
 	'init',
 	function () {
-		global $quevedo_settings, $quevedo_features_array, $quevedo_thumbnail_features_array;
+		global $quevedo_settings, $quevedo_features_array;
 
 		$quevedo_features_array = array(
 			'disable_tags'            => array(
@@ -74,18 +77,10 @@ add_action(
 				'title'       => __( 'Disable attachment pages', 'quevedo' ),
 				'description' => __( 'WordPress can create a page for each uploaded file, which adds a lot of thin content. This feature redirects those pages to the file itself, as WordPress does by default on sites created with version 6.4 or later.', 'quevedo' ),
 			),
-			'simplify_editor_blocks'  => array(
-				'title'       => __( 'Simplify editor blocks', 'quevedo' ),
-				'description' => __( 'When editing a blog post, the available blocks are reduced to: paragraph, heading, list, image, quote, separator, code, preformatted.', 'quevedo' ),
-			),
 		);
 
-		$quevedo_thumbnail_features_array = array(
-			'featured_image_og_meta' => array(
-				'title'       => __( 'Add featured image to post metadata', 'quevedo' ),
-				'description' => __( 'Outputs Open Graph and Twitter image meta tags with the post featured image, or with the default featured image if the post has none.', 'quevedo' ),
-			),
-		);
+		// The writing editor.
+		require plugin_dir_path( __FILE__ ) . 'writer/writer.php';
 
 		if ( is_admin() ) {
 			require plugin_dir_path( __FILE__ ) . 'class-notice.php';
@@ -93,47 +88,26 @@ add_action(
 			add_action(
 				'admin_menu',
 				function () {
-					add_submenu_page(
-						'tools.php',
-						__( 'Quevedo', 'quevedo' ),
-						__( 'Quevedo', 'quevedo' ),
+					global $pagenow;
+					$settings_url = admin_url( 'admin.php?page=quevedo' );
+
+					// The settings were in the Tools menu until version 1.5.
+					if ( 'tools.php' === $pagenow && 'quevedo' === filter_input( INPUT_GET, 'page' ) ) {
+						wp_safe_redirect( $settings_url );
+						exit;
+					}
+
+					$settings_hook = add_submenu_page(
+						'quevedo-writer',
+						__( 'Quevedo Settings', 'quevedo' ),
+						__( 'Quevedo Settings', 'quevedo' ),
 						'manage_options',
 						'quevedo',
 						__NAMESPACE__ . '\submenu_page_callback'
 					);
-				}
-			);
-
-			// Load the settings page styles and scripts, only on that page.
-			add_action(
-				'admin_enqueue_scripts',
-				function ( $hook_suffix ) {
-					if ( 'tools_page_quevedo' !== $hook_suffix ) {
-						return;
+					if ( $settings_hook ) {
+						add_action( 'admin_print_styles-' . $settings_hook, __NAMESPACE__ . '\enqueue_settings_assets' );
 					}
-					wp_enqueue_media();
-					wp_enqueue_style(
-						'quevedo-admin',
-						plugin_dir_url( __FILE__ ) . 'admin/quevedo-admin.css',
-						array(),
-						VERSION
-					);
-					wp_enqueue_script(
-						'quevedo-admin',
-						plugin_dir_url( __FILE__ ) . 'admin/quevedo-admin.js',
-						array( 'jquery', 'media-editor' ),
-						VERSION,
-						true
-					);
-					wp_localize_script(
-						'quevedo-admin',
-						'quevedoAdmin',
-						array(
-							'defaultThumbnail'  => plugin_dir_url( __FILE__ ) . 'img/no-image.svg',
-							'selectImageTitle'  => __( 'Select default image', 'quevedo' ),
-							'selectImageButton' => __( 'Use this image', 'quevedo' ),
-						)
-					);
 				}
 			);
 
@@ -143,7 +117,7 @@ add_action(
 				function ( $plugin_actions, $plugin_file ) {
 					$new_actions = array();
 					if ( basename( __DIR__ ) . '/quevedo.php' === $plugin_file ) {
-						$settings_url               = esc_url( add_query_arg( array( 'page' => 'quevedo' ), admin_url( 'tools.php' ) ) );
+						$settings_url               = esc_url( admin_url( 'admin.php?page=quevedo' ) );
 						$new_actions['sc_settings'] = '<a href="' . $settings_url . '">' . __( 'Settings', 'quevedo' ) . '</a>';
 					}
 					return array_merge( $new_actions, $plugin_actions );
@@ -170,18 +144,15 @@ add_action(
 			if ( $quevedo_can_save && filter_input( INPUT_POST, 'quevedo_thumbnail_saved' ) !== null ) {
 				check_admin_referer( 'quevedo-thumbnail-save' );
 
-				$thumbnail_id       = filter_input(
+				$thumbnail_id = filter_input(
 					INPUT_POST,
 					'quevedo_thumbnail_id',
 					FILTER_VALIDATE_INT
 				);
-				$thumbnail_features = filter_input(
-					INPUT_POST,
-					'thumbnailFeatureEnabled',
-					FILTER_DEFAULT,
-					FILTER_FORCE_ARRAY
-				);
-				save_thumbnail_settings( $thumbnail_id, $thumbnail_features );
+				// Anything that is not a number is ignored, so that it does not remove the image.
+				if ( is_int( $thumbnail_id ) ) {
+					save_thumbnail_settings( $thumbnail_id );
+				}
 			}
 		}
 		read_settings();
@@ -191,10 +162,45 @@ add_action(
 );
 
 /**
+ * Loads the settings page styles and, if it has a default featured image, the
+ * script to change it.
+ */
+function enqueue_settings_assets() {
+	global $quevedo_settings;
+
+	wp_enqueue_style(
+		'quevedo-admin',
+		plugin_dir_url( __FILE__ ) . 'admin/quevedo-admin.css',
+		array(),
+		VERSION
+	);
+	if ( 0 === $quevedo_settings['thumbnail'] ) {
+		return;
+	}
+	wp_enqueue_media();
+	wp_enqueue_script(
+		'quevedo-admin',
+		plugin_dir_url( __FILE__ ) . 'admin/quevedo-admin.js',
+		array( 'jquery', 'media-editor' ),
+		VERSION,
+		true
+	);
+	wp_localize_script(
+		'quevedo-admin',
+		'quevedoAdmin',
+		array(
+			'defaultThumbnail'  => plugin_dir_url( __FILE__ ) . 'img/no-image.svg',
+			'selectImageTitle'  => __( 'Select default image', 'quevedo' ),
+			'selectImageButton' => __( 'Use this image', 'quevedo' ),
+		)
+	);
+}
+
+/**
  * Callback for the add_submenu_page function.
  */
 function submenu_page_callback() {
-	global $quevedo_settings, $quevedo_features_array, $quevedo_thumbnail_features_array;
+	global $quevedo_settings, $quevedo_features_array;
 	read_settings();
 	include plugin_dir_path( __FILE__ ) . 'admin-content.php';
 }
@@ -205,9 +211,8 @@ function submenu_page_callback() {
 function read_settings() {
 	global $quevedo_settings;
 	$quevedo_settings = array(
-		'features'           => get_option( 'quevedo_features', array() ),
-		'thumbnail'          => intval( get_option( 'quevedo_thumbnail', 0 ) ),
-		'thumbnail_features' => get_option( 'quevedo_thumbnail_features', array() ),
+		'features'  => get_option( 'quevedo_features', array() ),
+		'thumbnail' => intval( get_option( 'quevedo_thumbnail', 0 ) ),
 	);
 }
 
@@ -259,81 +264,32 @@ function save_features( $options = array() ) {
 }
 
 /**
- * Saves Quevedo featured image settings to database
+ * Saves the default featured image. This option is deprecated: it can be changed
+ * or removed, but not set on a site that does not have it.
  *
- * @param int   $thumbnail_id       Attachment ID for the default featured image.
- * @param array $thumbnail_features Enabled featured image option slugs.
+ * @param int $thumbnail_id Attachment ID for the default featured image, 0 to remove it.
  */
-function save_thumbnail_settings( $thumbnail_id = 0, $thumbnail_features = array() ) {
-	global $quevedo_settings, $quevedo_thumbnail_features_array;
+function save_thumbnail_settings( $thumbnail_id = 0 ) {
+	global $quevedo_settings;
 	read_settings();
 
-	if ( null === $thumbnail_features ) {
-		$thumbnail_features = array();
-	}
-
-	$thumbnail_id       = intval( $thumbnail_id );
-	$valid_features     = array_keys( $quevedo_thumbnail_features_array );
-	$thumbnail_features = array_values( array_intersect( (array) $thumbnail_features, $valid_features ) );
-
-	if ( count( $thumbnail_features ) > 0 ) {
-		$num_features = count( $thumbnail_features );
-		for ( $i = 0; $i < $num_features; $i++ ) {
-			$thumbnail_features[ $i ] = sanitize_text_field( $thumbnail_features[ $i ] );
-		}
-	}
-
-	$thumbnail_changed = false;
-	$features_changed  = ! is_equal_array( $quevedo_settings['thumbnail_features'], $thumbnail_features );
-
-	if ( 0 !== $thumbnail_id ) {
-		if ( $thumbnail_id !== $quevedo_settings['thumbnail'] ) {
-			$thumbnail_changed = true;
-		}
-	} elseif ( 0 !== $quevedo_settings['thumbnail'] ) {
-		$thumbnail_changed = true;
-	}
-
-	if ( ! $thumbnail_changed && ! $features_changed ) {
+	$thumbnail_id = intval( $thumbnail_id );
+	if ( 0 === $quevedo_settings['thumbnail'] || $thumbnail_id === $quevedo_settings['thumbnail'] ) {
 		save_no_changes_notice();
 		return true;
 	}
 
-	$save_failed = false;
-
-	if ( $thumbnail_changed ) {
-		if ( 0 !== $thumbnail_id ) {
-			if ( ! update_option( 'quevedo_thumbnail', $thumbnail_id ) ) {
-				$save_failed = true;
-			} else {
-				$quevedo_settings['thumbnail'] = $thumbnail_id;
-			}
-		} elseif ( ! delete_option( 'quevedo_thumbnail' ) ) {
-			$save_failed = true;
-		} else {
-			$quevedo_settings['thumbnail'] = 0;
-		}
+	if ( 0 === $thumbnail_id ) {
+		$saved = delete_option( 'quevedo_thumbnail' );
+	} else {
+		$saved = update_option( 'quevedo_thumbnail', $thumbnail_id );
 	}
 
-	if ( $features_changed && ! $save_failed ) {
-		if ( count( $thumbnail_features ) > 0 ) {
-			if ( ! update_option( 'quevedo_thumbnail_features', $thumbnail_features ) ) {
-				$save_failed = true;
-			} else {
-				$quevedo_settings['thumbnail_features'] = $thumbnail_features;
-			}
-		} elseif ( ! delete_option( 'quevedo_thumbnail_features' ) ) {
-			$save_failed = true;
-		} else {
-			$quevedo_settings['thumbnail_features'] = array();
-		}
-	}
-
-	if ( $save_failed ) {
+	if ( ! $saved ) {
 		save_error_notice();
 		return false;
 	}
-
+	$quevedo_settings['thumbnail'] = $thumbnail_id;
 	save_success_notice();
 	return true;
 }

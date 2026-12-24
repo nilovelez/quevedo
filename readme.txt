@@ -1,51 +1,82 @@
-=== Quevedo ===
+=== Quevedo – A classic editor for Gutenberg ===
 Contributors: nilovelez
-Tags: writing, blogging, seo, content
-Requires at least: 5.9
-Tested up to: 7.1
+Tags: writing, editor, classic editor, distraction free, blogging
+Requires at least: 7.0
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.5
+Stable tag: 2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Quevedo is a suite of tools for bloggers and content creators.
+Gutenberg is the editor. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
 
 == Description ==
 
-Quevedo is a set of tools aimed at those authors, writers or bloggers who want to use WordPress for writing. It removes some unnecessary features for single-author sites and improves SEO, but without complications.
+**Quevedo is a word processor for WordPress.** It gives you a screen just for writing, with no panels and no design options. When your text is finished, it moves to the block editor, where it's edited and published like any other post.
 
-WordPress was born as a small blogging tool. Over the years it has grown and now serves for many more things, but deep down there is still a lot of that little blogging tool. Quevedo helps you focus on what matters: writing.
+= How it works =
 
-= WordPress features =
-Some minor tweaks to make WordPress a bit more appealing to bloggers and single-user site owners.
+1. **Write.** Write your text in a simple, clean, distraction-free editor.
+2. **Edit.** Edit the post in the WordPress block editor, with its categories and design.
+3. **Publish.** The post is published from the block editor.
 
-* Disable post tags: Prevents duplicate content by hiding tags and redirecting tag archives to the homepage
-* Disable post formats: Removes clutter from the post editor
-* Disable author archives: Avoids SEO issues for single-author blogs
-* Disable date archives: Redirects year, month and day archive pages to the homepage
-* Disable attachment pages: Prevents thin content by redirecting attachment pages to the file, as WordPress does by default on sites created with version 6.4 or later
-* Simplify editor blocks: When editing a blog post, the available blocks are reduced to: paragraph, heading, list, image, quote, separator, code, preformatted
+= Just what you need to write =
 
-= Featured image =
-Options for featured images on your posts.
+* A full-screen editor that saves as you type, with only the essentials: headings, lists, quotes, code, bold, italics, and links.
+* Three color themes: light, sepia, and dark. Each user can pick their own.
 
-* Default featured image: Fallback image for posts without a featured image set
-* Add featured image to post metadata: Outputs Open Graph and Twitter image meta tags with the post featured image, or with the default featured image if the post has none
+= A place for unfinished work =
 
-= Shortcodes =
-`[year]`
-Returns the current year in four-digit format. Very useful for copyright notices.
+* The Writing Room keeps everything you're working on in one place, separate from your posts.
+* Do some people write and others publish on your site? Writers can mark their work as ready for editing.
 
-`[lipsum words="200"]`
-Returns a paragraph full of "Lorem ipsum" fill text. The optional attribute "words" defines the number of words, default is 200.
+= Why Quevedo? =
+
+Gutenberg is the editor. Quevedo is the writer.
+
+Writing and layout used to be two separate jobs. You wrote in a word processor, and once the text was finished, it was laid out in a different program. WordPress used to work much the same way: you wrote, and your theme took care of the design. With page builders and the block editor, you do both at once, on the same screen.
+
+The block editor is for layout. Quevedo is for writing. The right tool for each job.
+
+= Your work stays yours =
+
+Everything is saved as standard WordPress blocks. If you deactivate Quevedo, your unfinished work is turned into regular drafts.
+
+= What it doesn't do =
+
+Quevedo doesn't replace or disable the block editor. It doesn't open existing posts, either: it's for writing new ones.
+
+= Extras for bloggers =
+
+In the settings, you can turn off features that small blogs rarely need: tags, post formats, author archives, date archives, and attachment pages. There are also two shortcodes: `[year]`, which shows the current year, and `[lipsum]`, which adds filler text.
 
 == Installation ==
 
 1. Upload the plugin files to the /wp-content/plugins/quevedo directory, or install the plugin through the WordPress plugins screen
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Configure each tool using the corresponding link on the Tools > Quevedo side menu
+3. Go to **Writing** and start writing. The settings are in **Writing > Quevedo Settings**
+
+== Screenshots ==
+
+1. A simple, clean editor with only what you need to write
+2. The writing screen with the sepia color theme
+3. The writing screen with the dark color theme
+4. The Writing Room, with everything you're working on
+5. When you finish writing, move your post to the block editor
 
 == Changelog ==
+
+= 2.0 =
+* New: a writing editor, simple and free of distractions, with light, sepia, and dark color themes
+* New: the Writing Room, a list of everything you're working on, separate from your posts
+* New: people who can't publish can mark their work as ready for editing
+* Settings are now in Writing > Quevedo Settings, instead of Tools > Quevedo
+* Removed "Simplify editor blocks": the block editor shows all its blocks again
+* Removed the Open Graph and Twitter image tags. If you were using them, an SEO plugin can add them for you
+* The default featured image will be removed in a future version. It still works on sites that already use it, but it can't be set up on new ones
+* The [year] and [lipsum] shortcodes no longer replace shortcodes with the same name from other plugins
+* Requires WordPress 7.0
+* Tested up to WordPress 7.2
 
 = 1.5 =
 * Fixed lists in the simplified editor: pressing Enter now adds a new list item
@@ -89,3 +120,8 @@ Returns a paragraph full of "Lorem ipsum" fill text. The optional attribute "wor
 
 = 1.0 =
 * First Release
+
+== Upgrade Notice ==
+
+= 2.0 =
+Quevedo is now a word processor for WordPress. This version removes "Simplify editor blocks" and the Open Graph and Twitter image tags.

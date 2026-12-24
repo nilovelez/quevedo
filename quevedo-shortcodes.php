@@ -50,15 +50,20 @@ function quevedo_lipsum_function( $atts ) {
 
 	return $return;
 }
-add_shortcode( 'lipsum', 'quevedo_lipsum_function' );
+// Another plugin may already have a shortcode with the same name.
+if ( ! shortcode_exists( 'lipsum' ) ) {
+	add_shortcode( 'lipsum', 'quevedo_lipsum_function' );
+}
 
 /**
  * Shortcode to return current year in Y format
  * [year]
  */
-add_shortcode(
-	'year',
-	function () {
-		return gmdate( 'Y' );
-	}
-);
+if ( ! shortcode_exists( 'year' ) ) {
+	add_shortcode(
+		'year',
+		function () {
+			return gmdate( 'Y' );
+		}
+	);
+}

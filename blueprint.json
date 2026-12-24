@@ -5,7 +5,7 @@
 		"author": "nilovelez",
 		"description": "Development site for Quevedo. The plugin itself is mounted (Playground) or linked (Studio) from the repository, not installed by this blueprint."
 	},
-	"landingPage": "/wp-admin/tools.php?page=quevedo",
+	"landingPage": "/wp-admin/admin.php?page=quevedo",
 	"preferredVersions": {
 		"php": "8.3",
 		"wp": "latest"

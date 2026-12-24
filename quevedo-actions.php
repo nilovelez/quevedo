@@ -108,32 +108,6 @@ if ( in_array( 'disable_formats', $quevedo_settings['features'], true ) ) {
 	remove_theme_support( 'post-formats' );
 }
 
-// Simplify editor blocks.
-if ( in_array( 'simplify_editor_blocks', $quevedo_settings['features'], true ) ) {
-	add_filter(
-		'allowed_block_types_all',
-		function ( $allowed_block_types, $editor_context ) {
-			// Only apply to posts.
-			if ( isset( $editor_context->post ) && 'post' === $editor_context->post->post_type ) {
-				return array(
-					'core/paragraph',
-					'core/heading',
-					'core/list',
-					'core/list-item',
-					'core/image',
-					'core/quote',
-					'core/separator',
-					'core/code',
-					'core/preformatted',
-				);
-			}
-			return $allowed_block_types;
-		},
-		10,
-		2
-	);
-}
-
 // Disable attachment pages. WordPress then redirects them to the file, as it
 // does by default on sites created with version 6.4 or later.
 if ( in_array( 'redirect_attachments', $quevedo_settings['features'], true ) ) {
@@ -166,56 +140,3 @@ function default_post_thumbnail_id( $thumbnail_id, $post ) {
 	return $thumbnail_id;
 }
 add_filter( 'post_thumbnail_id', __NAMESPACE__ . '\default_post_thumbnail_id', 10, 2 );
-
-/**
- * Returns the attachment ID to use as a post featured image.
- *
- * Priority: post featured image, default featured image, none.
- *
- * @param int $post_id Post ID.
- * @return int Attachment ID or 0.
- */
-function get_post_featured_image_attachment_id( $post_id ) {
-	$post_id = intval( $post_id );
-	if ( 0 === $post_id ) {
-		return 0;
-	}
-
-	$post_thumbnail_id = intval( get_post_meta( $post_id, '_thumbnail_id', true ) );
-	if ( 0 !== $post_thumbnail_id && 'attachment' === get_post_type( $post_thumbnail_id ) ) {
-		return $post_thumbnail_id;
-	}
-
-	$default_thumbnail_id = intval( get_option( 'quevedo_thumbnail', 0 ) );
-	if ( 0 !== $default_thumbnail_id && 'attachment' === get_post_type( $default_thumbnail_id ) ) {
-		return $default_thumbnail_id;
-	}
-
-	return 0;
-}
-
-// Featured image Open Graph and Twitter metadata.
-if ( in_array( 'featured_image_og_meta', $quevedo_settings['thumbnail_features'], true ) ) {
-	add_action(
-		'wp_head',
-		function () {
-			if ( ! is_singular( 'post' ) ) {
-				return;
-			}
-
-			$attachment_id = get_post_featured_image_attachment_id( get_queried_object_id() );
-			if ( 0 === $attachment_id ) {
-				return;
-			}
-
-			$image_url = wp_get_attachment_image_url( $attachment_id, 'full' );
-			if ( ! $image_url ) {
-				return;
-			}
-
-			echo '<meta property="og:image" content="' . esc_url( $image_url ) . '" />' . "\n";
-			echo '<meta name="twitter:image" content="' . esc_url( $image_url ) . '" />' . "\n";
-		},
-		5
-	);
-}
