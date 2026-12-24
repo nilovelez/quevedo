@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Quevedo
- * Description: Quevedo is a set of tools aimed at those authors, writers or bloggers who want to use WordPress for writing. It removes some unnecessary features for single-author sites and improves SEO, but without complications.
+ * Description: A word processor for WordPress: a simple, distraction-free screen for writing. When your text is finished, it moves to the block editor to be edited and published.
  * Version: 2.0
  * Author: Nilo Velez
  * Author URI: https://www.nilovelez.com
