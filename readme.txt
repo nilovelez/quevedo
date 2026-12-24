@@ -54,7 +54,7 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 
 1. Upload the plugin files to the /wp-content/plugins/quevedo directory, or install the plugin through the WordPress plugins screen
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Configure each tool using the corresponding link on the Writing > Quevedo Settings side menu
+3. Go to **Writing** and start writing. The settings are in **Writing > Quevedo Settings**
 
 == Changelog ==
 
