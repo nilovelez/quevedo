@@ -3,9 +3,9 @@
   "title": "Quevedo",
   "description": "A word processor for WordPress: a simple, distraction-free screen for writing, before editing and publishing in the block editor.",
   "status": "active",
-  "status_text": "Version 2.0, which turns Quevedo into a word processor for WordPress, is finished, tested, and on GitHub. Next: publishing it on WordPress.org, where the current version is 1.5.",
-  "last_update": "2026-12-24 17:05:34 +0100",
-  "last_update_unix": 1798128334,
+  "status_text": "Version 2.0 is on WordPress.org: Quevedo is now a word processor for WordPress, a writing stage before the block editor. Next: the Spanish translation, a guide, and a video.",
+  "last_update": "2026-12-24 19:51:40 +0100",
+  "last_update_unix": 1798138300,
   "url": "https://github.com/nilovelez/quevedo",
   "status_url": "https://raw.githubusercontent.com/nilovelez/quevedo/master/guppy/STATUS.md",
   "icon": "https://ps.w.org/quevedo/assets/icon-128x128.png"
