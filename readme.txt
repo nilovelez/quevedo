@@ -58,6 +58,18 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 
 == Changelog ==
 
+= 2.0 =
+* New: a writing editor, simple and free of distractions, with light, sepia, and dark color themes
+* New: the Writing Room, a list of everything you're working on, separate from your posts
+* New: people who can't publish can mark their work as ready for editing
+* Settings are now in Writing > Quevedo Settings, instead of Tools > Quevedo
+* Removed "Simplify editor blocks": the block editor shows all its blocks again
+* Removed the Open Graph and Twitter image tags. If you were using them, an SEO plugin can add them for you
+* The default featured image will be removed in a future version. It still works on sites that already use it, but it can't be set up on new ones
+* The [year] and [lipsum] shortcodes no longer replace shortcodes with the same name from other plugins
+* Requires WordPress 7.0
+* Tested up to WordPress 7.2
+
 = 1.5 =
 * Fixed lists in the simplified editor: pressing Enter now adds a new list item
 * Fixed the Open Graph and Twitter image: the post featured image now takes priority over the default featured image
@@ -100,3 +112,8 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 
 = 1.0 =
 * First Release
+
+== Upgrade Notice ==
+
+= 2.0 =
+Quevedo is now a word processor for WordPress. This version removes "Simplify editor blocks" and the Open Graph and Twitter image tags.
