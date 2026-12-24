@@ -1,11 +1,11 @@
 {
   "id": "nilovelez-quevedo",
   "title": "Quevedo",
-  "description": "WordPress plugin with writing-focused tools: removes features single-author blogs don't need, simplifies the editor and adds Open Graph metadata.",
+  "description": "A word processor for WordPress: a simple, distraction-free screen for writing, before editing and publishing in the block editor.",
   "status": "active",
-  "status_text": "Version 1.5 is on WordPress.org. A remake as a word processor for WordPress has a working prototype with the editor, the writing stage and the list of texts; next, trying it with real writing.",
-  "last_update": "2026-12-23 12:59:52 +0100",
-  "last_update_unix": 1798027192,
+  "status_text": "Version 2.0, which turns Quevedo into a word processor for WordPress, is finished, tested, and on GitHub. Next: publishing it on WordPress.org, where the current version is 1.5.",
+  "last_update": "2026-12-24 17:05:34 +0100",
+  "last_update_unix": 1798128334,
   "url": "https://github.com/nilovelez/quevedo",
   "status_url": "https://raw.githubusercontent.com/nilovelez/quevedo/master/guppy/STATUS.md",
   "icon": "https://ps.w.org/quevedo/assets/icon-128x128.png"

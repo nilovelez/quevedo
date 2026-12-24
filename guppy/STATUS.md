@@ -1,10 +1,10 @@
 # Status
 
-WordPress plugin published on WordPress.org. Version 1.5 is published on WordPress.org (SVN r3753561) and on GitHub (tag v1.5): fixes from the code analysis, security, accessibility, PHP 8.2, and translations only from translate.wordpress.org. The code passes WPCS and Plugin Check with no errors.
+WordPress plugin published on WordPress.org. Version 1.5 is the one published there (SVN r3753561). Version 2.0 is finished, tested, and on GitHub (tag v2.0): Quevedo is now a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
 
-In progress: a remake of the plugin as a word processor for WordPress. The design is in `PRODUCT.md` and there is a prototype in the `development` branch: the editor and the writing stage with its list of texts, tried by Nilo with a good result. No blockers. Next: write a real post with it; then the ready mark for users who cannot publish.
+No blockers. Next: publish 2.0 on WordPress.org, with Nilo's confirmation, including the new icons and the five screenshots in `assets/`. After that: a guide and a video (`TEXTS.md`), revisions from Quevedo, and a role that only sees Quevedo.
 
-Branches: work happens in `development`. `master` keeps the published version (1.5) and this status until the remake is usable and tested.
+Branches: work happens in `development`. `master` keeps the stable version.
 
 ## Machine
 
@@ -30,6 +30,7 @@ Version 1.5 was published on 2026-10-18 by Claude, step by step with Nilo's conf
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-24: version 2.0 finished and merged into master (tag v2.0). Since the prototype: onboarding, editor settings per user, locks and version conflicts, the ready mark for users who cannot publish, the Writing Room as a native WordPress table, the code element, and clean pasting. New readme, GitHub README, CHANGELOG.md, and screenshots. Tests pass in Chrome, Firefox, and WebKit; updating from 1.5 keeps the settings; Plugin Check has no errors, only two accepted warnings about the plugin name.
 - 2026-12-23: `development` branch created with the prototype, replacing `experiment/writing-editor`. Added the quill icon, access to the list from the mobile admin bar, the back arrow, and clearer saving messages.
 - 2026-12-23: writing stage added to the prototype: custom post status, list of texts, confirmation to move to the block editor, and conversion to drafts on deactivation. Decisions in PRODUCT.md.
 - 2026-12-23: product design conversation with Nilo, written up in PRODUCT.md: a word processor for WordPress, as a writing stage before the block editor. Points marked "(proposal)" are not confirmed. Researched the editor of the WordPress.org forums as a possible engine (see PRODUCT.md) and emptied the backlog. Then built and tried a prototype of the editor on the components included in WordPress (branch `experiment/writing-editor`).
