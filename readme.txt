@@ -59,8 +59,8 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 == Screenshots ==
 
 1. A simple, clean editor with only what you need to write
-2. The sepia theme
-3. The dark theme
+2. The writing screen with the sepia color theme
+3. The writing screen with the dark color theme
 4. The Writing Room, with everything you're working on
 5. When you finish writing, move your post to the block editor
 
