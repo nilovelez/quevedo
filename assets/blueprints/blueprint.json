@@ -1,0 +1,29 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Quevedo preview",
+		"author": "nilovelez",
+		"description": "Live preview for the plugin directory: the empty Writing Room, which explains how Quevedo works."
+	},
+	"landingPage": "/wp-admin/admin.php?page=quevedo-writer",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "quevedo"
+			},
+			"options": {
+				"activate": true
+			}
+		}
+	]
+}
