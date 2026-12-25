@@ -14,47 +14,47 @@ The words to use, the argument and the title are explained in [PRODUCT.md](PRODU
 **Short description**
 
 - Gutenberg is the editor. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
-- Gutenberg es el editor. Quevedo es el escritor. Escribe sin distracciones y deja el resto para el editor de bloques.
+- Gutenberg es el editor. Quevedo es el escritor. Escribe sin distracciones y deja el resto en manos del editor de bloques.
 
-**Long description for the plugin directory, in Spanish.** The English one is in `readme.txt`. It says the same, but it is not a literal translation.
+**Long description for the plugin directory, in Spanish.** The English one is in `readme.txt`. This is the translation by Nilo published on translate.wordpress.org.
 
-> **Quevedo es un procesador de textos para WordPress.** Añade una pantalla solo para escribir, sin paneles ni opciones de diseño. Cuando el texto está terminado, pasa al editor de bloques, donde se edita y se publica como cualquier entrada.
+> **Quevedo es un procesador de textos para WordPress.** Te ofrece una pantalla solo para escribir, sin paneles ni opciones de diseño. Cuando tu texto está terminado, pasa al editor de bloques, donde se edita y se publica como cualquier otra entrada.
 >
 > **Cómo funciona**
 >
-> 1. **Escribe.** Escribes el texto en un editor sencillo, claro y sin distracciones.
-> 2. **Edita.** Editas la entrada en el editor de bloques de WordPress, con sus categorías y su diseño.
-> 3. **Publica.** La entrada se publica desde el editor de bloques.
+> 1. **Escribir.** Escribe tu texto en un editor sencillo, limpio y sin distracciones.
+> 2. **Editar.** Edita la entrada en el editor de bloques de WordPress, con sus categorías y su diseño.
+> 3. **Publicar.** La entrada se publica desde el editor de bloques.
 >
-> **Para escribir**
+> **Solo lo que necesitas para escribir**
 >
-> * Un editor a pantalla completa que guarda solo, con lo justo: títulos, listas, citas, código, negrita, cursiva y enlaces.
-> * Tres temas de color: claro, sepia y oscuro. Cada usuario tiene el suyo.
+> * Un editor a pantalla completa que guarda mientras escribes, solo con lo esencial: encabezados, listas, citas, código, negrita, cursiva y enlaces.
+> * Tres temas de color: claro, sepia y oscuro. Cada usuario puede elegir el suyo.
 >
-> **Para organizarte**
+> **Un lugar para el trabajo sin terminar**
 >
-> * La sala de escritura reúne los textos que estás escribiendo, separados de tus entradas.
-> * Si en tu web escriben unas personas y publican otras, quien escribe marca el texto como listo para editar.
+> * La sala de escritura reúne en un solo lugar todo lo que estás escribiendo, separado de tus entradas.
+> * ¿Hay personas que escriben y otras que publican en tu sitio? Quienes escriben pueden marcar su trabajo como listo para editar.
 >
 > **¿Por qué Quevedo?**
 >
 > Gutenberg es el editor. Quevedo es el escritor.
 >
-> Antes, escribir y maquetar eran dos trabajos distintos. Escribías en un procesador de textos y, cuando el texto estaba terminado, se maquetaba en otro programa. En WordPress pasaba algo parecido: tú escribías y del diseño se ocupaba el tema. Con los maquetadores visuales y el editor de bloques, las dos cosas se hacen a la vez y en la misma pantalla.
+> Escribir y maquetar solían ser dos trabajos distintos. Escribías en un procesador de textos y, una vez terminado el texto, se maquetaba en otro programa. WordPress funcionaba más o menos igual: tú escribías y tu tema se ocupaba del diseño. Con los maquetadores de páginas y el editor de bloques, haces las dos cosas a la vez, en la misma pantalla.
 >
-> El editor de bloques sirve para maquetar. Quevedo sirve para escribir. Cada cosa en su sitio.
+> El editor de bloques sirve para maquetar. Quevedo es para escribir. La herramienta adecuada para cada tarea.
 >
-> **Tus textos son tuyos**
+> **Tu trabajo sigue siendo tuyo**
 >
-> Se guardan como bloques normales de WordPress. Si desactivas Quevedo, los que tengas a medias pasan a borradores.
+> Todo se guarda como bloques estándar de WordPress. Si desactivas Quevedo, tu trabajo sin terminar se convierte en borradores normales.
 >
-> **Qué no hace**
+> **Lo que no hace**
 >
-> No sustituye al editor de bloques ni lo desactiva. Tampoco abre entradas que ya existen: es para escribir textos nuevos.
+> Quevedo no sustituye ni desactiva el editor de bloques. Tampoco abre las entradas existentes: está pensado para escribir nuevas.
 >
-> **Y además, para blogs**
+> **Extras para blogueros**
 >
-> En los ajustes puedes desactivar lo que un blog pequeño no suele necesitar: etiquetas, formatos de entrada, archivos de autor, archivos de fecha y páginas de adjuntos. También hay dos shortcodes: `[year]`, con el año actual, y `[lipsum]`, con texto de relleno.
+> En los ajustes, puedes desactivar funciones que los blogs pequeños rara vez necesitan: etiquetas, formatos de entrada, archivos de autor, archivos por fecha y páginas de adjuntos. También hay dos shortcodes: `[year]`, que muestra el año actual, y `[lipsum]`, que añade texto de relleno.
 
 ## Loose lines
 
