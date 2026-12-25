@@ -61,6 +61,18 @@ add_action(
 	}
 );
 
+// The editor that is closing, or one left open in another tab, may still ask for
+// the lock after the text is marked. Nobody writes in a text that is ready, so it
+// cannot be locked.
+add_filter(
+	'update_post_metadata',
+	function ( $check, $post_id, $meta_key ) {
+		return '_edit_lock' === $meta_key && '' !== get_ready_date( $post_id ) ? false : $check;
+	},
+	10,
+	3
+);
+
 add_action(
 	'admin_post_quevedo_resume',
 	function () {
