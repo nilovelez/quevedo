@@ -76,9 +76,6 @@ It should be completely obvious to use, like a word processor from the nineties.
 - Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme. Each user's choice is kept in their profile, in a single user meta for all the editor settings (`quevedo_editor_settings`), so it is the same on any computer. There is no settings screen for it.
 - It saves on its own, and there is no save button, because it would suggest that anything not saved by hand is lost. The status text is in the bottom left corner, out of the way: an empty text says "Saves automatically as you write", and a saved one "✓ Saved". Cmd+S or Ctrl+S saves right away.
 - It has to work well on phones, with the toolbar and the status always visible above the on-screen keyboard.
-
-Details **(proposal)**:
-
 - Markdown shortcuts (`##`, `-`, `>`, `1.`) also work for those who know them, but nobody needs them.
 - Code is part of the text: whoever writes a tutorial needs the example in its place. It is the code block of WordPress (`core/code`), with plain text only. No syntax colors or languages, which belong to the layout stage, and no code inside a sentence.
 - No separator or tables.

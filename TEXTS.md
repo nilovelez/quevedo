@@ -96,4 +96,4 @@ Nilo likes it as a base. It tells the philosophy before getting to the point, so
 ## To write
 
 - **Script for the video or the reel**, from the story.
-- **New README and guide.**
+- **Guide.** It has to include the Markdown shortcuts (`##`, `-`, `>`, `1.`).
