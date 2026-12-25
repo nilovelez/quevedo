@@ -4,7 +4,11 @@ WordPress plugin published on WordPress.org. Version 2.0 is published there (SVN
 
 Active: WordPress.org distributes 2.0, and Nilo has translated the plugin and its readme into Spanish on translate.wordpress.org.
 
-Next: a blueprint for the live preview (WordPress Playground) in the plugin directory. Later: a guide and a video (`TEXTS.md`), revisions from Quevedo, and a role that only sees Quevedo.
+The live preview (WordPress Playground) is public in the plugin directory; its blueprint is `assets/blueprints/blueprint.json`.
+
+Current work: version 2.1, finished and documented in `development`, not published. It adds the Writer role, opens the post settings after moving to editing, and fixes two bugs of 2.0: the writing screen always in English, and texts marked as ready that stayed locked. Do not merge `development` into `master` until Nilo confirms the release.
+
+Next: publish 2.1 (version number, merge, tag, SVN). Later: a guide and a video (`TEXTS.md`), revisions from Quevedo, and removing the default featured image.
 
 Branches: work happens in `development`. `master` keeps the stable version.
 
@@ -32,6 +36,7 @@ Version 2.0 was published on 2026-12-24: Claude prepared the working copy and Ni
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-25: live preview published in the plugin directory. Version 2.1 programmed, tested in Chrome, Firefox, and WebKit, and documented in `development`, and tried by Nilo.
 - 2026-12-25: Nilo translated 2.0 into Spanish, plugin and readme. Reviewed the published PO files and updated the Spanish texts in TEXTS.md to match. Status changed to active.
 - 2026-12-25: checked that WordPress.org distributes 2.0: the update API offers it to sites with 1.5 and the download zip contains it. The Spanish translation is still missing.
 - 2026-12-24: session closed, waiting for the 2.0 package and its strings on WordPress.org. Translated the 30 pending readme strings from 1.5 into Spanish, for Nilo to import. The Playground site is stopped; its data is kept in scratch.
