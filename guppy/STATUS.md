@@ -4,7 +4,7 @@ WordPress plugin published on WordPress.org. Version 2.0 is published there (SVN
 
 Active: WordPress.org distributes 2.0, and Nilo has translated the plugin and its readme into Spanish on translate.wordpress.org.
 
-Next: a guide and a video (`TEXTS.md`). Later: revisions from Quevedo, and a role that only sees Quevedo.
+Next: a blueprint for the live preview (WordPress Playground) in the plugin directory. Later: a guide and a video (`TEXTS.md`), revisions from Quevedo, and a role that only sees Quevedo.
 
 Branches: work happens in `development`. `master` keeps the stable version.
 
