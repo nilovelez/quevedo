@@ -143,8 +143,26 @@ add_action(
 				wp_die( esc_html( $result->get_error_message() ) );
 			}
 		}
-		wp_safe_redirect( admin_url( 'post.php?action=edit&post=' . $post_id ) );
+		wp_safe_redirect( admin_url( 'post.php?action=edit&post=' . $post_id . '&quevedo-moved=1' ) );
 		exit;
+	}
+);
+
+// The block editor opens with the settings of the post.
+add_action(
+	'enqueue_block_editor_assets',
+	function () {
+		global $pagenow;
+		if ( 'post.php' !== $pagenow || null === filter_input( INPUT_GET, 'quevedo-moved' ) ) {
+			return;
+		}
+		wp_enqueue_script(
+			'quevedo-post-settings',
+			plugin_dir_url( __FILE__ ) . 'post-settings.js',
+			array( 'wp-data', 'wp-dom-ready', 'wp-edit-post', 'wp-preferences' ),
+			filemtime( __DIR__ . '/post-settings.js' ),
+			true
+		);
 	}
 );
 
