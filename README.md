@@ -1,4 +1,4 @@
-![Banner Quevedo](assets/banner-1544x500.jpg)
+<picture><img src="assets/banner-1544x500.jpg" alt="Banner Quevedo"></picture>
 
 # Quevedo
 
@@ -8,7 +8,7 @@ Version 2.0
 
 ## How it works
 
-| <img src="img/write.png" alt="" width="128"> | <img src="img/edit.png" alt="" width="128"> | <img src="img/publish.png" alt="" width="128"> |
+| <picture><img src="img/write.png" alt="" width="128"></picture> | <picture><img src="img/edit.png" alt="" width="128"></picture> | <picture><img src="img/publish.png" alt="" width="128"></picture> |
 | :---: | :---: | :---: |
 | **1. Write** | **2. Edit** | **3. Publish** |
 | Write your text in a simple, clean, distraction-free editor. | Edit the post in the WordPress block editor, with its categories and design. | The post is published from the block editor. |
