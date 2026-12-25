@@ -22,6 +22,7 @@ Version 2.0
 
 - The Writing Room keeps everything you're working on in one place, separate from your posts.
 - Do some people write and others publish on your site? Writers can mark their work as ready for editing.
+- The Writer role is for people who only write: when they log in, they see the Writing Room and nothing else to distract them.
 
 ## Why Quevedo?
 
