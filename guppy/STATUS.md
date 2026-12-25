@@ -2,7 +2,7 @@
 
 WordPress plugin published on WordPress.org. Version 2.0 is published there (SVN r3890386) and on GitHub (tag v2.0): Quevedo is now a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
 
-Blocked: waiting for WordPress.org to release the 2.0 package and load the new strings to translate. The directory holds new versions for 6 hours, for security review; 2.0 was committed on 2026-12-24 at 19:50 +0100. Work stops here until then.
+Blocked: waiting for the Spanish translation of 2.0 on WordPress.org. The directory has distributed 2.0 since at least 2026-12-25 09:36 +0100, as a download and as an update for sites with 1.5; the es_ES language pack it serves is still the one for 1.5.
 
 Next: translate the new strings into Spanish. Later: a guide and a video (`TEXTS.md`), revisions from Quevedo, and a role that only sees Quevedo.
 
@@ -32,6 +32,7 @@ Version 2.0 was published on 2026-12-24: Claude prepared the working copy and Ni
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-25: checked that WordPress.org distributes 2.0: the update API offers it to sites with 1.5 and the download zip contains it. The Spanish translation is still missing.
 - 2026-12-24: session closed, waiting for the 2.0 package and its strings on WordPress.org. Translated the 30 pending readme strings from 1.5 into Spanish, for Nilo to import. The Playground site is stopped; its data is kept in scratch.
 - 2026-12-24: version 2.0 finished and merged into master (tag v2.0) and published on WordPress.org (SVN r3890386); the download zip is identical to `git archive v2.0`. Since the prototype: onboarding, editor settings per user, locks and version conflicts, the ready mark for users who cannot publish, the Writing Room as a native WordPress table, the code element, and clean pasting. New readme, GitHub README, CHANGELOG.md, and screenshots. Tests pass in Chrome, Firefox, and WebKit; updating from 1.5 keeps the settings; Plugin Check has no errors, only two accepted warnings about the plugin name.
 - 2026-12-23: `development` branch created with the prototype, replacing `experiment/writing-editor`. Added the quill icon, access to the list from the mobile admin bar, the back arrow, and clearer saving messages.
