@@ -4,7 +4,7 @@ Tags: writing, editor, classic editor, distraction free, blogging
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.0
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ Gutenberg is the editor. Quevedo is the writer. Write without distractions and l
 
 * The Writing Room keeps everything you're working on in one place, separate from your posts.
 * Do some people write and others publish on your site? Writers can mark their work as ready for editing.
+* The Writer role is for people who only write: when they log in, they see the Writing Room and nothing else to distract them.
 
 = Why Quevedo? =
 
@@ -65,6 +66,12 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 5. When you finish writing, move your post to the block editor
 
 == Changelog ==
+
+= 2.1 =
+* New: the Writer role, for people who only write. They only see the Writing Room and their profile, and can't publish
+* The block editor now opens with the post settings visible when you move your work to editing
+* Fixed the writing screen, which was always shown in English
+* Fixed work marked as ready for editing, which could stay locked for a couple of minutes
 
 = 2.0 =
 * New: a writing editor, simple and free of distractions, with light, sepia, and dark color themes

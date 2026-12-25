@@ -2,7 +2,7 @@
 
 # Quevedo
 
-Version 2.0
+Version 2.1
 
 **Quevedo is a word processor for WordPress.** It gives you a screen just for writing, with no panels and no design options. When your text is finished, it moves to the block editor, where it's edited and published like any other post.
 
@@ -22,6 +22,7 @@ Version 2.0
 
 - The Writing Room keeps everything you're working on in one place, separate from your posts.
 - Do some people write and others publish on your site? Writers can mark their work as ready for editing.
+- The Writer role is for people who only write: when they log in, they see the Writing Room and nothing else to distract them.
 
 ## Why Quevedo?
 
@@ -84,7 +85,7 @@ composer fix     # fix what can be fixed automatically
 The release zip is built with `git archive` from the repository root:
 
 ```sh
-git archive --format=zip --prefix=quevedo/ -o quevedo-2.0.zip HEAD
+git archive --format=zip --prefix=quevedo/ -o quevedo-2.1.zip HEAD
 ```
 
 - `--prefix` puts the files inside a `quevedo/` folder, as WordPress expects when uploading a plugin zip. The zip file name includes the version, but the folder inside does not.

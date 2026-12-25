@@ -2,7 +2,7 @@
 
 Where Quevedo could go after 1.5. This is a design document, not a development plan: it records the concept, what is settled, and what is still open. There is a prototype of the editor (see [The prototype](#the-prototype)); nothing else is implemented or scheduled.
 
-Started on 2026-12-23 from a conversation between Nilo and Claude. Items marked **(proposal)** came up in that conversation but Nilo has not confirmed them.
+Started on 2026-12-23 from a conversation between Nilo and Claude.
 
 ## The idea
 
@@ -56,11 +56,10 @@ Rules:
 - **A text is in one place or the other, never in both.** In Quevedo while it is being written, in Posts from then on. Drafts that already exist stay in Posts.
 - **The result is a normal post.** Texts are saved as standard WordPress blocks. If the plugin is removed, the content stays intact.
 
-Details **(proposal)**:
+Details:
 
-- The block editor opens with the post settings sidebar visible, because that is where the excerpt, categories and featured image are.
+- The block editor opens with the post settings sidebar visible, because that is where the excerpt, categories and featured image are. It only happens when a text arrives from Quevedo, and not on small screens or in distraction-free mode, where the sidebar would cover the text.
 - Leaving the writing stage saves a revision, so a clean copy of the text is kept.
-- When opening a text, Quevedo checks that it only has elements it knows, because other plugins or the mobile app could have changed it. If not, it says so and leaves the content alone.
 
 ## The editor
 
@@ -76,9 +75,6 @@ It should be completely obvious to use, like a word processor from the nineties.
 - Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme. Each user's choice is kept in their profile, in a single user meta for all the editor settings (`quevedo_editor_settings`), so it is the same on any computer. There is no settings screen for it.
 - It saves on its own, and there is no save button, because it would suggest that anything not saved by hand is lost. The status text is in the bottom left corner, out of the way: an empty text says "Saves automatically as you write", and a saved one "✓ Saved". Cmd+S or Ctrl+S saves right away.
 - It has to work well on phones, with the toolbar and the status always visible above the on-screen keyboard.
-
-Details **(proposal)**:
-
 - Markdown shortcuts (`##`, `-`, `>`, `1.`) also work for those who know them, but nobody needs them.
 - Code is part of the text: whoever writes a tutorial needs the example in its place. It is the code block of WordPress (`core/code`), with plain text only. No syntax colors or languages, which belong to the layout stage, and no code inside a sentence.
 - No separator or tables.
@@ -96,7 +92,7 @@ Details **(proposal)**:
 - The lock does not tell apart the devices of the same person. An editor left open loads the latest version by itself if the text changes somewhere else, and if there are changes in both places it asks which one to keep. The other one is kept in the revisions.
 - Only one person writes in a text at a time, using the post lock of WordPress. Opening, reviewing or trashing a text that somebody else has open says who it is, and offers to cancel or take over. There is no preview, unlike in WordPress. Whoever loses the text sees it on the screen, and any change not yet saved is kept as a revision.
 
-Details **(proposal)**:
+Details:
 
 - A new text opens with the cursor in the body. The title is optional until the text leaves Quevedo.
 
@@ -151,13 +147,14 @@ The direction is a full remake: general settings that make sense for writers, pl
 | Featured image in Open Graph and Twitter metadata | Done in `development`. Remove, for the same reason: it is a job for an SEO plugin |
 | `[year]` and `[lipsum]` shortcodes | Keep them working, because sites use them, but only if no other plugin has declared them. They are not part of writing, so they are not offered in the editor or listed in the settings, only mentioned in the readme |
 
-## Later: writing for others
+## Writing for others
 
-Not part of the first version, but the design should not get in its way.
+Added in 2.1: a user role, "Writer" (`quevedo_writer`), for people who only write.
 
-- A writer role that only sees Quevedo: no dashboard, no other menus.
-- It cannot publish. It marks the text as ready for editing, and someone with more responsibility lays it out and publishes it.
-- The core Contributor role is close to this: it can write and submit for review, but not publish or upload files.
+- It can do the same as the Contributor role of WordPress (`read`, `edit_posts` and `delete_posts`): write, but not publish or upload files. It marks the text as ready for editing, and someone with more responsibility lays it out and publishes it.
+- It only sees the Writing Room, the editor and its own profile. Any other screen goes to the Writing Room, also after logging in, and the menus and links to other screens are hidden. The exception is the Customizer: whoever types its address sees the usual WordPress notice about permissions.
+- This only hides screens; what the role can do depends on its permissions. A user who also has another role that can publish sees the whole admin.
+- The role is created when the plugin runs, so sites that update also get it. It stays when the plugin is deactivated. Deleting the plugin removes it, and its users become contributors.
 - The benefit is that the text never leaves WordPress, instead of being drafted in Google Docs and copied over.
 - Comments are the gap: Google Docs lets a reviewer comment on a sentence, and Quevedo would need some answer to that.
 
@@ -191,6 +188,7 @@ For people who cannot publish. The text stays in the writing stage, with the sam
 How it works:
 
 - A text that is ready is not open for writing: opening it asks first, and "Keep writing" removes the mark. Both the writer and whoever can publish can do it, so this is also how a text is sent back.
+- A text that is ready cannot be locked. Marking it releases it, and an editor that is closing or open in another tab cannot lock it again, so whoever edits it can take it right away.
 - People who can publish see the number of texts that are ready in the menu. The list has a filter for them, those that have waited longest first.
 - Once the text has moved to editing it does not come back, as always.
 - There are no notices by email and no comments for the writer.
@@ -208,7 +206,7 @@ The way to go is to build the editor on the components included in WordPress. Th
 
 ## The prototype
 
-In the `development` branch, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It has the ready mark for users who cannot publish. It does not have the writer role.
+In the `development` branch, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It has the ready mark for users who cannot publish, and the writer role.
 
 Nilo tried the editor on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
 

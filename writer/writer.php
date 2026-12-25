@@ -19,6 +19,7 @@ require __DIR__ . '/ready.php';
 require __DIR__ . '/version.php';
 require __DIR__ . '/welcome.php';
 require __DIR__ . '/editor-settings.php';
+require __DIR__ . '/role.php';
 
 add_action(
 	'admin_menu',
@@ -178,6 +179,7 @@ add_action(
 			filemtime( __DIR__ . '/writer.js' ),
 			true
 		);
+		wp_set_script_translations( 'quevedo-writer', 'quevedo' );
 		wp_localize_script(
 			'quevedo-writer',
 			'quevedoWriter',
