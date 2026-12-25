@@ -1,14 +1,12 @@
 # Status
 
-WordPress plugin published on WordPress.org. Version 2.0 is published there (SVN r3890386) and on GitHub (tag v2.0): Quevedo is now a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
+WordPress plugin published on WordPress.org. Version 2.1 is published there (SVN r3892189) and on GitHub (tag v2.1): Quevedo is a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
 
-Active: WordPress.org distributes 2.0, and Nilo has translated the plugin and its readme into Spanish on translate.wordpress.org.
+Version 2.1 adds the Writer role, opens the post settings after moving to editing, and fixes two bugs of 2.0: the writing screen always in English, and texts marked as ready that stayed locked. WordPress.org holds new versions for about 6 hours before offering them to sites. Nilo translated 2.0 into Spanish on translate.wordpress.org; 2.1 adds a few strings.
 
 The live preview (WordPress Playground) is public in the plugin directory; its blueprint is `assets/blueprints/blueprint.json`.
 
-Current work: version 2.1, finished and documented in `development`, not published. It adds the Writer role, opens the post settings after moving to editing, and fixes two bugs of 2.0: the writing screen always in English, and texts marked as ready that stayed locked. Do not merge `development` into `master` until Nilo confirms the release.
-
-Next: publish 2.1 (version number, merge, tag, SVN). Later: a guide and a video (`TEXTS.md`), revisions from Quevedo, and removing the default featured image.
+Next: a guide and a video (`TEXTS.md`). Later: revisions from Quevedo, and removing the default featured image.
 
 Branches: work happens in `development`. `master` keeps the stable version.
 
@@ -18,9 +16,9 @@ The project lives on bender (Mac mini M1, macOS). Repo at `~/repos/quevedo` (`~/
 
 ## Publishing to WordPress.org (SVN)
 
-Version 2.0 was published on 2026-12-24: Claude prepared the working copy and Nilo ran the commit. How it is done, for the next release:
+Version 2.1 was published on 2026-12-25: Claude prepared the working copy and Nilo ran the commit. How it is done, for the next release:
 
-- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matches `git archive v2.0`.
+- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matches `git archive v2.1`.
 - The command-line client is Homebrew's `svn`. The WordPress.org credentials of `nilovelez` may not be stored on bender: `svn auth` shows the user name even when there is no password, and a commit with `--non-interactive` then fails with E215004. In that case Nilo runs `svn commit` in the Terminal and enters the SVN password there, never in the chat.
 - Steps: replace the contents of `trunk/` (keeping `.svn`) with `git archive --format=zip v<version>`; `svn add` the new files and `svn rm` the missing ones; `svn cp trunk tags/<version>`; compare the root `assets/` with the repo's by hash; commit trunk and tag together with the message "Release version <version>.".
 - Afterwards: wait for the plugin API to report the new version, download the zip from wordpress.org, compare it with `git archive`, and check the plugin page.
@@ -36,6 +34,7 @@ Version 2.0 was published on 2026-12-24: Claude prepared the working copy and Ni
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-25: version 2.1 merged into master (tag v2.1) and published on WordPress.org (SVN r3892189). Updating from 2.0 tested on WordPress 7.0, 7.2 and multisite; Plugin Check only gives the two accepted warnings about the name.
 - 2026-12-25: live preview published in the plugin directory. Version 2.1 programmed, tested in Chrome, Firefox, and WebKit, and documented in `development`, and tried by Nilo.
 - 2026-12-25: Nilo translated 2.0 into Spanish, plugin and readme. Reviewed the published PO files and updated the Spanish texts in TEXTS.md to match. Status changed to active.
 - 2026-12-25: checked that WordPress.org distributes 2.0: the update API offers it to sites with 1.5 and the download zip contains it. The Spanish translation is still missing.
