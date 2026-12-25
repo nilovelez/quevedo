@@ -1,0 +1,33 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Quevedo preview",
+		"author": "nilovelez",
+		"description": "Live preview for the plugin directory: the Writing Room with three sample items."
+	},
+	"landingPage": "/wp-admin/admin.php?page=quevedo-writer",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "login",
+			"username": "admin"
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "quevedo"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire '/wordpress/wp-load.php';\n\n$emma = wp_insert_user(\n\tarray(\n\t\t'user_login'   => 'emma',\n\t\t'user_pass'    => wp_generate_password(),\n\t\t'user_email'   => 'emma@example.com',\n\t\t'display_name' => 'Emma Clarke',\n\t\t'role'         => 'contributor',\n\t)\n);\n\n$lisbon = <<<'HTML'\n<!-- wp:paragraph -->\n<p>It rained every day of the week I spent in Lisbon, and I would not change a single one of them. The city slows down when it rains: the trams come late, the cafés fill up, and <strong>nobody is in a hurry</strong> to give the table back.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Start with the trams</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Everyone tells you to take the 28. They are right, but go early, before nine, when it still belongs to the people who use it to get to work.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>If you want to know a city, take the bus to the last stop.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->\n\n<!-- wp:paragraph -->\n<p>Three things I was glad to have in my bag:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li>Shoes that don't slip on wet tiles</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A notebook, for the hours in the cafés</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>A very small umbrella</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\nHTML;\n\n$trains = <<<'HTML'\n<!-- wp:paragraph -->\n<p>I fell asleep in one country and woke up in another, with the coffee already on its way. Night trains are slow, a little noisy, and the best way I know to arrive anywhere.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Before you book</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Choose the lower bunk if</p>\n<!-- /wp:paragraph -->\nHTML;\n\n$porto = <<<'HTML'\n<!-- wp:paragraph -->\n<p>The best breakfast in Porto has no sign on the door. You find it by following the people who come out with a paper bag in their hands and sugar on their coats.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Order at the counter, eat standing up, and ask for whatever has just come out of the oven. By ten o'clock, there is nothing left.</p>\n<!-- /wp:paragraph -->\nHTML;\n\n$items = array(\n\tarray( 'A rainy week in Lisbon', 1, $lisbon, 10 * MINUTE_IN_SECONDS, false ),\n\tarray( 'Night trains are back', 1, $trains, 3 * HOUR_IN_SECONDS, false ),\n\tarray( 'The best breakfast in Porto', $emma, $porto, 2 * DAY_IN_SECONDS, true ),\n);\n\nforeach ( $items as $item ) {\n\t$date    = gmdate( 'Y-m-d H:i:s', time() - $item[3] );\n\t$post_id = wp_insert_post(\n\t\twp_slash(\n\t\t\tarray(\n\t\t\t\t'post_title'    => $item[0],\n\t\t\t\t'post_author'   => $item[1],\n\t\t\t\t'post_content'  => $item[2],\n\t\t\t\t'post_status'   => 'quevedo-writing',\n\t\t\t\t'post_date'     => $date,\n\t\t\t\t'post_date_gmt' => $date,\n\t\t\t)\n\t\t)\n\t);\n\tif ( $item[4] ) {\n\t\tupdate_post_meta( $post_id, '_quevedo_ready', $date );\n\t}\n}\n"
+		}
+	]
+}
