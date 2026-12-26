@@ -71,7 +71,6 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 * New: a guide to writing with Quevedo, in Writing > Guide
 * New: Markdown shortcuts for bold and italic, with asterisks around the words
 * "How it works" now goes to the guide
-* New pictures for the three steps: write, edit, and publish
 * Fixed a keyboard shortcut that added level 1 headings
 
 = 2.1 =
