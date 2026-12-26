@@ -104,6 +104,7 @@ The page Writing > Guide of the plugin (`writer/guide.php`). Spanish draft, for 
 | English | Spanish |
 | --- | --- |
 | Guide | Guía |
+| Read the guide | Leer la guía |
 | What you get | Qué consigues |
 | Click “Write”, in the menu or at the top of the screen, and start typing. The title can wait. | Haz clic en «Escribir», en el menú o en la parte superior de la pantalla, y empieza. El título puede esperar. |
 | Your work is saved as you type. You’ll see “Saved” at the top when everything is safe. | Lo que escribes se guarda solo. Cuando todo está a salvo, arriba pone «Guardado». |

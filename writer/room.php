@@ -366,7 +366,10 @@ function print_room() {
 		<?php if ( $is_empty ) : ?>
 			<div class="quevedo-room__welcome">
 				<?php print_welcome(); ?>
-				<p><a class="button button-primary button-hero" href="<?php echo esc_url( get_writer_url() ); ?>"><?php esc_html_e( 'Start writing', 'quevedo' ); ?></a></p>
+				<p>
+					<a class="button button-primary button-hero" href="<?php echo esc_url( get_writer_url() ); ?>"><?php esc_html_e( 'Start writing', 'quevedo' ); ?></a>
+					<a class="button button-hero" href="<?php echo esc_url( admin_url( 'admin.php?page=quevedo-guide' ) ); ?>"><?php esc_html_e( 'Read the guide', 'quevedo' ); ?></a>
+				</p>
 			</div>
 		<?php else : ?>
 			<form method="get">
