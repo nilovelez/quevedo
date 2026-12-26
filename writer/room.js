@@ -15,10 +15,6 @@
 		}
 	} );
 
-	document.querySelector( '.quevedo-room__help' )?.addEventListener( 'click', () => {
-		document.getElementById( 'quevedo-welcome' ).showModal();
-	} );
-
 	// Links from other screens open the list with a dialog.
 	document.querySelector( '.quevedo-room__asked' )?.click();
 	document.getElementById( 'quevedo-locked' )?.showModal();

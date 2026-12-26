@@ -25,7 +25,7 @@
 }
 
 .quevedo-room__welcome .button-hero {
-	margin-top: 8px;
+	margin: 8px 4px 0;
 }
 
 @media (max-width: 782px) {

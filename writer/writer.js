@@ -135,6 +135,30 @@
 		);
 	}
 
+	// WordPress has Markdown shortcuts for the start of a line, but not for bold and
+	// italic. They work when the last asterisk is typed: *italic*, **bold**, or both
+	// with three. Not in the middle of a word, so that 2*3*4 stays as it is.
+	const EMPHASIS = /(?:^|[^*\p{L}\p{N}])(\*{1,3})([^\s*](?:[^*\n]*[^\s*])?)\1$/u;
+
+	function applyEmphasis( value ) {
+		const { remove, applyFormat } = wp.richText;
+		const [ , marks, content ] = value.text.slice( 0, value.start ).match( EMPHASIS ) || [];
+		if ( ! marks || value.start !== value.end ) {
+			return value;
+		}
+		const end = value.start - 2 * marks.length;
+		const start = end - content.length;
+		let result = remove( value, start, start + marks.length );
+		result = remove( result, end, end + marks.length );
+		if ( 1 !== marks.length ) {
+			result = applyFormat( result, { type: 'core/bold' }, start, end );
+		}
+		if ( 2 !== marks.length ) {
+			result = applyFormat( result, { type: 'core/italic' }, start, end );
+		}
+		return result;
+	}
+
 	function registerElements() {
 		wp.hooks.addFilter( 'blocks.registerBlockType', 'quevedo/headings', ( settings, name ) => {
 			if ( 'core/heading' !== name || ! settings.transforms ) {
@@ -144,6 +168,13 @@
 				// No Markdown shortcut for level 1.
 				.filter( ( { type, prefix } ) => 'prefix' !== type || '#' !== prefix )
 				.map( ( transform ) => {
+					// Nor keyboard shortcut.
+					if ( transform.shortcuts ) {
+						return {
+							...transform,
+							shortcuts: transform.shortcuts.filter( ( { variationName } ) => 'h1' !== variationName ),
+						};
+					}
 					if ( 'raw' !== transform.type ) {
 						return transform;
 					}
@@ -159,7 +190,8 @@
 						},
 					};
 				} );
-			return { ...settings, transforms: { ...settings.transforms, from } };
+			const variations = settings.variations?.filter( ( variation ) => 'h1' !== variation.name );
+			return { ...settings, variations, transforms: { ...settings.transforms, from } };
 		} );
 
 		wp.hooks.addFilter( 'blocks.registerBlockType', 'quevedo/code', ( settings, name ) =>
@@ -178,6 +210,10 @@
 			.getFormatTypes()
 			.filter( ( { name } ) => ! ALLOWED_FORMATS.includes( name ) )
 			.forEach( ( { name } ) => wp.richText.unregisterFormatType( name ) );
+
+		// The same way in which WordPress adds its shortcut for code. One rule is enough for both formats.
+		const { name, ...bold } = wp.richText.unregisterFormatType( 'core/bold' );
+		wp.richText.registerFormatType( name, { ...bold, __unstableInputRule: applyEmphasis } );
 	}
 
 	/* Toolbar. */

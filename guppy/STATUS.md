@@ -6,7 +6,9 @@ Version 2.1 adds the Writer role, opens the post settings after moving to editin
 
 The live preview (WordPress Playground) is public in the plugin directory; its blueprint is `assets/blueprints/blueprint.json`.
 
-Next: a guide and a video (`TEXTS.md`). Later: revisions from Quevedo, and removing the default featured image.
+In progress, already in `master` but not released: the guide (Writing > Guide), Markdown shortcuts for bold and italic, no keyboard shortcut for heading 1, and new pictures for the three steps.
+
+Later: a video (`TEXTS.md`), revisions from Quevedo, and removing the default featured image.
 
 Branches: work happens in `development`. `master` keeps the stable version.
 
@@ -34,6 +36,7 @@ Version 2.1 was published on 2026-12-25: Claude prepared the working copy and Ni
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-26: sites already get 2.1. Added the guide, the Markdown shortcuts for bold and italic, and new pictures, and merged them into master. Checked the keyboard shortcuts against the ones of WordPress: Ctrl+K adds a link only when there are words selected, and opens the command palette otherwise, like in the block editor.
 - 2026-12-25: version 2.1 merged into master (tag v2.1) and published on WordPress.org (SVN r3892189). Updating from 2.0 tested on WordPress 7.0, 7.2 and multisite; Plugin Check only gives the two accepted warnings about the name.
 - 2026-12-25: live preview published in the plugin directory. Version 2.1 programmed, tested in Chrome, Firefox, and WebKit, and documented in `development`, and tried by Nilo.
 - 2026-12-25: Nilo translated 2.0 into Spanish, plugin and readme. Reviewed the published PO files and updated the Spanish texts in TEXTS.md to match. Status changed to active.
