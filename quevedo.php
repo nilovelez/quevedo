@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Quevedo
  * Description: A word processor for WordPress: a simple, distraction-free screen for writing. When your text is finished, it moves to the block editor to be edited and published.
- * Version: 2.1
+ * Version: 2.2
  * Author: Nilo Velez
  * Author URI: https://www.nilovelez.com
  * Text Domain: quevedo
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Plugin version, used to refresh the cached admin files. Keep it in sync with the header.
  */
-const VERSION = '2.1';
+const VERSION = '2.2';
 
 /**
  * Global settings array for the plugin

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2
+
+- New: a guide to writing with Quevedo, in Writing > Guide
+- New: Markdown shortcuts for bold and italic, with asterisks around the words
+- "How it works" now goes to the guide
+- New pictures for the three steps: write, edit, and publish
+- Fixed a keyboard shortcut that added level 1 headings
+
 ## 2.1
 
 - New: the Writer role, for people who only write. They only see the Writing Room and their profile, and can't publish
