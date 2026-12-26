@@ -63,6 +63,50 @@ Not confirmed, for a video or a talk:
 - El editor de bloques no es un mal editor. Es un buen maquetador.
 - The block editor is not a bad editor. It is a good layout tool.
 
+## BrandScript
+
+The common base for the article, the video and the rest of the promotion, with the StoryBrand method. Confirmed by Nilo on 2026-12-26. The main character is the person who writes alone in their own blog; sites where some people write and others publish would be a second version of the story, not part of this one.
+
+> **Personaje.** Alguien que tiene un sitio en WordPress y lo único que quiere es escribir y terminar su artículo.
+>
+> **Problema**
+>
+> * **Villano:** escribir y maquetar a la vez, en la misma pantalla. No es el editor de bloques, que es un buen maquetador.
+> * **Externo:** entra a escribir y se encuentra actualizaciones, borradores a medias, paneles y opciones de diseño.
+> * **Interno:** empieza con una cosa, acaba haciendo otra y el artículo se queda sin escribir. Con razón o sin ella, le echa la culpa a la herramienta: «WordPress es demasiado complicado».
+> * **Filosófico:** quien solo quiere escribir no debería tener que aprender a maquetar.
+>
+> **Guía**
+>
+> * **Empatía:** «Solo querías escribir, y has acabado haciendo otra cosa».
+> * **Autoridad, en primera persona de Nilo:** «Llevo más de 20 años haciendo páginas web, y he gestionado sitios y blogs de mucha gente. Una de las quejas que más he oído es que WordPress es demasiado complicado. Y lo único que querían era escribir».
+> * **Autoridad del plugin:** está hecho con los componentes de WordPress y guarda bloques estándar. Si lo quitas, tu trabajo se queda.
+>
+> **Plan**
+>
+> 1. **Escribe** en Quevedo, sin nada más delante.
+> 2. **Edita** en el editor de bloques: imágenes, categorías y diseño.
+> 3. **Publica** cuando quieras.
+>
+> Para quitar miedos: no sustituye al editor de bloques, no toca tus entradas y nunca publica por ti.
+>
+> **Llamada a la acción**
+>
+> * **Directa:** instala Quevedo.
+> * **De transición:** pruébalo en tu navegador, sin instalar nada (la vista previa de WordPress.org).
+>
+> **Fracaso que evita.** Borradores que nunca se terminan, textos escritos en otra parte que luego hay que copiar y arreglar, y un blog que se va quedando parado.
+>
+> **Éxito.** Abre WordPress, escribe y termina. Cuando llega al diseño, el texto ya está hecho.
+>
+> **Transformación.** De «WordPress es demasiado complicado para mí» a «me siento y escribo».
+
+Lines that come from it:
+
+> * **Idea central:** Primero escribe, después edita.
+> * **Lema:** Gutenberg es el editor. Quevedo es el escritor.
+> * **En una frase:** Mucha gente dice que WordPress es demasiado complicado, cuando lo único que quiere es escribir. Quevedo te da una pantalla solo para escribir y, cuando el texto está terminado, lo pasa al editor de bloques. Así terminas lo que empiezas.
+
 ## Base text: the story
 
 Nilo likes it as a base. It tells the philosophy before getting to the point, so it suits a reel or a video better than the plugin directory. Only in Spanish for now.
@@ -95,7 +139,7 @@ Nilo likes it as a base. It tells the philosophy before getting to the point, so
 
 ## To write
 
-- **Script for the video or the reel**, from the story.
+- **Article and script for the video or the reel**, from the BrandScript.
 
 ## The guide
 
