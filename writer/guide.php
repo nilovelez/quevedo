@@ -106,7 +106,7 @@ function print_guide() {
 			array(
 				'Ctrl + B'         => __( 'Bold', 'quevedo' ),
 				'Ctrl + I'         => __( 'Italic', 'quevedo' ),
-				'Ctrl + K'         => __( 'Link', 'quevedo' ),
+				'Ctrl + K'         => __( 'Link, with some words selected', 'quevedo' ),
 				'Ctrl + Z'         => __( 'Undo', 'quevedo' ),
 				'Ctrl + Shift + Z' => __( 'Redo', 'quevedo' ),
 				'Ctrl + S'         => __( 'Save now, without waiting', 'quevedo' ),

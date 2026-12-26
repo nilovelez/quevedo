@@ -129,7 +129,7 @@ The page Writing > Guide of the plugin (`writer/guide.php`). Spanish draft, for 
 | Keyboard shortcuts | Atajos de teclado |
 | On a Mac, use ⌘ instead of Ctrl. | En un Mac, usa ⌘ en lugar de Ctrl. |
 | Keys | Teclas |
-| Link | Enlace |
+| Link, with some words selected | Enlace, con unas palabras seleccionadas |
 | Redo | Rehacer |
 | Save now, without waiting | Guardar ahora, sin esperar |
 | Leave a list or a quote | Salir de una lista o de una cita |
