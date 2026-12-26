@@ -4,7 +4,7 @@ Tags: writing, editor, classic editor, distraction free, blogging
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.1
+Stable tag: 2.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,12 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 5. When you finish writing, move your post to the block editor
 
 == Changelog ==
+
+= 2.2 =
+* New: a guide to writing with Quevedo, in Writing > Guide
+* New: Markdown shortcuts for bold and italic, with asterisks around the words
+* "How it works" now goes to the guide
+* Fixed a keyboard shortcut that added level 1 headings
 
 = 2.1 =
 * New: the Writer role, for people who only write. They only see the Writing Room and their profile, and can't publish
