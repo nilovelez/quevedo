@@ -1,14 +1,14 @@
 # Status
 
-WordPress plugin published on WordPress.org. Version 2.1 is published there (SVN r3892189) and on GitHub (tag v2.1): Quevedo is a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
+WordPress plugin published on WordPress.org. Version 2.2 is published there (SVN r3893695) and on GitHub (tag v2.2): Quevedo is a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
 
-Version 2.1 adds the Writer role, opens the post settings after moving to editing, and fixes two bugs of 2.0: the writing screen always in English, and texts marked as ready that stayed locked. WordPress.org holds new versions for about 6 hours before offering them to sites. Nilo translated 2.0 into Spanish on translate.wordpress.org; 2.1 adds a few strings.
+Version 2.2 adds the guide (Writing > Guide) and Markdown shortcuts for bold and italic, and removes the keyboard shortcut for heading 1. Version 2.1 added the Writer role, opened the post settings after moving to editing, and fixed two bugs of 2.0: the writing screen always in English, and texts marked as ready that stayed locked. WordPress.org holds new versions for about 6 hours before offering them to sites. Nilo translated 2.0 into Spanish on translate.wordpress.org; 2.2 adds 38 strings, almost all in the guide.
 
 The live preview (WordPress Playground) is public in the plugin directory; its blueprint is `assets/blueprints/blueprint.json`.
 
-In progress, already in `master` but not released: the guide (Writing > Guide), Markdown shortcuts for bold and italic, no keyboard shortcut for heading 1, and new pictures for the three steps.
+Next: the article for Nilo's website, which Nilo is writing, and a video, both from the BrandScript in `TEXTS.md`.
 
-Later: a video (`TEXTS.md`), revisions from Quevedo, and removing the default featured image.
+Later: revisions from Quevedo, and removing the default featured image.
 
 Branches: work happens in `development`. `master` keeps the stable version.
 
@@ -18,9 +18,9 @@ The project lives on bender (Mac mini M1, macOS). Repo at `~/repos/quevedo` (`~/
 
 ## Publishing to WordPress.org (SVN)
 
-Version 2.1 was published on 2026-12-25: Claude prepared the working copy and Nilo ran the commit. How it is done, for the next release:
+Version 2.2 was published on 2026-12-26: Claude prepared the working copy and Nilo ran the commit. How it is done, for the next release:
 
-- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matches `git archive v2.1`.
+- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matches `git archive v2.2`.
 - The command-line client is Homebrew's `svn`. The WordPress.org credentials of `nilovelez` may not be stored on bender: `svn auth` shows the user name even when there is no password, and a commit with `--non-interactive` then fails with E215004. In that case Nilo runs `svn commit` in the Terminal and enters the SVN password there, never in the chat.
 - Steps: replace the contents of `trunk/` (keeping `.svn`) with `git archive --format=zip v<version>`; `svn add` the new files and `svn rm` the missing ones; `svn cp trunk tags/<version>`; compare the root `assets/` with the repo's by hash; commit trunk and tag together with the message "Release version <version>.".
 - Afterwards: wait for the plugin API to report the new version, download the zip from wordpress.org, compare it with `git archive`, and check the plugin page.
@@ -36,6 +36,7 @@ Version 2.1 was published on 2026-12-25: Claude prepared the working copy and Ni
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-26: version 2.2 merged into master (tag v2.2) and published on WordPress.org (SVN r3893695). All the tests pass in Chrome, Firefox, and WebKit; updating from 2.1 tested on WordPress 7.0, 7.2 and multisite. Wrote the BrandScript (`TEXTS.md`).
 - 2026-12-26: sites already get 2.1. Added the guide, the Markdown shortcuts for bold and italic, and new pictures, and merged them into master. Checked the keyboard shortcuts against the ones of WordPress: Ctrl+K adds a link only when there are words selected, and opens the command palette otherwise, like in the block editor.
 - 2026-12-25: version 2.1 merged into master (tag v2.1) and published on WordPress.org (SVN r3892189). Updating from 2.0 tested on WordPress 7.0, 7.2 and multisite; Plugin Check only gives the two accepted warnings about the name.
 - 2026-12-25: live preview published in the plugin directory. Version 2.1 programmed, tested in Chrome, Firefox, and WebKit, and documented in `development`, and tried by Nilo.
