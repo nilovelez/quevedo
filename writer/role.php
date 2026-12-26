@@ -62,7 +62,7 @@ add_action(
 		if ( ! is_only_writer() || 'profile.php' === $pagenow ) {
 			return;
 		}
-		if ( 'admin.php' === $pagenow && 'quevedo-writer' === filter_input( INPUT_GET, 'page' ) ) {
+		if ( 'admin.php' === $pagenow && in_array( filter_input( INPUT_GET, 'page' ), array( 'quevedo-writer', 'quevedo-guide' ), true ) ) {
 			return;
 		}
 		wp_safe_redirect( get_room_url() );

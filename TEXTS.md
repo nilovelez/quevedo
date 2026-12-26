@@ -96,4 +96,54 @@ Nilo likes it as a base. It tells the philosophy before getting to the point, so
 ## To write
 
 - **Script for the video or the reel**, from the story.
-- **Guide.** It has to include the Markdown shortcuts (`##`, `-`, `>`, `1.`).
+
+## The guide
+
+The page Writing > Guide of the plugin (`writer/guide.php`). Spanish draft, for Nilo to review. The strings that Quevedo already had are not here.
+
+| English | Spanish |
+| --- | --- |
+| Guide | Guía |
+| What you get | Qué consigues |
+| Click “Write”, in the menu or at the top of the screen, and start typing. The title can wait. | Haz clic en «Escribir», en el menú o en la parte superior de la pantalla, y empieza. El título puede esperar. |
+| Your work is saved as you type. You’ll see “Saved” at the top when everything is safe. | Lo que escribes se guarda solo. Cuando todo está a salvo, arriba pone «Guardado». |
+| The toolbar has headings, lists, quotes, code, bold, italics, and links. Headings start at level 2, because the title is level 1. | La barra tiene encabezados, listas, citas, código, negrita, cursiva y enlaces. Los encabezados empiezan en el nivel 2, porque el título es el nivel 1. |
+| There are three color themes: light, sepia, and dark. Quevedo remembers the one you choose. | Hay tres temas de color: claro, sepia y oscuro. Quevedo recuerda el que elijas. |
+| Images come later, in the block editor. | Las imágenes vienen después, en el editor de bloques. |
+| Markdown shortcuts | Atajos de Markdown |
+| You can format your text without leaving the keyboard. At the start of a line, type one of these and then a space: | Puedes dar formato al texto sin levantar las manos del teclado. Al principio de una línea, escribe uno de estos y después un espacio: |
+| At the start of a line | Al principio de una línea |
+| Heading 2. Add more # signs for smaller headings, up to six | Encabezado 2. Añade más # para encabezados más pequeños, hasta seis |
+| Bulleted list | Lista con viñetas |
+| Numbered list | Lista numerada |
+| Quote | Cita |
+| Code | Código |
+| And these work anywhere, as soon as you type the last asterisk: | Y estos funcionan en cualquier parte, en cuanto escribes el último asterisco: |
+| Around your words | Alrededor de las palabras |
+| words | palabras |
+| Bold | Negrita |
+| Italic | Cursiva |
+| Bold and italic | Negrita y cursiva |
+| Not what you wanted? Press Ctrl + Z to get back what you typed. | ¿No era lo que querías? Pulsa Ctrl + Z para recuperar lo que habías escrito. |
+| Keyboard shortcuts | Atajos de teclado |
+| On a Mac, use ⌘ instead of Ctrl. | En un Mac, usa ⌘ en lugar de Ctrl. |
+| Keys | Teclas |
+| Link | Enlace |
+| Redo | Rehacer |
+| Save now, without waiting | Guardar ahora, sin esperar |
+| Leave a list or a quote | Salir de una lista o de una cita |
+| New line in the same paragraph | Línea nueva en el mismo párrafo |
+| Pasting | Pegar |
+| When you paste from another program, headings, lists, links, bold, and italics are kept. Colors, sizes, and images are left out. | Al pegar desde otro programa se conservan los encabezados, las listas, los enlaces, la negrita y la cursiva. Los colores, los tamaños y las imágenes se quedan fuera. |
+| Pasted Markdown is converted too. | Si pegas Markdown, también se convierte. |
+| To add a link, select some words and paste the address over them. | Para poner un enlace, selecciona unas palabras y pega la dirección encima. |
+| The Writing Room | La Sala de escritura |
+| It keeps everything you’re working on, separate from your posts. What you changed last comes first. | Guarda todo lo que tienes entre manos, separado de tus entradas. Lo último que has cambiado sale primero. |
+| If you delete something by mistake, look in “Trash”, above the list. | Si borras algo sin querer, búscalo en «Papelera», encima de la lista. |
+| When you finish | Cuando termines |
+| If you can publish, click “Move to editing”. Your text becomes a draft and opens in the block editor. | Si puedes publicar, haz clic en «Pasar a edición». El texto se convierte en borrador y se abre en el editor de bloques. |
+| If you can’t publish, click “Ready for editing”. Your text stays in the Writing Room until someone else takes it from there. If you need to change something before that, click “Keep writing”. | Si no puedes publicar, haz clic en «Listo para editar». El texto se queda en la Sala de escritura hasta que otra persona siga con él. Si necesitas cambiar algo antes, haz clic en «Seguir escribiendo». |
+| Writing with other people | Escribir con otras personas |
+| Only one person can write in a text at a time. If someone else has it open, you’ll see who it is, and you can wait or take over. | En un texto solo puede escribir una persona a la vez. Si alguien lo tiene abierto, verás quién es, y podrás esperar o tomar el control. |
+| If you change the same text on two devices, Quevedo asks you which version to keep. The other one is saved as a revision. | Si cambias el mismo texto en dos dispositivos, Quevedo te pregunta con qué versión te quedas. La otra se guarda como revisión. |
+| The Writer role is for people who only write. They see the Writing Room, this guide, and their profile, and can’t publish. An administrator can choose it in Users. | El rol Escritor es para quien solo escribe. Ve la Sala de escritura, esta guía y su perfil, y no puede publicar. Un administrador puede asignarlo en Usuarios. |

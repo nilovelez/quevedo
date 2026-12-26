@@ -1,0 +1,45 @@
+/* The guide is a normal page of text, with lines that are not too long. */
+
+.quevedo-guide {
+	max-width: 760px;
+}
+
+.quevedo-guide__welcome {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	margin: 20px 0 32px;
+	padding: 32px;
+}
+
+.quevedo-guide__welcome .quevedo-steps__title {
+	margin-top: 0;
+}
+
+.quevedo-guide__welcome .quevedo-steps__note {
+	margin-bottom: 0;
+}
+
+.quevedo-guide > h2 {
+	font-size: 18px;
+	margin: 32px 0 8px;
+}
+
+.quevedo-guide > p,
+.quevedo-guide > ul {
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.quevedo-guide > ul {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+.quevedo-guide table {
+	margin: 12px 0 16px;
+}
+
+.quevedo-guide table th {
+	width: 50%;
+}

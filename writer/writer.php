@@ -20,6 +20,7 @@ require __DIR__ . '/version.php';
 require __DIR__ . '/welcome.php';
 require __DIR__ . '/editor-settings.php';
 require __DIR__ . '/role.php';
+require __DIR__ . '/guide.php';
 
 add_action(
 	'admin_menu',
@@ -61,6 +62,15 @@ add_action(
 			'edit_posts',
 			'admin.php?page=quevedo-writer&post=new'
 		);
+		$guide_hook = add_submenu_page(
+			'quevedo-writer',
+			__( 'Guide', 'quevedo' ),
+			__( 'Guide', 'quevedo' ),
+			'edit_posts',
+			'quevedo-guide',
+			__NAMESPACE__ . '\print_guide'
+		);
+		add_action( 'admin_print_styles-' . $guide_hook, __NAMESPACE__ . '\enqueue_guide_styles' );
 	}
 );
 
