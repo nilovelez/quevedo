@@ -344,7 +344,7 @@ function print_room() {
 		<h1 class="wp-heading-inline"><?php esc_html_e( 'Writing Room', 'quevedo' ); ?></h1>
 		<a href="<?php echo esc_url( get_writer_url() ); ?>" class="page-title-action"><?php esc_html_e( 'Write', 'quevedo' ); ?></a>
 		<?php if ( ! $is_empty ) : ?>
-			<button type="button" class="button-link quevedo-room__help"><?php esc_html_e( 'How it works', 'quevedo' ); ?></button>
+			<a class="quevedo-room__help" href="<?php echo esc_url( admin_url( 'admin.php?page=quevedo-guide' ) ); ?>"><?php esc_html_e( 'How it works', 'quevedo' ); ?></a>
 		<?php endif; ?>
 		<?php if ( '' !== $search ) : ?>
 			<span class="subtitle">
@@ -384,7 +384,6 @@ function print_room() {
 				?>
 			</form>
 			<?php
-			print_welcome_dialog();
 			print_review_dialog();
 			print_resume_dialog();
 			print_asked_dialog();

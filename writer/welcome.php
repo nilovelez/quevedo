@@ -53,7 +53,7 @@ function print_welcome() {
 		),
 	);
 	?>
-	<h2 id="quevedo-welcome-title" class="quevedo-steps__title"><?php esc_html_e( 'Write first, edit later', 'quevedo' ); ?></h2>
+	<h2 class="quevedo-steps__title"><?php esc_html_e( 'Write first, edit later', 'quevedo' ); ?></h2>
 	<ol class="quevedo-steps">
 		<?php foreach ( $steps as $slug => $step ) : ?>
 			<li class="quevedo-steps__step">
@@ -64,19 +64,5 @@ function print_welcome() {
 		<?php endforeach; ?>
 	</ol>
 	<p class="quevedo-steps__note"><?php esc_html_e( 'Once you move a text to editing, you’ll find it in Posts. You won’t be able to open it in Quevedo again.', 'quevedo' ); ?></p>
-	<?php
-}
-
-/**
- * Prints the same explanation in a dialog, for when the room has texts.
- */
-function print_welcome_dialog() {
-	?>
-	<dialog id="quevedo-welcome" class="quevedo-dialog is-wide" aria-labelledby="quevedo-welcome-title">
-		<?php print_welcome(); ?>
-		<form method="dialog" class="quevedo-dialog__actions">
-			<button class="button button-primary"><?php esc_html_e( 'Close', 'quevedo' ); ?></button>
-		</form>
-	</dialog>
 	<?php
 }

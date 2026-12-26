@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Loads the styles of the guide.
  */
 function enqueue_guide_styles() {
-	// The three steps are the same as in the dialogs.
+	// The styles of the three steps are there too.
 	wp_enqueue_style( 'quevedo-dialogs', plugin_dir_url( __FILE__ ) . 'dialogs.css', array(), filemtime( __DIR__ . '/dialogs.css' ) );
 	wp_enqueue_style( 'quevedo-guide', plugin_dir_url( __FILE__ ) . 'guide.css', array(), filemtime( __DIR__ . '/guide.css' ) );
 }

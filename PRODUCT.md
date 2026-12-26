@@ -120,7 +120,7 @@ The process has three steps, always with the same words: **write, edit, publish*
 
 ## The welcome
 
-The Writing Room explains the three steps while it is empty, because people do not read. After activating the plugin (not together with others), it goes there. There is no welcome window: it would say the same twice. When the room has texts, "How it works" opens the explanation. The steps do not say who edits and publishes the post, because it may not be the person who writes.
+The Writing Room explains the three steps while it is empty, because people do not read. After activating the plugin (not together with others), it goes there. There is no welcome window: it would say the same twice. When the room has texts, "How it works" goes to the guide, which starts with the same explanation. The steps do not say who edits and publishes the post, because it may not be the person who writes.
 
 ## The look
 
@@ -132,7 +132,7 @@ The explanation of the three steps has some personality of its own, instead of b
 
 - The metaphor is in the pictures, not in the words: the buttons still say write, edit and publish.
 - The drawing of Quevedo in the settings page sets the style.
-- The personality goes in the empty room and in "How it works". The list and the editor stay plain, because that is where people work.
+- The personality goes in the empty room and in the guide. The list and the editor stay plain, because that is where people work.
 
 ## What happens to the current plugin
 
