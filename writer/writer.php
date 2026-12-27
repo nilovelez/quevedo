@@ -159,6 +159,8 @@ add_action(
 
 		$post = get_writer_post();
 		add_action( 'admin_footer', fn() => print_review_dialog( $post ) );
+		// The color theme from the first moment, before the editor loads.
+		add_filter( 'admin_body_class', fn( $classes ) => $classes . ' quevedo-is-' . get_editor_settings()['theme'] );
 
 		wp_enqueue_style(
 			'quevedo-writer',
@@ -205,11 +207,29 @@ add_action(
 				'settings'  => get_editor_settings(),
 				'canMove'   => can_move_to_editing() ? '1' : '',
 				// Styles and scripts that the editor canvas loads inside its iframe.
-				'assets'    => _wp_get_iframed_editor_assets(),
+				'assets'    => get_canvas_assets(),
 			)
 		);
 	}
 );
+
+/**
+ * Returns the styles and scripts of the canvas, without the notice of the expired
+ * session: WordPress prints it with them, and it was visible while loading. The
+ * one of the page, outside the canvas, still works.
+ *
+ * @return array
+ */
+function get_canvas_assets() {
+	$priority = has_action( 'wp_print_footer_scripts', 'wp_auth_check_html' );
+	if ( false === $priority ) {
+		return _wp_get_iframed_editor_assets();
+	}
+	remove_action( 'wp_print_footer_scripts', 'wp_auth_check_html', $priority );
+	$assets = _wp_get_iframed_editor_assets();
+	add_action( 'wp_print_footer_scripts', 'wp_auth_check_html', $priority );
+	return $assets;
+}
 
 // Ask the browser to shrink the page when the on-screen keyboard opens, instead
 // of covering it. Supported by Chrome on Android; writer.js covers the rest.
@@ -225,11 +245,36 @@ add_filter(
 );
 
 /**
+ * Prints the shape of the editor, visible until it has loaded. See writer.js.
+ */
+function print_skeleton() {
+	$post     = get_post( absint( filter_input( INPUT_GET, 'post', FILTER_VALIDATE_INT ) ) );
+	$has_text = $post && '' !== trim( $post->post_content );
+	?>
+	<div id="quevedo-skeleton" aria-hidden="true">
+		<div class="quevedo-skeleton__bar">
+			<span class="quevedo-skeleton__start"></span>
+			<span class="quevedo-skeleton__tools"></span>
+			<span class="quevedo-skeleton__end"></span>
+		</div>
+		<div class="quevedo-skeleton__page">
+			<span class="quevedo-skeleton__title"></span>
+			<?php if ( $has_text ) : ?>
+				<span></span><span></span><span></span>
+				<span></span><span></span><span></span>
+			<?php endif; ?>
+		</div>
+	</div>
+	<?php
+}
+
+/**
  * Prints the editor or the list of texts.
  */
 function writer_page_callback() {
 	if ( is_writer_editor() ) {
-		echo '<div id="quevedo-writer"></div>';
+		printf( '<div id="quevedo-writer" data-environment="%s"></div>', esc_attr( get_editor_settings()['theme'] ) );
+		print_skeleton();
 	} else {
 		print_room();
 	}

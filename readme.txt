@@ -4,7 +4,7 @@ Tags: writing, editor, classic editor, distraction free, blogging
 Requires at least: 7.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.2
+Stable tag: 2.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,11 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 5. When you finish writing, move your post to the block editor
 
 == Changelog ==
+
+= 2.2.1 =
+* The editor now shows its layout while it loads, instead of flashing
+* Fixed posts by users with the Writer role, which showed "(no author)" in the block editor
+* Fixed the "Session expired" notice, which could appear for a moment when opening the editor
 
 = 2.2 =
 * New: a guide to writing with Quevedo, in Writing > Guide

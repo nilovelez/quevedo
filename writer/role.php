@@ -27,8 +27,23 @@ if ( ! get_role( WRITER_ROLE ) ) {
 			'read'         => true,
 			'edit_posts'   => true,
 			'delete_posts' => true,
+			// WordPress only lists as authors the users with a level above 0.
+			'level_1'      => true,
+			'level_0'      => true,
 		)
 	);
+}
+
+// Versions 2.1 and 2.2 created the role without levels. WordPress also keeps the
+// level of each user, so it has to be updated too. This runs once: level_0 is
+// added at the end, when everything else is done.
+$quevedo_writer_role = get_role( WRITER_ROLE );
+if ( $quevedo_writer_role && ! $quevedo_writer_role->has_cap( 'level_0' ) ) {
+	$quevedo_writer_role->add_cap( 'level_1' );
+	foreach ( get_users( array( 'role' => WRITER_ROLE ) ) as $quevedo_writer ) {
+		$quevedo_writer->update_user_level_from_caps();
+	}
+	$quevedo_writer_role->add_cap( 'level_0' );
 }
 
 // WordPress keeps the name of the role in English and translates it when showing
