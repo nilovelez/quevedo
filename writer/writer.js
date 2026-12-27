@@ -1136,6 +1136,21 @@
 		}, [] );
 	}
 
+	// Shows the editor instead of its shape, printed in writer.php.
+	function removeSkeleton() {
+		const skeleton = document.getElementById( 'quevedo-skeleton' );
+		if ( ! skeleton ) {
+			return;
+		}
+		// The second frame is the first one with the text already painted.
+		window.requestAnimationFrame( () =>
+			window.requestAnimationFrame( () => {
+				skeleton.classList.add( 'is-done' );
+				setTimeout( () => skeleton.remove(), 300 );
+			} )
+		);
+	}
+
 	// Changes what WordPress does with some keys and with what is pasted. It has to
 	// be inside the canvas, which is a document of its own.
 	function CanvasListeners( { onImages } ) {
@@ -1143,6 +1158,8 @@
 		const registry = useRegistry();
 
 		useEffect( () => window.quevedoPaste.listen( ref.current.ownerDocument, onImages ), [] );
+		// The canvas is the last thing to load.
+		useEffect( removeSkeleton, [] );
 
 		useEffect( () => {
 			const { ownerDocument } = ref.current;

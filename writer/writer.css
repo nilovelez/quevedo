@@ -6,12 +6,25 @@ body {
 	overscroll-behavior: none;
 }
 
-/* The writer covers the whole dashboard. */
+/* The writer covers the whole dashboard, which must not appear while it loads. */
+body {
+	background: var(--quevedo-paper);
+}
+
+#wpadminbar,
+#adminmenumain {
+	visibility: hidden;
+}
+
+/* The class of the body is the color theme when the page loads. */
+body,
 #quevedo-writer {
 	--quevedo-paper: #fff;
 	--quevedo-ink: #1e1e1e;
 	--quevedo-line: #ddd;
+}
 
+#quevedo-writer {
 	background: var(--quevedo-paper);
 	color: var(--quevedo-ink);
 	display: flex;
@@ -25,12 +38,14 @@ body {
 	z-index: 99999;
 }
 
+body.quevedo-is-sepia,
 #quevedo-writer[data-environment="sepia"] {
 	--quevedo-paper: #f8f1e3;
 	--quevedo-ink: #3b3226;
 	--quevedo-line: #e2d6bd;
 }
 
+body.quevedo-is-dark,
 #quevedo-writer[data-environment="dark"] {
 	--quevedo-paper: #1c1d20;
 	--quevedo-ink: #d8d8d4;
@@ -177,6 +192,111 @@ body {
 	.quevedo-writer__status {
 		padding: 4px 16px;
 		position: static;
+	}
+}
+
+/* The shape of the editor while it loads, with the measures of the real one. */
+#quevedo-skeleton {
+	background: var(--quevedo-paper);
+	inset: 0;
+	overflow: hidden;
+	position: fixed;
+	transition: opacity 0.2s;
+	z-index: 100000;
+}
+
+#quevedo-skeleton.is-done {
+	opacity: 0;
+	pointer-events: none;
+}
+
+#quevedo-skeleton span {
+	animation: quevedo-skeleton 1.6s ease-in-out infinite;
+	background: color-mix(in srgb, var(--quevedo-ink) 10%, var(--quevedo-paper));
+	border-radius: 4px;
+	display: block;
+}
+
+@keyframes quevedo-skeleton {
+	50% {
+		opacity: 0.5;
+	}
+}
+
+.quevedo-skeleton__bar {
+	align-items: center;
+	border-bottom: 1px solid var(--quevedo-line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	justify-content: space-between;
+	padding: 8px 16px;
+}
+
+#quevedo-skeleton .quevedo-skeleton__start,
+#quevedo-skeleton .quevedo-skeleton__tools,
+#quevedo-skeleton .quevedo-skeleton__end {
+	height: 20px;
+	margin: 6px 0;
+}
+
+.quevedo-skeleton__start {
+	width: 96px;
+}
+
+.quevedo-skeleton__tools {
+	width: min(520px, 40%);
+}
+
+.quevedo-skeleton__end {
+	width: 200px;
+}
+
+.quevedo-skeleton__page {
+	box-sizing: content-box;
+	margin: 0 auto;
+	max-width: 680px;
+	padding: 8vh 24px;
+}
+
+/* Each line is as high as the letters, and the margins complete the line height. */
+.quevedo-skeleton__page span {
+	height: 15px;
+	margin: 0 0 16px;
+}
+
+.quevedo-skeleton__page .quevedo-skeleton__title {
+	height: 30px;
+	margin: 8px 0 36px;
+	width: 45%;
+}
+
+/* The end of each paragraph. */
+.quevedo-skeleton__page span:nth-child(3n + 4) {
+	margin-bottom: 38px;
+	width: 60%;
+}
+
+@media (max-width: 782px) {
+	.quevedo-skeleton__bar {
+		padding: 8px;
+	}
+
+	.quevedo-skeleton__tools {
+		flex-basis: 100%;
+		order: 1;
+	}
+
+	.quevedo-skeleton__page {
+		padding: 24px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#quevedo-skeleton,
+	#quevedo-skeleton span {
+		animation: none;
+		transition: none;
 	}
 }
 

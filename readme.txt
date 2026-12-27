@@ -68,7 +68,9 @@ In the settings, you can turn off features that small blogs rarely need: tags, p
 == Changelog ==
 
 = 2.2.1 =
+* The editor now shows its layout while it loads, instead of flashing
 * Fixed posts by users with the Writer role, which showed "(no author)" in the block editor
+* Fixed the "Session expired" notice, which could appear for a moment when opening the editor
 
 = 2.2 =
 * New: a guide to writing with Quevedo, in Writing > Guide
