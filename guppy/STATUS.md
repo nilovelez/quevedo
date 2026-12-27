@@ -6,7 +6,9 @@ Version 2.2.1 shows the layout of the editor while it loads, and fixes two bugs:
 
 The live preview (WordPress Playground) is public in the plugin directory; its blueprint is `assets/blueprints/blueprint.json`.
 
-Next: the article for Nilo's website, which Nilo is writing, and the videos, both from the BrandScript in `TEXTS.md`. The videos are made in the `marketing` branch, by another session.
+The plugin page has a promotional video: the English one (https://www.youtube.com/watch?v=xnbxnstQoKc) is in `readme.txt`, and the Spanish one (https://www.youtube.com/watch?v=y0oDCj5H5BA) is the translation of that line on translate.wordpress.org. If the address changes in `readme.txt`, it has to be translated again. The videos are made in the `marketing` branch, by another session.
+
+Next: the article for Nilo's website, which Nilo is writing, from the BrandScript in `TEXTS.md`.
 
 Later: revisions from Quevedo, and removing the default featured image.
 
@@ -36,6 +38,7 @@ Version 2.2.1 was published on 2026-12-27: Claude prepared the working copy and 
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-28: the promotional video is on the plugin page, in English and Spanish. Only the readme changed (SVN r3896384), without a new version.
 - 2026-12-27: version 2.2.1 merged into master (tag v2.2.1) and published on WordPress.org (SVN r3896258). All the tests pass in Chrome, Firefox, and WebKit, except the known `customize.php` case; updating from 2.2 tested on WordPress 7.0, 7.2 and multisite. The bugs were found while recording the videos.
 - 2026-12-26: version 2.2 merged into master (tag v2.2) and published on WordPress.org (SVN r3893695). All the tests pass in Chrome, Firefox, and WebKit; updating from 2.1 tested on WordPress 7.0, 7.2 and multisite. Wrote the BrandScript (`TEXTS.md`).
 - 2026-12-26: sites already get 2.1. Added the guide, the Markdown shortcuts for bold and italic, and new pictures, and merged them into master. Checked the keyboard shortcuts against the ones of WordPress: Ctrl+K adds a link only when there are words selected, and opens the command palette otherwise, like in the block editor.
