@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1
+
+- Fixed posts by users with the Writer role, which showed "(no author)" in the block editor
+
 ## 2.2
 
 - New: a guide to writing with Quevedo, in Writing > Guide
