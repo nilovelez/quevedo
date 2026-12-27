@@ -153,7 +153,7 @@ The page Writing > Guide of the plugin (`writer/guide.php`). Spanish draft, for 
 | Read the guide | Leer la guía |
 | What you get | Qué consigues |
 | Click “Write”, in the menu or at the top of the screen, and start typing. The title can wait. | Haz clic en «Escribir», en el menú o en la parte superior de la pantalla, y empieza. El título puede esperar. |
-| Your work is saved as you type. You’ll see “Saved” at the top when everything is safe. | Lo que escribes se guarda solo. Cuando todo está a salvo, arriba pone «Guardado». |
+| Your work is saved as you type. You’ll see “Saved” at the bottom when everything is safe. | Lo que escribes se guarda solo. Cuando todo está a salvo, abajo pone «Guardado». |
 | The toolbar has headings, lists, quotes, code, bold, italics, and links. Headings start at level 2, because the title is level 1. | La barra tiene encabezados, listas, citas, código, negrita, cursiva y enlaces. Los encabezados empiezan en el nivel 2, porque el título es el nivel 1. |
 | There are three color themes: light, sepia, and dark. Quevedo remembers the one you choose. | Hay tres temas de color: claro, sepia y oscuro. Quevedo recuerda el que elijas. |
 | Images come later, in the block editor. | Las imágenes vienen después, en el editor de bloques. |

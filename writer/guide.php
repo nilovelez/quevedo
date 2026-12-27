@@ -65,7 +65,7 @@ function print_guide() {
 		<h2><?php esc_html_e( 'Writing', 'quevedo' ); ?></h2>
 		<ul>
 			<li><?php esc_html_e( 'Click “Write”, in the menu or at the top of the screen, and start typing. The title can wait.', 'quevedo' ); ?></li>
-			<li><?php esc_html_e( 'Your work is saved as you type. You’ll see “Saved” at the top when everything is safe.', 'quevedo' ); ?></li>
+			<li><?php esc_html_e( 'Your work is saved as you type. You’ll see “Saved” at the bottom when everything is safe.', 'quevedo' ); ?></li>
 			<li><?php esc_html_e( 'The toolbar has headings, lists, quotes, code, bold, italics, and links. Headings start at level 2, because the title is level 1.', 'quevedo' ); ?></li>
 			<li><?php esc_html_e( 'There are three color themes: light, sepia, and dark. Quevedo remembers the one you choose.', 'quevedo' ); ?></li>
 			<li><?php esc_html_e( 'Images come later, in the block editor.', 'quevedo' ); ?></li>
