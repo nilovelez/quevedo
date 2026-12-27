@@ -14,7 +14,7 @@ Gutenberg is the editor. Quevedo is the writer. Write without distractions and l
 
 **Quevedo is a word processor for WordPress.** It gives you a screen just for writing, with no panels and no design options. When your text is finished, it moves to the block editor, where it's edited and published like any other post.
 
-https://www.youtube.com/watch?v=erAOtTzm0Bc
+https://www.youtube.com/watch?v=xnbxnstQoKc
 
 = How it works =
 
