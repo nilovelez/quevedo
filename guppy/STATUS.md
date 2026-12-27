@@ -2,15 +2,15 @@
 
 WordPress plugin published on WordPress.org. Version 2.2.1 is published there (SVN r3896258) and on GitHub (tag v2.2.1): Quevedo is a word processor for WordPress, a writing stage before the block editor. It requires WordPress 7.0 and PHP 8.2. The design is in `PRODUCT.md`.
 
-Version 2.2.1 shows the layout of the editor while it loads, and fixes two bugs: posts by users with the Writer role without author in the block editor, and the notice of the expired session, visible for a moment when opening the editor. Version 2.2 added the guide (Writing > Guide) and Markdown shortcuts for bold and italic, and removed the keyboard shortcut for heading 1. Version 2.1 added the Writer role, opened the post settings after moving to editing, and fixed two bugs of 2.0: the writing screen always in English, and texts marked as ready that stayed locked. WordPress.org holds new versions for about 6 hours before offering them to sites. Nilo translated 2.0 into Spanish on translate.wordpress.org; 2.2 adds 38 strings, almost all in the guide.
+Version 2.2.1 shows the layout of the editor while it loads, and fixes two bugs: posts by users with the Writer role without author in the block editor, and the notice of the expired session, visible for a moment when opening the editor. Version 2.2 added the guide (Writing > Guide) and Markdown shortcuts for bold and italic, and removed the keyboard shortcut for heading 1. Version 2.1 added the Writer role, opened the post settings after moving to editing, and fixed two bugs of 2.0: the writing screen always in English, and texts marked as ready that stayed locked. WordPress.org holds new versions for about 6 hours before offering them to sites. The plugin and its readme are fully translated into Spanish on translate.wordpress.org, checked on 2026-12-28.
 
 The live preview (WordPress Playground) is public in the plugin directory; its blueprint is `assets/blueprints/blueprint.json`.
 
-The plugin page has a promotional video: the English one (https://www.youtube.com/watch?v=xnbxnstQoKc) is in `readme.txt`, and the Spanish one (https://www.youtube.com/watch?v=y0oDCj5H5BA) is the translation of that line on translate.wordpress.org. If the address changes in `readme.txt`, it has to be translated again. The videos are made in the `marketing` branch, by another session.
+The plugin page has a promotional video: the English one (https://www.youtube.com/watch?v=xnbxnstQoKc) is in `readme.txt`, and the Spanish one (https://www.youtube.com/watch?v=y0oDCj5H5BA) is the translation of that line on translate.wordpress.org. If the address changes in `readme.txt`, it has to be translated again. The videos are not in the repo: they are in `/Volumes/Datos/scratch/quevedo/finales vídeo/`, and what is needed to make them in `/Volumes/Datos/scratch/quevedo/video/` (start with its `README.md`). Scratch has no backup. They were recorded just before 2.2.1 was finished, so they don't show the new loading of the editor; they will be recorded again with the next version. The session that makes them uses the local `marketing` branch, in `/Volumes/Datos/repos/quevedo-marketing`; it has no commits of its own.
 
 Next: the article for Nilo's website, which Nilo is writing, from the BrandScript in `TEXTS.md`.
 
-Later: revisions from Quevedo, and removing the default featured image.
+Later: see `BACKLOG.md`.
 
 Branches: work happens in `development`. `master` keeps the stable version.
 
@@ -22,7 +22,7 @@ The project lives on bender (Mac mini M1, macOS). Repo at `~/repos/quevedo` (`~/
 
 Version 2.2.1 was published on 2026-12-27: Claude prepared the working copy and Nilo ran the commit. How it is done, for the next release:
 
-- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, `tags/` empty. Run `svn update` before starting. Its trunk matches `git archive v2.2.1`.
+- Working copy at `~/repos-svn/quevedo` (link to `/Volumes/Datos/repos-svn`), a sparse checkout of https://plugins.svn.wordpress.org/quevedo/: `trunk/` and `assets/` at full depth, and in `tags/` only the versions published from here (2.0 and later). Run `svn update` before starting. Its trunk matches `git archive v2.2.1`, except for the video in `readme.txt`, added later without a new version. A change of the readme alone goes in `trunk/` and in the tag of the stable version, because the plugin page is made from the tag.
 - The command-line client is Homebrew's `svn`. The WordPress.org credentials of `nilovelez` may not be stored on bender: `svn auth` shows the user name even when there is no password, and a commit with `--non-interactive` then fails with E215004. In that case Nilo runs `svn commit` in the Terminal and enters the SVN password there, never in the chat.
 - Steps: replace the contents of `trunk/` (keeping `.svn`) with `git archive --format=zip v<version>`; `svn add` the new files and `svn rm` the missing ones; `svn cp trunk tags/<version>`; compare the root `assets/` with the repo's by hash; commit trunk and tag together with the message "Release version <version>.".
 - Afterwards: wait for the plugin API to report the new version, download the zip from wordpress.org, compare it with `git archive`, and check the plugin page.
@@ -30,7 +30,7 @@ Version 2.2.1 was published on 2026-12-27: Claude prepared the working copy and 
 
 ## Test environment
 
-- Studio site at `/Volumes/Datos/scratch/quevedo/quevedo` (http://quevedo.local/, admin / password), WordPress 7.2 in Spanish, with the plugin linked from the repo (symbolic link to `/Volumes/Datos/repos/quevedo`) and Plugin Check 2.1.0 installed. It lives in scratch (no backup) and can be recreated with the wp-agentic-workflow `studio-site.mjs` script. It is stopped; start it with `studio start --path "/Volumes/Datos/scratch/quevedo/quevedo" --skip-browser` (adding `quevedo.local` to the hosts file may ask for the administrator password at bender).
+- Studio site at `/Volumes/Datos/scratch/quevedo/quevedo` (http://quevedo.local/, admin / password), WordPress 7.2 in Spanish, with the plugin linked from the repo (symbolic link to `/Volumes/Datos/repos/quevedo`) and Plugin Check 2.1.0 installed. It lives in scratch (no backup) and can be recreated with the wp-agentic-workflow `studio-site.mjs` script. If it is stopped, start it with `studio start --path "/Volumes/Datos/scratch/quevedo/quevedo" --skip-browser` (adding `quevedo.local` to the hosts file may ask for the administrator password at bender).
 - For Playground: `blueprint.json` at the repo root. Port 9400 may be taken by another project: use `--port 9401` together with `--site-url`.
 - Studio sites can only be opened from bender itself since Studio 2.5.0. To try the plugin from another computer or a phone, use Playground. There is a persistent site in `/Volumes/Datos/scratch/quevedo/playground` (no backup); serve it on the address given by the wp-agentic-workflow `site-address.mjs` script, on port 9473, because other projects use the ports from 9400.
 
