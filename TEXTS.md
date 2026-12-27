@@ -139,7 +139,9 @@ Nilo likes it as a base. It tells the philosophy before getting to the point, so
 
 ## To write
 
-- **Article and script for the video or the reel**, from the BrandScript.
+- **Article for Nilo's website**, from the BrandScript. Nilo is writing it.
+
+The videos are done, in English and Spanish. Their scripts are not here: see `guppy/STATUS.md`.
 
 ## The guide
 

@@ -13,4 +13,4 @@ Nothing pending.
 
 ## Writing editor
 
-- A user with the Writer role who types the address of the Customizer (`customize.php`) sees the error page of WordPress, instead of going to the Writing Room like in the other screens. Nothing links to it, and it gives no access.
+- The guide says that “Saved” appears at the top of the screen, but it is at the bottom left (`writer/guide.php`). The string is published and translated, so changing it means translating it again.

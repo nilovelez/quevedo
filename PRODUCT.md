@@ -1,6 +1,6 @@
 # Product design
 
-Where Quevedo could go after 1.5. This is a design document, not a development plan: it records the concept, what is settled, and what is still open. There is a prototype of the editor (see [The prototype](#the-prototype)); nothing else is implemented or scheduled.
+The design of Quevedo since 2.0: the concept, what is settled, and what is still open. What is described here is in the published plugin, unless it says otherwise. The pending work is in [BACKLOG.md](BACKLOG.md).
 
 Started on 2026-12-23 from a conversation between Nilo and Claude.
 
@@ -10,7 +10,7 @@ Started on 2026-12-23 from a conversation between Nilo and Claude.
 
 Word processors and layout programs used to be separate tools: you wrote the text in one and laid it out in the other. WordPress worked that way too: the classic editor held the text and the theme took care of the design. Page builders, and then the block editor, merged writing and layout into a single step.
 
-Quevedo would add the missing step back. It is a place to write the text, before the block editor, with nothing in it that is not about writing. Page builders extended a basic editor with layout tools; this does the opposite, and adds a basic editor to a WordPress that already has the layout tools.
+Quevedo adds the missing step back. It is a place to write the text, before the block editor, with nothing in it that is not about writing. Page builders extended a basic editor with layout tools; this does the opposite, and adds a basic editor to a WordPress that already has the layout tools.
 
 > Gutenberg is the editor. Quevedo is the writer.
 >
@@ -24,14 +24,14 @@ The short description, under the title:
 
 > Gutenberg is the editor. Quevedo is the writer. Write without distractions and leave the rest to the block editor.
 >
-> Gutenberg es el editor. Quevedo es el escritor. Escribe sin distracciones y deja el resto para el editor de bloques.
+> Gutenberg es el editor. Quevedo es el escritor. Escribe sin distracciones y deja el resto en manos del editor de bloques.
 
 **The argument.** Each tool has its place. The block editor is really a layout tool, and it is good at that. The trouble comes from using it for something it was not made for: writing. Quevedo is the tool for writing, and the block editor is the tool for what comes next. Never say that the block editor is bad or useless: this is also how to win over the people who do not like it.
 
 ## Who it is for
 
 - **First: the solo blogger.** One person who writes all the content of their own site and mostly publishes text. The model is a columnist: nobody else touches their articles.
-- **Later: sites where some people write and others publish.** Community blogs, schools where students write and teachers approve, associations. See [Later: writing for others](#later-writing-for-others).
+- **Also: sites where some people write and others publish.** Community blogs, schools where students write and teachers approve, associations. See [Writing for others](#writing-for-others).
 
 ## The problem
 
@@ -75,9 +75,10 @@ It should be completely obvious to use, like a word processor from the nineties.
 - Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme. Each user's choice is kept in their profile, in a single user meta for all the editor settings (`quevedo_editor_settings`), so it is the same on any computer. There is no settings screen for it.
 - It saves on its own, and there is no save button, because it would suggest that anything not saved by hand is lost. The status text is in the bottom left corner, out of the way: an empty text says "Saves automatically as you write", and a saved one "✓ Saved". Cmd+S or Ctrl+S saves right away.
 - It has to work well on phones, with the toolbar and the status always visible above the on-screen keyboard.
-- Markdown shortcuts (`##`, `-`, `>`, `1.`) also work for those who know them, but nobody needs them.
+- Markdown shortcuts (`##`, `-`, `>`, `1.`, and asterisks for bold and italic) also work for those who know them, but nobody needs them. The guide lists them.
 - Code is part of the text: whoever writes a tutorial needs the example in its place. It is the code block of WordPress (`core/code`), with plain text only. No syntax colors or languages, which belong to the layout stage, and no code inside a sentence.
 - No separator or tables.
+- While it loads, it shows the shape of the page (the toolbar, the title, and some lines if there is text) in the color theme of the user, and then it fades into the editor. Without it, the loading was a series of flashes.
 - What is pasted keeps its text and loses what Quevedo does not have. Images are left out, with a notice that says when to add them, and their captions stay. Each row of a table becomes a paragraph, with its cells separated by "|". Code keeps its lines and spaces. The same goes for Markdown and for blocks copied from the block editor.
 
 ## Getting in
@@ -136,23 +137,24 @@ The explanation of the three steps has some personality of its own, instead of b
 
 ## What happens to the current plugin
 
-The direction is a full remake: general settings that make sense for writers, plus the word processor.
+Version 2.0 was a full remake: general settings that make sense for writers, plus the word processor.
 
-| Feature in 1.5 | Direction |
+| Feature in 1.5 | Since 2.0 |
 | --- | --- |
-| Disable author archives | Keep |
-| Disable tags, post formats, date archives and attachment pages | Probably keep, as general settings. To be reviewed one by one |
-| Simplify editor blocks | Done in `development`. Remove: it restricts the block editor, which is now the layout stage and needs all the blocks. Writing without distractions is the job of the word processor |
-| Default featured image | Done in `development`. Deprecate, then remove after a couple of versions. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
-| Featured image in Open Graph and Twitter metadata | Done in `development`. Remove, for the same reason: it is a job for an SEO plugin |
-| `[year]` and `[lipsum]` shortcodes | Keep them working, because sites use them, but only if no other plugin has declared them. They are not part of writing, so they are not offered in the editor or listed in the settings, only mentioned in the readme |
+| Disable author archives | Kept |
+| Disable tags, post formats, date archives and attachment pages | Kept, as general settings |
+| Simplify editor blocks | Removed: it restricted the block editor, which is now the layout stage and needs all the blocks. Writing without distractions is the job of the word processor |
+| Default featured image | Deprecated, to be removed in a later version. Sites that already have an image set keep the option, with a notice asking them to remove it because it will stop working. Everyone else no longer sees it. The same image on hundreds of posts adds little; a default image makes more sense for sharing, and that is a job for an SEO plugin |
+| Featured image in Open Graph and Twitter metadata | Removed, for the same reason: it is a job for an SEO plugin |
+| `[year]` and `[lipsum]` shortcodes | Kept working, because sites use them, but only if no other plugin has declared them. They are not part of writing, so they are not offered in the editor or listed in the settings, only mentioned in the readme |
 
 ## Writing for others
 
 Added in 2.1: a user role, "Writer" (`quevedo_writer`), for people who only write.
 
-- It can do the same as the Contributor role of WordPress (`read`, `edit_posts` and `delete_posts`): write, but not publish or upload files. It marks the text as ready for editing, and someone with more responsibility lays it out and publishes it.
-- It only sees the Writing Room, the editor and its own profile. Any other screen goes to the Writing Room, also after logging in, and the menus and links to other screens are hidden. The exception is the Customizer: whoever types its address sees the usual WordPress notice about permissions.
+- It can do the same as the Contributor role of WordPress (`read`, `edit_posts` and `delete_posts`, with `level_0` and `level_1`): write, but not publish or upload files. It marks the text as ready for editing, and someone with more responsibility lays it out and publishes it.
+- WordPress only lists as authors the users with a level above 0. Versions 2.1 and 2.2 created the role without levels, so 2.2.1 adds them, once, to the role and to its users.
+- It only sees the Writing Room, the editor, the guide and its own profile. Any other screen goes to the Writing Room, also after logging in, and the menus and links to other screens are hidden. The exception is the Customizer: whoever types its address sees the usual WordPress notice about permissions.
 - This only hides screens; what the role can do depends on its permissions. A user who also has another role that can publish sees the whole admin.
 - The role is created when the plugin runs, so sites that update also get it. It stays when the plugin is deactivated. Deleting the plugin removes it, and its users become contributors.
 - The benefit is that the text never leaves WordPress, instead of being drafted in Google Docs and copied over.
@@ -200,17 +202,13 @@ Looked into on 2026-12-23. The reference is the reply box of the WordPress.org s
 - The forums use [Blocks Everywhere](https://github.com/Automattic/blocks-everywhere), by Automattic, which is built on [isolated-block-editor](https://github.com/Automattic/isolated-block-editor).
 - **Blocks Everywhere is not a good dependency.** Its README says it is deprecated, not maintained and only a historical reference, although it still got fixes in October 2026. It is also made for comments, bbPress and BuddyPress, not for posts.
 - **isolated-block-editor is a risky one.** It still gets releases (2.31.0, October 2026), but it calls itself experimental and is tied to specific versions of the Gutenberg packages.
-- **WordPress already includes the pieces.** The `wp-block-editor` script has the canvas, the block toolbar and a fixed toolbar setting, and there is an [official guide](https://github.com/WordPress/gutenberg/blob/trunk/docs/how-to-guides/platform/custom-block-editor.md) to building a custom editor with them. Checked in the files of WordPress 7.1.4, not tried.
+- **WordPress already includes the pieces.** The `wp-block-editor` script has the canvas, the block toolbar and a fixed toolbar setting, and there is an [official guide](https://github.com/WordPress/gutenberg/blob/trunk/docs/how-to-guides/platform/custom-block-editor.md) to building a custom editor with them. Checked in the files of WordPress 7.1.4.
 
-The way to go is to build the editor on the components included in WordPress. The engine is maintained by core and there is nothing to bundle; Quevedo only maintains its own toolbar, screen, and saving. The risk was that it would still feel like blocks and not like a word processor, and the prototype answered that.
+The editor is built on the components included in WordPress. The engine is maintained by core and there is nothing to bundle; Quevedo only maintains its own toolbar, screen, and saving. The risk was that it would still feel like blocks and not like a word processor, and the prototype answered that.
 
-## The prototype
+## What the prototype showed
 
-In the `development` branch, folder `writer/`. It has the editor, with automatic saving, the writing stage, and the list of texts. It has the ready mark for users who cannot publish, and the writer role.
-
-Nilo tried the editor on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
-
-What it showed:
+The prototype became the editor of 2.0, in the folder `writer/`. Nilo tried it on a computer and on an Android phone on 2026-12-23. The writing experience is much better than the block editor's, and on the phone much better than WordPress's own editor.
 
 - Selecting across paragraphs, and applying bold or quote to the selection, works like in a word processor.
 - Cmd+A selects the whole text at once. WordPress selects only the paragraph the first time. If there is a list at the start or the end, whole elements are selected, and formats like bold are not available. The same happens in WordPress 7.0 and 7.1 with any text of more than one element.
