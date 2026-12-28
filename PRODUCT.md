@@ -74,6 +74,7 @@ It should be completely obvious to use, like a word processor from the nineties.
 - When the toolbar does not fit, the least used elements move to a "⋯" menu, starting with the lower heading levels. Text, bold, italic, and link are always visible. On small screens the tools have their own line.
 - Writing environments, in the style of Typora: light, sepia (with a serif typeface), and dark. They are chosen with small two-color circles. They do not try to match the site's theme. Each user's choice is kept in their profile, in a single user meta for all the editor settings (`quevedo_editor_settings`), so it is the same on any computer. There is no settings screen for it.
 - It saves on its own, and there is no save button, because it would suggest that anything not saved by hand is lost. The status text is in the bottom left corner, out of the way: an empty text says "Saves automatically as you write", and a saved one "✓ Saved". Cmd+S or Ctrl+S saves right away.
+- Without a connection, the writer can go on writing. The open tab keeps trying to save, waiting up to a minute between attempts, and tries at once when the connection comes back. If the text was changed somewhere else in the meantime, it asks which version to keep.
 - It has to work well on phones, with the toolbar and the status always visible above the on-screen keyboard.
 - Markdown shortcuts (`##`, `-`, `>`, `1.`, and asterisks for bold and italic) also work for those who know them, but nobody needs them. The guide lists them.
 - Code is part of the text: whoever writes a tutorial needs the example in its place. It is the code block of WordPress (`core/code`), with plain text only. No syntax colors or languages, which belong to the layout stage, and no code inside a sentence.
@@ -165,10 +166,7 @@ Added in 2.1: a user role, "Writer" (`quevedo_writer`), for people who only writ
 - **A desktop app** that writes offline and syncs with WordPress, in the spirit of Windows Live Writer. Attractive, but a lot of work in a crowded field.
 - **An editor inside the site's front end.** Replaced by the full-screen editor.
 - **A separate CMS** forked from b2/cafelog.
-
-## Open questions
-
-- **Autosave and lost connections.** The editor must not lose text, but how far does it go when offline?
+- **Working offline, or keeping a copy of the unsaved text in the browser.** The open tab already keeps trying to save. What is left is the browser closing suddenly without a connection, too rare to justify something this complex to maintain.
 
 ## The mark
 
