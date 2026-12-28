@@ -8,6 +8,8 @@ The live preview (WordPress Playground) is public in the plugin directory; its b
 
 The plugin page has a promotional video: the English one (https://www.youtube.com/watch?v=xnbxnstQoKc) is in `readme.txt`, and the Spanish one (https://www.youtube.com/watch?v=y0oDCj5H5BA) is the translation of that line on translate.wordpress.org. If the address changes in `readme.txt`, it has to be translated again. The videos are not in the repo: they are in `/Volumes/Datos/scratch/quevedo/finales vídeo/`, and what is needed to make them in `/Volumes/Datos/scratch/quevedo/video/` (start with its `README.md`). Scratch has no backup. They were recorded just before 2.2.1 was finished, so they don't show the new loading of the editor; they will be recorded again with the next version. The session that makes them uses the local `marketing` branch, in `/Volumes/Datos/repos/quevedo-marketing`; it has no commits of its own.
 
+The banner and the screenshots of the plugin page are in English and Spanish. The files ending in `-es` are for every variant of Spanish; other languages get the ones without an ending. They are published with a commit in the root `assets/` of SVN, without a new version. `master` still has the old ones until the next merge, so take the images from `development`. The screenshots are made with the scripts in `/Volumes/Datos/scratch/quevedo/screenshots-221/` (no backup). From the next version, the phrases of the banner can be translated (`i18n-strings.php`), to make it in more languages.
+
 Next: the article for Nilo's website, which Nilo is writing, from the BrandScript in `TEXTS.md`.
 
 Later: see `BACKLOG.md`.
@@ -38,6 +40,7 @@ Version 2.2.1 was published on 2026-12-27: Claude prepared the working copy and 
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-28: new banner (SVN r3897590) and screenshots (SVN r3897676) in the plugin directory, in English and Spanish, without a new version. In `development`, for the next maintenance version: the phrases of the banner as strings to translate. Decided not to save without a connection beyond what the open tab already does.
 - 2026-12-28: the promotional video is on the plugin page, in English and Spanish. Only the readme changed (SVN r3896384), without a new version.
 - 2026-12-27: version 2.2.1 merged into master (tag v2.2.1) and published on WordPress.org (SVN r3896258). All the tests pass in Chrome, Firefox, and WebKit, except the known `customize.php` case; updating from 2.2 tested on WordPress 7.0, 7.2 and multisite. The bugs were found while recording the videos.
 - 2026-12-26: version 2.2 merged into master (tag v2.2) and published on WordPress.org (SVN r3893695). All the tests pass in Chrome, Firefox, and WebKit; updating from 2.1 tested on WordPress 7.0, 7.2 and multisite. Wrote the BrandScript (`TEXTS.md`).
