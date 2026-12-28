@@ -15,7 +15,7 @@ Already in `development`, waiting for a version with more changes:
 ## Later versions
 
 - Remove the default featured image, deprecated in 2.0.
-- Revisions of a text, from Quevedo.
+- Revisions of a text, from Quevedo. One way to do it, not decided: in the editor, the three circles of the color theme become a single one that opens to choose between them. That leaves room for another icon, the clock with an arrow going back, to open the revisions.
 
 ## Writing editor
 
